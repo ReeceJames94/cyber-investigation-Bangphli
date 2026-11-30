@@ -151,6 +151,120 @@
             background-color: var(--theme-card-dark);
             border-color: var(--theme-card-border-dark);
         }
+        /* Interrogation & Property Modals Dynamic Color Theme & Light/Dark Support */
+        html.dark #interrogationModal > div,
+        html.dark #interrogationQAContainer,
+        html.dark #interrogationModal .bg-slate-900,
+        html.dark #interrogationModal .bg-slate-900\/90,
+        html.dark #interrogationModal .bg-slate-900\/80,
+        html.dark #propertyManageModal > div {
+            background-color: var(--theme-card-dark) !important;
+            border-color: var(--theme-card-border-dark) !important;
+        }
+        html.dark #interrogationModal .bg-slate-950,
+        html.dark #interrogationModal .bg-slate-950\/80,
+        html.dark #interrogationModal .bg-slate-950\/70,
+        html.dark #interrogationModal .bg-slate-950\/60,
+        html.dark #interrogationModal .bg-slate-950\/40,
+        html.dark #propertyManageModal .bg-slate-950,
+        html.dark #propertyManageModal .bg-slate-950\/80 {
+            background-color: var(--theme-main-dark) !important;
+            border-color: var(--theme-card-border-dark) !important;
+        }
+        html.dark #interrogationModal .border-slate-800,
+        html.dark #interrogationModal .border-slate-800\/80,
+        html.dark #interrogationModal .border-slate-700,
+        html.dark #propertyManageModal .border-slate-800 {
+            border-color: var(--theme-card-border-dark) !important;
+        }
+        html.dark #interrogationModal .text-amber-400,
+        html.dark #interrogationModal .text-amber-300 {
+            color: var(--theme-accent-text) !important;
+        }
+        html.dark #interrogationModal .bg-amber-400,
+        html.dark #interrogationModal .bg-amber-500 {
+            background-color: var(--theme-accent) !important;
+            color: var(--theme-accent-contrast) !important;
+        }
+        html.dark #interrogationModal .bg-amber-500\/20 {
+            background-color: var(--theme-accent-soft) !important;
+            border-color: var(--theme-accent-border) !important;
+            color: var(--theme-accent-text) !important;
+        }
+        html.light #interrogationModal > div,
+        html.light #interrogationQAContainer,
+        html.light #propertyManageModal > div {
+            background-color: var(--theme-main-light) !important;
+            border-color: var(--theme-accent-border) !important;
+            color: #0f172a !important;
+        }
+        html.light #interrogationModal .bg-slate-900,
+        html.light #interrogationModal .bg-slate-900\/90,
+        html.light #interrogationModal .bg-slate-900\/80,
+        html.light #interrogationModal .bg-slate-950,
+        html.light #interrogationModal .bg-slate-950\/80,
+        html.light #interrogationModal .bg-slate-950\/70,
+        html.light #interrogationModal .bg-slate-950\/60,
+        html.light #interrogationModal .bg-slate-950\/40,
+        html.light #propertyManageModal .bg-slate-900,
+        html.light #propertyManageModal .bg-slate-950,
+        html.light #propertyManageModal .bg-slate-950\/80 {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light #interrogationModal .bg-slate-800,
+        html.light #propertyManageModal .bg-slate-800 {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #1e293b !important;
+        }
+        html.light #interrogationModal .border-slate-800,
+        html.light #interrogationModal .border-slate-800\/80,
+        html.light #interrogationModal .border-slate-700,
+        html.light #propertyManageModal .border-slate-800 {
+            border-color: #cbd5e1 !important;
+        }
+        html.light #interrogationModal .text-white,
+        html.light #interrogationModal .text-slate-200,
+        html.light #interrogationModal .text-slate-300,
+        html.light #propertyManageModal .text-white,
+        html.light #propertyManageModal .text-slate-200 {
+            color: #0f172a !important;
+        }
+        html.light #interrogationModal .text-slate-400,
+        html.light #propertyManageModal .text-slate-400 {
+            color: #475569 !important;
+        }
+        html.light #interrogationModal input,
+        html.light #interrogationModal select,
+        html.light #interrogationModal textarea,
+        html.light #propertyManageModal input,
+        html.light #propertyManageModal select {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light #interrogationModal .text-amber-400,
+        html.light #interrogationModal .text-amber-300 {
+            color: var(--theme-accent-strong) !important;
+        }
+        html.light #interrogationModal .bg-amber-400,
+        html.light #interrogationModal .bg-amber-500 {
+            background-color: var(--theme-accent) !important;
+            color: var(--theme-accent-contrast) !important;
+        }
+        html.light #interrogationModal .bg-amber-500\/20 {
+            background-color: var(--theme-accent-soft) !important;
+            border-color: var(--theme-accent-border) !important;
+            color: var(--theme-accent-strong) !important;
+        }
+        #interrogationModal input:focus,
+        #interrogationModal select:focus,
+        #interrogationModal textarea:focus {
+            border-color: var(--theme-accent) !important;
+            box-shadow: 0 0 0 2px var(--theme-accent-soft) !important;
+        }
         html.light #mainTopHeader {
             background-color: rgba(255, 255, 255, 0.92) !important;
             backdrop-filter: blur(8px);
@@ -911,10 +1025,15 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">อ้างถึงคดีออนไลน์ (ถ้ามี)</label>
-                        <select id="dispatchCaseNo" class="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="">-- ไม่อ้างถึงคดี หรือ หนังสือทั่วไป --</option>
-                        </select>
+                        <div class="flex items-center justify-between mb-1 gap-1">
+                            <label class="font-semibold text-slate-700 dark:text-slate-300">อ้างถึงคดีออนไลน์ (ถ้ามี)</label>
+                            <select id="dispatchCaseNoPicker" onchange="if(this.value !== '__PICK__'){ document.getElementById('dispatchCaseNo').value = this.value; this.value = '__PICK__'; }" class="max-w-[180px] px-2 py-0.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-lg text-[10px] font-bold cursor-pointer focus:outline-none">
+                                <option value="__PICK__">📂 เลือกจากคดีในระบบ...</option>
+                                <option value="">-- ไม่อ้างถึงคดี (ล้างค่า) --</option>
+                            </select>
+                        </div>
+                        <input type="text" id="dispatchCaseNo" list="dispatchCaseNoDatalist" placeholder="พิมพ์เลขคดีออนไลน์ (เช่น T6911087326) หรือเลือกจากรายการด้านบน..." class="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <datalist id="dispatchCaseNoDatalist"></datalist>
                     </div>
 
                     <div>
@@ -3704,16 +3823,38 @@
                 <div id="interrogationModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
                     <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-5xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
                         <!-- Modal Header -->
-                        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/70 shrink-0">
+                        <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 shrink-0">
                             <div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider">INTERACTIVE INTERROGATION MODE</span>
                                     <span id="intModalCaseNoBadge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-[10px] font-mono font-bold">-</span>
                                 </div>
                                 <h3 class="text-base sm:text-lg font-bold text-white mt-1">🎙️ โหมดสอบปากคำ & พิมพ์คำให้การผู้กล่าวหา / บัญชีทรัพย์ถูกประทุษร้าย</h3>
                                 <p id="intModalSubtitle" class="text-[11px] text-slate-400">-</p>
                             </div>
-                            <button type="button" onclick="closeInterrogationModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm transition">✕</button>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <!-- Color Theme & Light/Dark Mode Selector inside Interrogation Modal -->
+                                <div class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-inner">
+                                    <span class="text-[10px] font-bold text-slate-400 flex items-center gap-1">🎨 <span>ธีมสี:</span></span>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="setColorTheme('gold')" data-theme-swatch="gold" title="1. ทอง-กรมท่า (Police Gold)" class="w-5 h-5 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 border-2 border-white ring-2 ring-amber-400/60 transition transform hover:scale-110 shadow"></button>
+                                        <button type="button" onclick="setColorTheme('blue')" data-theme-swatch="blue" title="2. ไซเบอร์ บลู (Cyber Blue)" class="w-5 h-5 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 border-2 border-white/30 transition transform hover:scale-110 shadow"></button>
+                                        <button type="button" onclick="setColorTheme('emerald')" data-theme-swatch="emerald" title="3. มรกต ยุทธการ (Tactical Emerald)" class="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 border-2 border-white/30 transition transform hover:scale-110 shadow"></button>
+                                        <button type="button" onclick="setColorTheme('crimson')" data-theme-swatch="crimson" title="4. แดงทับทิม (Crimson Shield)" class="w-5 h-5 rounded-full bg-gradient-to-br from-rose-400 to-rose-700 border-2 border-white/30 transition transform hover:scale-110 shadow"></button>
+                                        <button type="button" onclick="setColorTheme('violet')" data-theme-swatch="violet" title="5. ม่วงอำนวยการ (Imperial Violet)" class="w-5 h-5 rounded-full bg-gradient-to-br from-violet-400 to-indigo-600 border-2 border-white/30 transition transform hover:scale-110 shadow"></button>
+                                    </div>
+                                    <span id="intActiveColorThemeName" class="text-[10px] font-bold theme-accent-text hidden sm:inline">ทอง-กรมท่า</span>
+                                    <div class="inline-flex rounded-lg p-0.5 bg-slate-950 border border-slate-800 text-[10px] font-bold ml-1">
+                                        <button type="button" id="intThemeModeBtnLight" onclick="setThemeMode('light')" class="px-2 py-0.5 rounded-md transition flex items-center gap-1 text-slate-400 hover:text-white" title="โหมดสว่าง">
+                                            <span>☀️</span><span>สว่าง</span>
+                                        </button>
+                                        <button type="button" id="intThemeModeBtnDark" onclick="setThemeMode('dark')" class="px-2 py-0.5 rounded-md transition flex items-center gap-1 bg-amber-500 text-slate-950 shadow-sm" title="โหมดมืด">
+                                            <span>🌙</span><span>มืด</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="closeInterrogationModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm transition">✕</button>
+                            </div>
                         </div>
 
                         <!-- Metadata & Quick Controls Bar -->
@@ -4636,6 +4777,19 @@
 
             const nameEl = document.getElementById('activeColorThemeName');
             if (nameEl) nameEl.textContent = meta.name;
+            const intNameEl = document.getElementById('intActiveColorThemeName');
+            if (intNameEl) intNameEl.textContent = meta.name;
+
+            const intBtnLight = document.getElementById('intThemeModeBtnLight');
+            const intBtnDark = document.getElementById('intThemeModeBtnDark');
+            if (intBtnLight && intBtnDark) {
+                intBtnLight.className = !isDark
+                    ? 'px-2 py-0.5 rounded-md transition flex items-center gap-1 bg-amber-400 text-slate-950 shadow-sm'
+                    : 'px-2 py-0.5 rounded-md transition flex items-center gap-1 text-slate-400 hover:text-white';
+                intBtnDark.className = isDark
+                    ? 'px-2 py-0.5 rounded-md transition flex items-center gap-1 bg-amber-500 text-slate-950 shadow-sm'
+                    : 'px-2 py-0.5 rounded-md transition flex items-center gap-1 text-slate-400 hover:text-white';
+            }
 
             document.querySelectorAll('[data-theme-swatch]').forEach(sw => {
                 const key = sw.getAttribute('data-theme-swatch');
@@ -8529,11 +8683,19 @@
                 recAssignSelect.innerHTML = officers.map(o => `<option value="${o}">${o}</option>`).join('');
             }
 
-            const caseSelect = document.getElementById('dispatchCaseNo');
-            if (caseSelect) {
-                const cases = (typeof mockCases !== 'undefined' ? mockCases : []) || (window.mockCases || []);
-                const caseOpts = cases.map(c => `<option value="${c.caseNo}">${c.caseNo} - ${c.victim}</option>`).join('');
-                caseSelect.innerHTML = `<option value="">-- ไม่อ้างถึงคดี หรือ หนังสือทั่วไป --</option>` + caseOpts;
+            const cases = (typeof mockCases !== 'undefined' ? mockCases : []) || (window.mockCases || []);
+            const caseOpts = cases.map(c => `<option value="${c.caseNo}">${c.caseNo} - ${c.victim}</option>`).join('');
+            const casePicker = document.getElementById('dispatchCaseNoPicker');
+            if (casePicker) {
+                casePicker.innerHTML = `<option value="__PICK__">📂 เลือกจากคดีในระบบ...</option><option value="">-- ไม่อ้างถึงคดี (ล้างค่า) --</option>` + caseOpts;
+            }
+            const caseDatalist = document.getElementById('dispatchCaseNoDatalist');
+            if (caseDatalist) {
+                caseDatalist.innerHTML = cases.map(c => `<option value="${c.caseNo}">${c.victim || ''} (${c.type || ''})</option>`).join('');
+            }
+            const caseInput = document.getElementById('dispatchCaseNo');
+            if (caseInput && caseInput.tagName === 'SELECT') {
+                caseInput.innerHTML = `<option value="">-- ไม่อ้างถึงคดี หรือ หนังสือทั่วไป --</option>` + caseOpts;
             }
         }
 
@@ -8609,7 +8771,7 @@
             const from = document.getElementById('dispatchFrom').value.trim();
             const to = document.getElementById('dispatchTo').value.trim();
             const subject = document.getElementById('dispatchSubject').value.trim();
-            const caseNo = document.getElementById('dispatchCaseNo').value;
+            const caseNo = (document.getElementById('dispatchCaseNo')?.value || '').trim();
             const officer = document.getElementById('dispatchOfficer').value;
             const channel = document.getElementById('dispatchChannel').value;
             const trackingNo = document.getElementById('dispatchTrackingNo').value.trim();
