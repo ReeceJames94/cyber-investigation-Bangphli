@@ -1225,7 +1225,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.6.7</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.6.8</button>
                         </div>
                     </div>
                 </div>
@@ -2965,7 +2965,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.6.7</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.6.8</span>
                             </div>
                         </div>
 
@@ -3020,7 +3020,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.6.7</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.6.8</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3031,7 +3031,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.6.7</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.6.8</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3043,7 +3043,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.6.7</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.6.8</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9786,7 +9786,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.6.7'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.6.8'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14264,7 +14264,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.6.7';
+        const PORTAL_APP_VERSION = '2.6.8';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
