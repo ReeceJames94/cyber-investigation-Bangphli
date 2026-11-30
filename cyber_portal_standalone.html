@@ -1106,7 +1106,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.6.5</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.6.6</button>
                         </div>
                     </div>
                 </div>
@@ -2846,7 +2846,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.6.5</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.6.6</span>
                             </div>
                         </div>
 
@@ -2901,7 +2901,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.6.5</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.6.6</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -2912,7 +2912,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.6.5</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.6.6</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -2924,7 +2924,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.6.5</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.6.6</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9624,7 +9624,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.6.5'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.6.6'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14102,7 +14102,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.6.5';
+        const PORTAL_APP_VERSION = '2.6.6';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -14268,6 +14268,9 @@ ${currentDocPrintHtml}
                         const emailCandidates = username.includes('@')
                             ? [username]
                             : [`${username}@police.go.th`, `${username}@bangphli.police.local`];
+                        if (username.toLowerCase() === 'thanakrit' || username === '10000') {
+                            emailCandidates.unshift('th.thaikamol@police.go.th');
+                        }
                         let lastAuthError = null;
                         for (const emailCand of emailCandidates) {
                             const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
@@ -14444,39 +14447,96 @@ ${currentDocPrintHtml}
 
             let isPasswordCorrect = false;
             const uname = String(currentAuthUser?.username || currentAuthUser?.badge_no || '').trim();
+            const uEmail = String(currentAuthUser?.email || '').trim().toLowerCase();
+            const uRankName = String(currentAuthUser?.rank_name || '').trim();
 
-            // 1. ตรวจสอบกับ Backend API /api/auth/login (กรณีรันผ่าน server.js)
-            if (uname) {
-                try {
-                    const apiChk = await safeApiFetch('/api/auth/login', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ username: uname, password })
-                    });
-                    if (!apiChk._staticCloudMode && apiChk.status === 200 && apiChk.data?.success) {
-                        isPasswordCorrect = true;
-                        if (apiChk.data.token) setAuthToken(apiChk.data.token, apiChk.data.user || currentAuthUser);
+            // 1. ตรวจสอบกับ Supabase Authentication (auth.users) เป็นลำดับแรก
+            try {
+                const supabase = getActiveSupabaseClient();
+                if (supabase && supabase.auth && typeof supabase.auth.signInWithPassword === 'function') {
+                    const emailSet = new Set();
+                    // ดึงอีเมลจาก Supabase Session ปัจจุบัน (ถ้ามี)
+                    try {
+                        const { data: sessData } = await supabase.auth.getSession();
+                        if (sessData?.session?.user?.email) {
+                            emailSet.add(String(sessData.session.user.email).trim().toLowerCase());
+                        }
+                    } catch (_) {}
+                    try {
+                        const { data: usrData } = await supabase.auth.getUser();
+                        if (usrData?.user?.email) {
+                            emailSet.add(String(usrData.user.email).trim().toLowerCase());
+                        }
+                    } catch (_) {}
+
+                    if (uEmail && uEmail.includes('@')) emailSet.add(uEmail);
+                    if (uname && uname.includes('@')) emailSet.add(uname.toLowerCase());
+                    if (uname && !uname.includes('@')) {
+                        emailSet.add(`${uname.toLowerCase()}@police.go.th`);
+                        emailSet.add(`${uname.toLowerCase()}@bangphli.police.local`);
                     }
-                } catch (_) {}
+                    // แมปชื่อ/รหัสเจ้าหน้าที่หลักในระบบเผื่อ currentAuthUser เก็บ username เดิมไว้
+                    if (uname.toLowerCase() === 'thanakrit' || uname === '10000' || uRankName.includes('ธนกฤต')) {
+                        emailSet.add('th.thaikamol@police.go.th');
+                        emailSet.add('thanakrit@police.go.th');
+                        emailSet.add('thanakrit@bangphli.police.local');
+                    }
+                    if (uname.toLowerCase() === 'pakong40' || uname === '4001' || uRankName.includes('จิรศักดิ์')) {
+                        emailSet.add('pakong40@police.go.th');
+                        emailSet.add('pakong40@bangphli.police.local');
+                    }
+                    if (uname.toLowerCase() === 'kandit' || uname === '99199' || uRankName.includes('กานดิศ')) {
+                        emailSet.add('kandit@police.go.th');
+                        emailSet.add('kandit@bangphli.police.local');
+                    }
+
+                    for (const emailCand of emailSet) {
+                        if (!emailCand) continue;
+                        const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
+                            email: emailCand,
+                            password
+                        });
+                        if (!authErr && authData?.session) {
+                            isPasswordCorrect = true;
+                            if (currentAuthUser) {
+                                currentAuthUser._supabaseAuthActive = true;
+                                currentAuthUser.email = emailCand;
+                            }
+                            setAuthToken(authData.session.access_token, currentAuthUser);
+                            break;
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            // 2. ตรวจสอบกับ Backend API /api/auth/login (กรณีรันผ่าน server.js)
+            if (!isPasswordCorrect && (uname || uEmail)) {
+                for (const loginId of [uEmail, uname].filter(Boolean)) {
+                    try {
+                        const apiChk = await safeApiFetch('/api/auth/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username: loginId, password })
+                        });
+                        if (!apiChk._staticCloudMode && apiChk.status === 200 && apiChk.data?.success) {
+                            isPasswordCorrect = true;
+                            if (apiChk.data.token) setAuthToken(apiChk.data.token, apiChk.data.user || currentAuthUser);
+                            break;
+                        }
+                    } catch (_) {}
+                }
             }
 
-            // 2. ตรวจสอบกับ Supabase Auth / RPC Challenge / public.users (PBKDF2-SHA512 100,000 รอบ)
+            // 3. Fallback ตรวจสอบกับ RPC Challenge / public.users (PBKDF2-SHA512 100,000 รอบ)
             if (!isPasswordCorrect && uname) {
                 try {
                     const supabase = getActiveSupabaseClient();
                     if (supabase) {
-                        if (currentAuthUser?._supabaseAuthActive && supabase.auth && typeof supabase.auth.signInWithPassword === 'function') {
-                            const emailGuess = uname.includes('@') ? uname : `${uname}@bangphli.police.local`;
-                            const { error: authErr } = await supabase.auth.signInWithPassword({ email: emailGuess, password });
-                            if (!authErr) isPasswordCorrect = true;
-                        }
-                        if (!isPasswordCorrect) {
-                            const { data: ch } = await supabase.rpc('get_officer_login_challenge', { p_identifier: uname }).catch(() => ({ data: null }));
-                            if (ch && ch.found && ch.salt) {
-                                const { hash: computedHash } = await hashPasswordPBKDF2_SHA512(password, ch.salt);
-                                const { data: vRes } = await supabase.rpc('verify_officer_login', { p_identifier: uname, p_password_hash: computedHash }).catch(() => ({ data: null }));
-                                if (vRes && vRes.success) isPasswordCorrect = true;
-                            }
+                        const { data: ch } = await supabase.rpc('get_officer_login_challenge', { p_identifier: uname }).catch(() => ({ data: null }));
+                        if (ch && ch.found && ch.salt) {
+                            const { hash: computedHash } = await hashPasswordPBKDF2_SHA512(password, ch.salt);
+                            const { data: vRes } = await supabase.rpc('verify_officer_login', { p_identifier: uname, p_password_hash: computedHash }).catch(() => ({ data: null }));
+                            if (vRes && vRes.success) isPasswordCorrect = true;
                         }
                         if (!isPasswordCorrect) {
                             const { data: supaUsers } = await supabase
@@ -17697,7 +17757,7 @@ ${currentDocPrintHtml}
                 id: 'qa_open_1_' + Date.now(),
                 type: 'mandatory_open_1',
                 status: 'mandatory',
-                question: 'ผู้กล่าวหามีภูมิลำเนา และปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพอะไร',
+                question: 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด',
                 answer: `ข้าฯ มีภูมิลำเนาตามที่อยู่ที่ข้าฯ ได้แจ้งให้พนักงานสอบสวนทราบแล้วข้างต้น ปัจจุบันพักอาศัยอยู่ บ้านเลขที่ ${hNo} หมู่ที่ ${mooNo} ต.${tbNo} อ.${apNo} จ.${pvNo} หากข้าฯ ย้ายที่อยู่เมื่อไหร่ใด ข้าฯ จะแจ้งให้พนักงานสอบสวนทราบทันที ปัจจุบันประกอบอาชีพ${occText} ทำงานที่- จบการศึกษาชั้น มัธยมศึกษา สถานภาพ โสด`
             });
 
@@ -18251,14 +18311,18 @@ ${currentDocPrintHtml}
                 relation: isBlank ? 'ไม่เกี่ยวข้อง, สาบานตนแล้ว' : (v.relation || 'ไม่เกี่ยวข้อง, สาบานตนแล้ว')
             };
 
-            // Question 1 on Page 1 (NO period '.' after ถาม or ตอบ)
+            // Question 1 on Page 1 (NO period '.' after ถาม or ตอบ, normalized to match official template)
             const q1Obj = qaSource[0] || {
                 question: 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด',
                 answer: ''
             };
+            const rawQ1 = (q1Obj.question || '').trim();
+            const normalizedQ1 = (!rawQ1 || rawQ1 === 'ผู้กล่าวหามีภูมิลำเนา และปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพอะไร')
+                ? 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด'
+                : rawQ1;
             const q1QuestionText = isBlank
                 ? 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด'
-                : (resolveTransferPlaceholders(q1Obj.question || 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด', c));
+                : resolveTransferPlaceholders(normalizedQ1, c);
 
             let allWrappedLines = [];
             if (isBlank) {
@@ -18562,13 +18626,13 @@ ${currentDocPrintHtml}
                                 <div class="flex-1 border-b border-dotted border-black text-center">${escapeHtml(m.victimReligion)}</div>
                             </div>
 
-                            <!-- Rows 12-14: อาชีพ -->
+                            <!-- Rows 12-14: อาชีพ (Row 13 has no dotted line; Row 14 is full-width dotted line as in Image 2) -->
                             <div class="h-[27px] leading-[26px] flex justify-between whitespace-nowrap overflow-hidden">
                                 <span>อาชีพ &nbsp;&nbsp;(ลงให้ชัดเจนว่าอาชีพใด &nbsp;ถ้าเป็นข้าราชการ &nbsp;ให้ปรากฏว่าในหรือนอกราชการ &nbsp;มีเบี้ยหวัด</span>
                             </div>
                             <div class="flex items-baseline h-[27px] leading-[26px]">
                                 <span class="shrink-0 mr-1.5">หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ)</span>
-                                <div class="flex-1 border-b border-dotted border-black px-2 truncate">${escapeHtml(m.careerLine1)}</div>
+                                <div class="flex-1 px-2 truncate">${escapeHtml(m.careerLine1)}</div>
                             </div>
                             <div class="border-b border-dotted border-black h-[27px] leading-[26px] px-2 truncate">${escapeHtml(m.careerLine2)}</div>
 
@@ -18752,13 +18816,33 @@ ${viewport.innerHTML}
                 zip.file('word/styles.xml', stylesXml);
             }
 
-            // 1. Extract the original Garuda <w:drawing> XML node (rId8)
+            // 1. Extract the original Garuda <w:drawing> XML node (rId8) and scale to match Image 2
             const drawingMatch = origDocXml.match(/<w:drawing>[\s\S]*?<\/w:drawing>/);
-            const garudaDrawingXml = drawingMatch ? drawingMatch[0] : '';
+            let garudaDrawingXml = drawingMatch ? drawingMatch[0] : '';
+            if (garudaDrawingXml) {
+                garudaDrawingXml = garudaDrawingXml
+                    .replace(/cx="1123950"\s+cy="1225550"/g, 'cx="1520000" cy="1420000"');
+            }
+            // Also inject the crisp official line-art Garuda from assets/garuda_police_stmt.png if available
+            try {
+                if (typeof fetch === 'function') {
+                    const gRes = await fetch('assets/garuda_police_stmt.png');
+                    if (gRes && gRes.ok) {
+                        const gBuf = await gRes.arrayBuffer();
+                        zip.file('word/media/image1.png', new Uint8Array(gBuf));
+                    }
+                }
+            } catch (_) {}
 
-            // 2. Extract the original curly brace { (<mc:AlternateContent>...leftBrace...</mc:AlternateContent>) from statement_template.docx
+            // 2. Extract the original curly brace { (<mc:AlternateContent>...leftBrace...</mc:AlternateContent>) and align top/bottom tips with ผู้กล่าวหา & ผู้ต้องหา
             const braceMatch = origDocXml.match(/<mc:AlternateContent>[\s\S]*?leftBrace[\s\S]*?<\/mc:AlternateContent>/);
-            const leftBraceXml = braceMatch ? braceMatch[0] : '';
+            let leftBraceXml = braceMatch ? braceMatch[0] : '';
+            if (leftBraceXml) {
+                leftBraceXml = leftBraceXml
+                    .replace('<wp:posOffset>177800</wp:posOffset>', '<wp:posOffset>32000</wp:posOffset>')
+                    .replace(/cy="457200"/g, 'cy="560000"')
+                    .replace('margin-top:14pt;width:9pt;height:36pt', 'margin-top:2.5pt;width:9pt;height:44pt');
+            }
 
             const data = buildOfficialStatementPagesData(c, qas, 'filled');
             const m = data.meta;
@@ -18841,61 +18925,75 @@ ${viewport.innerHTML}
             }
 
             // =====================================================================
-            // PAGE 1 TABLE (Matches Image 1 100%: Left Col = 2400 dxa, Right Col = 8400 dxa, Total = 10800 dxa)
+            // PAGE 1 TABLE (Matches Image 2 100%: Left Col = 2330 + 70 gap = 2400 dxa, Right Col = 50 gap + 8350 = 8400 dxa, Total = 10800 dxa)
             // =====================================================================
-            const H_ROW = 480;
+            const H_ROW = 475;
             const page1Rows = [
                 // Row 0: Garuda emblem
                 {
-                    height: 1360,
+                    height: 1520,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 8400, leftSolid: true, align: 'center', line: 1280, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, align: 'center', line: 1440, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
                     ]
                 },
                 // Row 1: สำนักงานตำรวจแห่งชาติ
                 {
                     height: 440,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 8400, leftSolid: true, align: 'center', bold: true, sz: 38, text: 'สำนักงานตำรวจแห่งชาติ' }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, align: 'center', bold: true, sz: 38, text: 'สำนักงานตำรวจแห่งชาติ' }
                     ]
                 },
-                // Row 2: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน (with centered solid bottom border as in Image 1)
+                // Row 2: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน (with centered solid bottom border as in Image 2)
                 {
                     height: 500,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 1080, leftSolid: true, text: '' },
-                        { w: 6240, align: 'center', bold: true, sz: 34, bottomSolid: true, text: 'บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน' },
-                        { w: 1080, text: '' }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1200, text: '' },
+                        { w: 5950, align: 'center', bold: true, sz: 34, bottomSolid: true, text: 'บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน' },
+                        { w: 1200, text: '' }
                     ]
                 },
                 // Row 3: คำให้การของ ... | สถานีตำรวจ ... อำเภอ ... จังหวัด ...
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 1220, indRight: -40, text: 'คำให้การของ' },
-                        { w: 1180, dotted: true, rightSolid: true, align: 'center', text: m.victimLine1 },
-                        { w: 1240, leftSolid: true, indLeft: 40, text: 'สถานีตำรวจ' },
-                        { w: 1960, dotted: true, align: 'center', text: m.station },
-                        { w: 720, align: 'center', text: 'อำเภอ' },
-                        { w: 1780, dotted: true, align: 'center', text: m.stationAmphoe },
-                        { w: 800, align: 'center', text: 'จังหวัด' },
-                        { w: 1900, dotted: true, align: 'center', text: m.stationProvince }
+                        { w: 1200, indRight: -40, text: 'คำให้การของ' },
+                        { w: 1130, dotted: true, align: 'center', text: m.victimLine1 },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1200, text: 'สถานีตำรวจ' },
+                        { w: 1850, dotted: true, align: 'center', text: m.station },
+                        { w: 100, text: '' },
+                        { w: 660, align: 'left', text: 'อำเภอ' },
+                        { w: 1740, dotted: true, align: 'center', text: m.stationAmphoe },
+                        { w: 100, text: '' },
+                        { w: 740, align: 'left', text: 'จังหวัด' },
+                        { w: 1960, dotted: true, align: 'center', text: m.stationProvince }
                     ]
                 },
                 // Row 4: [นามสกุล] | ... เดือน ... พ.ศ. ...
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, dotted: true, rightSolid: true, align: 'center', text: m.victimLine2 },
-                        { w: 2300, leftSolid: true, text: '' },
+                        { w: 2330, dotted: true, align: 'center', text: m.victimLine2 },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 2150, text: '' },
                         { w: 900, dotted: true, align: 'center', text: m.stmtDay },
-                        { w: 720, align: 'center', text: 'เดือน' },
-                        { w: 1780, dotted: true, align: 'center', text: m.stmtMonth },
-                        { w: 800, align: 'center', text: 'พ.ศ.' },
-                        { w: 1900, dotted: true, align: 'center', text: m.stmtYear }
+                        { w: 100, text: '' },
+                        { w: 660, align: 'left', text: 'เดือน' },
+                        { w: 1740, dotted: true, align: 'center', text: m.stmtMonth },
+                        { w: 100, text: '' },
+                        { w: 740, align: 'left', text: 'พ.ศ.' },
+                        { w: 1960, dotted: true, align: 'center', text: m.stmtYear }
                     ]
                 },
                 // Row 5: เป็น ผู้กล่าวหา | { [ชื่อผู้กล่าวหา] ผู้กล่าวหา
@@ -18903,9 +19001,11 @@ ${viewport.innerHTML}
                     height: 440,
                     cells: [
                         { w: 620, dotted: true, text: 'เป็น' },
-                        { w: 1780, dotted: true, rightSolid: true, align: 'center', text: m.victimRoleLabel },
-                        { w: 1160, leftSolid: true, runsXml: leftBraceXml ? `<w:r><w:rPr><w:noProof/></w:rPr>${leftBraceXml}</w:r>` : '' },
-                        { w: 340, vMerge: 'restart', text: '' },
+                        { w: 1710, dotted: true, align: 'center', text: m.victimRoleLabel },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1120, runsXml: leftBraceXml ? `<w:r><w:rPr><w:noProof/></w:rPr>${leftBraceXml}</w:r>` : '' },
+                        { w: 330, vMerge: 'restart', text: '' },
                         { w: 5800, dotted: true, text: '  ' + (m.victimFullName || '') },
                         { w: 1100, text: '  ผู้กล่าวหา' }
                     ]
@@ -18914,9 +19014,11 @@ ${viewport.innerHTML}
                 {
                     height: 360,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 1160, leftSolid: true, indLeft: 40, bold: true, sz: 32, text: 'คดีระหว่าง' },
-                        { w: 340, vMerge: 'continue', text: '' },
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1120, bold: true, sz: 32, text: 'คดีระหว่าง' },
+                        { w: 330, vMerge: 'continue', text: '' },
                         { w: 5800, text: '' },
                         { w: 1100, text: '' }
                     ]
@@ -18925,9 +19027,11 @@ ${viewport.innerHTML}
                 {
                     height: 440,
                     cells: [
-                        { w: 2400, rightSolid: true, sz: 30, indLeft: -20, indRight: -80, text: 'เลขบัตรประจำตัวประชาชน' },
-                        { w: 1160, leftSolid: true, text: '' },
-                        { w: 340, vMerge: 'continue', text: '' },
+                        { w: 2330, sz: 30, indLeft: -20, indRight: -80, text: 'เลขบัตรประจำตัวประชาชน' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1120, text: '' },
+                        { w: 330, vMerge: 'continue', text: '' },
                         { w: 5800, dotted: true, text: '  ' + (m.suspectFullName || '') },
                         { w: 1100, text: '  ผู้ต้องหา' }
                     ]
@@ -18936,158 +19040,196 @@ ${viewport.innerHTML}
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, dotted: true, rightSolid: true, align: 'center', sz: 30, indLeft: -20, indRight: -60, text: m.idCard },
-                        { w: 860, leftSolid: true, indLeft: 40, text: 'ต่อหน้า' },
-                        { w: 7540, dotted: true, text: '  ' + (m.officerWithPos || '') }
+                        { w: 2330, dotted: true, align: 'center', sz: 30, indLeft: -20, indRight: -60, text: m.idCard },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 820, text: 'ต่อหน้า' },
+                        { w: 7530, dotted: true, text: '  ' + (m.officerWithPos || '') }
                     ]
                 },
                 // Row 9: ออกเมื่อ ... | สอบสวนที่ ...
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 820, dotted: true, sz: 28, text: ' ออกเมื่อ' },
-                        { w: 1580, dotted: true, rightSolid: true, align: 'center', sz: 28, text: m.idIssueDate },
-                        { w: 1060, leftSolid: true, indLeft: 40, text: 'สอบสวนที่' },
-                        { w: 7340, dotted: true, text: '  ' + (m.stationFull || '') }
+                        { w: 800, dotted: true, sz: 28, text: ' ออกเมื่อ' },
+                        { w: 1530, dotted: true, align: 'center', sz: 28, text: m.idIssueDate },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1020, text: 'สอบสวนที่' },
+                        { w: 7330, dotted: true, text: '  ' + (m.stationFull || '') }
                     ]
                 },
                 // Row 10: หมดอายุ ... | ชื่อ ... อายุ ... ปี ...
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 820, dotted: true, sz: 28, text: ' หมดอายุ' },
-                        { w: 1580, dotted: true, rightSolid: true, align: 'center', sz: 28, text: m.idExpiryDate },
-                        { w: 460, leftSolid: true, indLeft: 40, text: 'ชื่อ' },
+                        { w: 800, dotted: true, sz: 28, text: ' หมดอายุ' },
+                        { w: 1530, dotted: true, align: 'center', sz: 28, text: m.idExpiryDate },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 420, text: 'ชื่อ' },
                         { w: 5200, dotted: true, text: '  ' + (m.victimFullName || '') },
-                        { w: 560, align: 'center', text: 'อายุ' },
-                        { w: 1260, dotted: true, align: 'center', text: m.victimAge },
-                        { w: 320, align: 'center', text: 'ปี' },
-                        { w: 600, dotted: true, text: '' }
+                        { w: 100, text: '' },
+                        { w: 480, align: 'left', text: 'อายุ' },
+                        { w: 1240, dotted: true, align: 'center', text: m.victimAge },
+                        { w: 300, align: 'center', text: 'ปี' },
+                        { w: 610, dotted: true, text: '' }
                     ]
                 },
                 // Row 11: จึงบันทึกไว้ | เชื้อชาติ ไทย สัญชาติ ไทย ศาสนา พุทธ
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, align: 'center', bold: true, sz: 26, text: 'จึงบันทึกไว้' },
-                        { w: 940, leftSolid: true, indLeft: 40, text: 'เชื้อชาติ' },
-                        { w: 1860, dotted: true, align: 'center', text: m.victimRace },
-                        { w: 880, align: 'center', text: 'สัญชาติ' },
-                        { w: 1860, dotted: true, align: 'center', text: m.victimNationality },
-                        { w: 820, align: 'center', text: 'ศาสนา' },
-                        { w: 2040, dotted: true, align: 'center', text: m.victimReligion }
+                        { w: 2330, align: 'center', bold: true, sz: 26, text: 'จึงบันทึกไว้' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 900, text: 'เชื้อชาติ' },
+                        { w: 1850, dotted: true, align: 'center', text: m.victimRace },
+                        { w: 100, text: '' },
+                        { w: 800, align: 'left', text: 'สัญชาติ' },
+                        { w: 1850, dotted: true, align: 'center', text: m.victimNationality },
+                        { w: 100, text: '' },
+                        { w: 740, align: 'left', text: 'ศาสนา' },
+                        { w: 2010, dotted: true, align: 'center', text: m.victimReligion }
                     ]
                 },
                 // Row 12: ร.ต.อ. ........ บันทึก | อาชีพ (ลงให้ชัดเจนว่าอาชีพใด ถ้าเป็นข้าราชการ ให้ปรากฏว่าในหรือนอกราชการ มีเบี้ยหวัด
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 580, bold: true, sz: 24, text: ' ' + m.officerRank },
-                        { w: 1260, dotted: true, sz: 24, text: '' },
-                        { w: 560, rightSolid: true, align: 'right', bold: true, sz: 24, text: 'บันทึก ' },
-                        { w: 8400, leftSolid: true, indLeft: 40, indRight: -80, text: 'อาชีพ   (ลงให้ชัดเจนว่าอาชีพใด  ถ้าเป็นข้าราชการ  ให้ปรากฏว่าในหรือนอกราชการ  มีเบี้ยหวัด' }
+                        { w: 560, bold: true, sz: 24, text: ' ' + m.officerRank },
+                        { w: 1220, dotted: true, sz: 24, text: '' },
+                        { w: 550, align: 'right', bold: true, sz: 24, text: 'บันทึก ' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, indRight: -80, text: 'อาชีพ   (ลงให้ชัดเจนว่าอาชีพใด  ถ้าเป็นข้าราชการ  ให้ปรากฏว่าในหรือนอกราชการ  มีเบี้ยหวัด' }
                     ]
                 },
-                // Row 13: พงส.ฯ | หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ) ........
+                // Row 13: พงส.ฯ | หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ) (NO dotted line on Row 13 as in Image 2)
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, align: 'center', bold: true, sz: 24, text: 'พงส.ฯ' },
-                        { w: 4460, leftSolid: true, indLeft: 40, text: 'หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ)' },
-                        { w: 3940, dotted: true, text: '  ' + (m.careerLine1 || '') }
+                        { w: 2330, align: 'center', bold: true, sz: 24, text: 'พงส.ฯ' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 4420, text: 'หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ)' },
+                        { w: 3930, dotted: false, text: '  ' + (m.careerLine1 || '') }
                     ]
                 },
-                // Row 14: (blank) | [บรรทัดต่ออาชีพ / โทรศัพท์]
+                // Row 14: (blank) | [บรรทัดต่ออาชีพ / โทรศัพท์] (Full-width dotted line right above ตั้งบ้านเรือนอยู่บ้านเลขที่ as in Image 2)
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 8400, leftSolid: true, indLeft: 40, dotted: true, text: m.careerLine2 || '' }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, dotted: true, text: m.careerLine2 || '' }
                     ]
                 },
                 // Row 15: ตั้งบ้านเรือนอยู่บ้านเลขที่ ... หมู่ที่ ... ตำบล ...
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 2380, leftSolid: true, indLeft: 40, text: 'ตั้งบ้านเรือนอยู่บ้านเลขที่' },
-                        { w: 1720, dotted: true, align: 'center', text: m.houseNo },
-                        { w: 640, align: 'center', text: 'หมู่ที่' },
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 2340, text: 'ตั้งบ้านเรือนอยู่บ้านเลขที่' },
+                        { w: 1640, dotted: true, align: 'center', text: m.houseNo },
+                        { w: 120, text: '' },
+                        { w: 580, align: 'left', text: 'หมู่ที่' },
                         { w: 1140, dotted: true, align: 'center', text: m.moo },
-                        { w: 680, align: 'center', text: 'ตำบล' },
-                        { w: 1840, dotted: true, align: 'center', text: m.tambon }
+                        { w: 100, text: '' },
+                        { w: 580, align: 'left', text: 'ตำบล' },
+                        { w: 1850, dotted: true, align: 'center', text: m.tambon }
                     ]
                 },
-                // Row 16: ชื่อผู้ใหญ่บ้าน ... ชื่อกำนัน ...
+                // Row 16: ชื่อผู้ใหญ่บ้าน ... ชื่อกำนัน ... (ชื่อกำนัน left-aligned with หมู่ที่ at x=4150)
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 1420, leftSolid: true, indLeft: 40, text: 'ชื่อผู้ใหญ่บ้าน' },
-                        { w: 2680, dotted: true, align: 'center', text: m.headman },
-                        { w: 960, align: 'center', text: 'ชื่อกำนัน' },
-                        { w: 3340, dotted: true, align: 'center', text: m.kamnan }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1380, text: 'ชื่อผู้ใหญ่บ้าน' },
+                        { w: 2600, dotted: true, align: 'center', text: m.headman },
+                        { w: 120, text: '' },
+                        { w: 880, align: 'left', text: 'ชื่อกำนัน' },
+                        { w: 3370, dotted: true, align: 'center', text: m.kamnan }
                     ]
                 },
-                // Row 17: อำเภอ ... จังหวัด ...
+                // Row 17: อำเภอ ... จังหวัด ... (จังหวัด left-aligned with หมู่ที่ and ชื่อกำนัน at x=4150)
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 760, leftSolid: true, indLeft: 40, text: 'อำเภอ' },
-                        { w: 3340, dotted: true, align: 'center', text: m.amphoe },
-                        { w: 820, align: 'center', text: 'จังหวัด' },
-                        { w: 3480, dotted: true, align: 'center', text: m.province }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 720, text: 'อำเภอ' },
+                        { w: 3260, dotted: true, align: 'center', text: m.amphoe },
+                        { w: 120, text: '' },
+                        { w: 760, align: 'left', text: 'จังหวัด' },
+                        { w: 3490, dotted: true, align: 'center', text: m.province }
                     ]
                 },
-                // Row 18: ชื่อบิดา ... ชื่อมารดา ...
+                // Row 18: ชื่อบิดา ... ชื่อมารดา ... (ชื่อมารดา left-aligned with หมู่ที่/ชื่อกำนัน/จังหวัด at x=4150)
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 860, leftSolid: true, indLeft: 40, text: 'ชื่อบิดา' },
-                        { w: 3240, dotted: true, align: 'center', text: m.fatherName },
-                        { w: 1020, align: 'center', text: 'ชื่อมารดา' },
-                        { w: 3280, dotted: true, align: 'center', text: m.motherName }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 820, text: 'ชื่อบิดา' },
+                        { w: 3160, dotted: true, align: 'center', text: m.fatherName },
+                        { w: 120, text: '' },
+                        { w: 960, align: 'left', text: 'ชื่อมารดา' },
+                        { w: 3290, dotted: true, align: 'center', text: m.motherName }
                     ]
                 },
                 // Row 19: เกี่ยวข้องเป็นอะไรกับคู่กรณี   ไม่เกี่ยวข้อง, สาบานตนแล้ว
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 2640, leftSolid: true, indLeft: 40, text: 'เกี่ยวข้องเป็นอะไรกับคู่กรณี' },
-                        { w: 5760, dotted: true, text: '  ' + (m.relation || 'ไม่เกี่ยวข้อง, สาบานตนแล้ว') }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 2600, text: 'เกี่ยวข้องเป็นอะไรกับคู่กรณี' },
+                        { w: 5750, dotted: true, text: '  ' + (m.relation || 'ไม่เกี่ยวข้อง, สาบานตนแล้ว') }
                     ]
                 },
                 // Row 20: ขอให้ถ้อยคำว่า   ข้าฯขอให้การต่อหน้าพนักงานสอบสวนด้วยความสัตย์จริงดังต่อไปนี้
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 1540, leftSolid: true, indLeft: 40, text: 'ขอให้ถ้อยคำว่า' },
-                        { w: 6860, dotted: true, text: '  ข้าฯขอให้การต่อหน้าพนักงานสอบสวนด้วยความสัตย์จริงดังต่อไปนี้' }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 1500, text: 'ขอให้ถ้อยคำว่า' },
+                        { w: 6850, dotted: true, text: '  ข้าฯขอให้การต่อหน้าพนักงานสอบสวนด้วยความสัตย์จริงดังต่อไปนี้' }
                     ]
                 },
                 // Row 21: ถาม   ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด (NO period '.')
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 8400, leftSolid: true, indLeft: 40, dotted: true, text: `ถาม     ${data.q1QuestionText}` }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, dotted: true, text: `ถาม     ${data.q1QuestionText}` }
                     ]
                 },
                 // Rows 22-24: ตอบ   ... (3 dotted lines at bottom of Page 1, NO period '.')
                 ...data.page1AnsLines.map(ln => ({
                     height: H_ROW,
                     cells: [
-                        { w: 2400, rightSolid: true, text: '' },
-                        { w: 8400, leftSolid: true, indLeft: 40, dotted: true, text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '') }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, text: '' },
+                        { w: 8350, dotted: true, text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '') }
                     ]
                 }))
             ];
 
-            const page1TableXml = compileRowsToWordTable(page1Rows, 35);
+            const page1TableXml = compileRowsToWordTable(page1Rows, 20);
 
             // Compact page break paragraph (20 dxa = 1pt tall so it never creates an extra blank page)
             const pageBreakP = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>`;
