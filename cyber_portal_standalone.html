@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.6.9</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.0</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.6.9</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.0</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.6.9</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.0</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.6.9</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.0</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.6.9</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.0</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9935,7 +9935,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.6.9'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.0'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14413,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.6.9';
+        const PORTAL_APP_VERSION = '2.7.0';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -18496,8 +18496,68 @@ ${currentDocPrintHtml}
             return String(str || '').replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;
         }
 
+        let _thaiWordSegmenter = null;
+        function getThaiWordSegments(str) {
+            const s = String(str || '');
+            if (!s) return [];
+            try {
+                if (!_thaiWordSegmenter && typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+                    _thaiWordSegmenter = new Intl.Segmenter('th', { granularity: 'word' });
+                }
+                if (_thaiWordSegmenter) {
+                    return Array.from(_thaiWordSegmenter.segment(s), x => x.segment);
+                }
+            } catch (_) {}
+            return null;
+        }
+
         function sliceByThaiVisualChars(str, maxVisual) {
             const s = String(str || '');
+            if (countThaiVisualChars(s) <= maxVisual) {
+                return { head: s, tail: '' };
+            }
+
+            // 1. Prefer breaking cleanly at Thai word boundaries using Intl.Segmenter('th', { granularity: 'word' })
+            const segments = getThaiWordSegments(s);
+            if (segments && segments.length > 1) {
+                let acc = '';
+                let accVis = 0;
+                let lastSpaceAcc = '';
+                let lastSpaceVis = 0;
+                let consumedLen = 0;
+
+                for (let k = 0; k < segments.length; k++) {
+                    const seg = segments[k];
+                    const segVis = countThaiVisualChars(seg);
+                    if (accVis + segVis > maxVisual) {
+                        break;
+                    }
+                    acc += seg;
+                    accVis += segVis;
+                    consumedLen += seg.length;
+                    if (/\s$/.test(seg)) {
+                        lastSpaceAcc = acc;
+                        lastSpaceVis = accVis;
+                    }
+                }
+
+                if (consumedLen > 0 && consumedLen < s.length) {
+                    // If there was a natural whitespace break near the end of the line (>= 75% of maxVisual), prefer it
+                    if (lastSpaceVis >= Math.floor(maxVisual * 0.75)) {
+                        const cutLen = lastSpaceAcc.length;
+                        return {
+                            head: s.slice(0, cutLen).trimEnd(),
+                            tail: s.slice(cutLen).trimStart()
+                        };
+                    }
+                    return {
+                        head: acc.trimEnd(),
+                        tail: s.slice(consumedLen).trimStart()
+                    };
+                }
+            }
+
+            // 2. Fallback character-level scan with combining mark protection
             let vis = 0;
             let lastSpaceIdx = -1;
             let i = 0;
@@ -18510,7 +18570,6 @@ ${currentDocPrintHtml}
                 }
                 if (s[i] === ' ') lastSpaceIdx = i;
                 i++;
-                // Include any trailing combining marks attached to this character
                 while (i < s.length) {
                     const c2 = s.charCodeAt(i);
                     if ((c2 === 0x0E31) || (c2 >= 0x0E34 && c2 <= 0x0E3A) || (c2 >= 0x0E47 && c2 <= 0x0E4E)) {
@@ -18520,13 +18579,13 @@ ${currentDocPrintHtml}
                     }
                 }
             }
-            if (i < s.length && lastSpaceIdx > Math.floor(i * 0.55)) {
+            if (i < s.length && lastSpaceIdx > Math.floor(i * 0.65)) {
                 return { head: s.slice(0, lastSpaceIdx).trimEnd(), tail: s.slice(lastSpaceIdx + 1).trimStart() };
             }
             return { head: s.slice(0, i), tail: s.slice(i).trimStart() };
         }
 
-        function wrapThaiTextIntoDottedLines(prefix, text, firstLineMaxVisual = 70, nextLineMaxVisual = 76) {
+        function wrapThaiTextIntoDottedLines(prefix, text, firstLineMaxVisual = 55, nextLineMaxVisual = 62) {
             const rawParagraphs = String(text || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
             if (rawParagraphs.length === 0) {
                 return [{ prefix: prefix || '', text: '' }];
@@ -18543,6 +18602,11 @@ ${currentDocPrintHtml}
                         break;
                     }
                     const { head, tail } = sliceByThaiVisualChars(rem, maxV);
+                    if (!head) {
+                        lines.push({ prefix: isFirst ? (prefix || '') : '', text: rem });
+                        isFirst = false;
+                        break;
+                    }
                     lines.push({ prefix: isFirst ? (prefix || '') : '', text: head });
                     isFirst = false;
                     rem = tail;
@@ -18559,6 +18623,7 @@ ${currentDocPrintHtml}
                 : ((Array.isArray(interrogationQAList) && interrogationQAList.length > 0) ? interrogationQAList : (c?.interrogationStatements || []));
 
             const officerRank = isBlank ? 'ร.ต.อ.' : (v.officerPrefix || 'ร.ต.อ.');
+            const officerShortRank = isBlank ? 'ร.ต.อ.' : ((v.officerPrefix || 'ร.ต.อ.').replace(/^ว่าที่\s*/, '').trim() || 'ร.ต.อ.');
             const officerFull = isBlank ? '' : [v.officerPrefix, v.officerFirstName, v.officerLastName].filter(Boolean).join(' ');
             const officerWithPos = isBlank ? '' : [officerFull, v.officerPosition].filter(Boolean).join(' ');
             const victimFull = isBlank ? '' : (v.victimFullName || '');
@@ -18594,6 +18659,7 @@ ${currentDocPrintHtml}
                 idIssueDate: isBlank ? '' : toThaiNumerals(v.idIssueDate || '-'),
                 idExpiryDate: isBlank ? '' : toThaiNumerals(v.idExpiryDate || '-'),
                 officerRank,
+                officerShortRank,
                 officerFull,
                 officerWithPos,
                 station: isBlank ? '' : (v.station || 'ภูธรบางพลี'),
@@ -18638,32 +18704,34 @@ ${currentDocPrintHtml}
                 ? 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด'
                 : resolveTransferPlaceholders(normalizedQ1, c);
 
+            // Page 1 has 4 dotted answer lines at the bottom (matching original Image 3)
+            const PAGE1_ANS_ROWS = 4;
             let allWrappedLines = [];
             if (isBlank) {
                 allWrappedLines = [
                     { prefix: 'ตอบ', text: '' },
                     { prefix: '', text: '' },
+                    { prefix: '', text: '' },
                     { prefix: '', text: '' }
                 ];
             } else {
                 const q1AnsText = resolveTransferPlaceholders(q1Obj.answer || '', c);
-                // First 3 lines go on Page 1 (width ~56 visual chars)
-                const q1Lines = wrapThaiTextIntoDottedLines('ตอบ', q1AnsText, 54, 60);
+                // First 4 lines go on Page 1 Right Column (width 8350 dxa -> 45 / 50 visual chars max so it never wraps inside a cell)
+                const q1Lines = wrapThaiTextIntoDottedLines('ตอบ', q1AnsText, 45, 50);
+                // If q1Lines is longer than 4 lines, re-wrap the overflow lines for Page 2's wider 10800 dxa width
                 allWrappedLines.push(...q1Lines);
 
-                // Remaining Q&As (from index 1 onwards) - NO '.' after ถาม or ตอบ
+                // Remaining Q&As (from index 1 onwards) - Page 2 & Page 3+ width 10800 dxa -> 55 / 62 visual chars max
                 for (let idx = 1; idx < qaSource.length; idx++) {
                     const item = qaSource[idx];
                     const rq = resolveTransferPlaceholders(item.question || '', c);
                     const ra = resolveTransferPlaceholders(item.answer || '-', c);
-                    const qLines = wrapThaiTextIntoDottedLines('ถาม', rq, 68, 74);
-                    const aLines = wrapThaiTextIntoDottedLines('ตอบ', ra || '-', 68, 74);
+                    const qLines = wrapThaiTextIntoDottedLines('ถาม', rq, 55, 62);
+                    const aLines = wrapThaiTextIntoDottedLines('ตอบ', ra || '-', 55, 62);
                     allWrappedLines.push(...qLines, ...aLines);
                 }
             }
 
-            // Page 1 takes the first 3 lines of allWrappedLines (under ถาม row)
-            const PAGE1_ANS_ROWS = 3;
             const page1AnsLines = [];
             for (let i = 0; i < PAGE1_ANS_ROWS; i++) {
                 page1AnsLines.push(allWrappedLines[i] || { prefix: i === 0 ? 'ตอบ' : '', text: '' });
@@ -18671,8 +18739,8 @@ ${currentDocPrintHtml}
 
             let cursor = PAGE1_ANS_ROWS;
 
-            // Page 2 (Back of Page 1 - Image 2): 25 dotted body rows + 3 signature rows + 1 bottom blank dotted row
-            const PAGE2_BODY_ROWS = 25;
+            // Page 2 (Back of Page 1 - Image 2): 27 dotted body rows + 3 signature rows = 30 rows filling full A4 height
+            const PAGE2_BODY_ROWS = 27;
             const page2BodyLines = [];
             for (let i = 0; i < PAGE2_BODY_ROWS; i++) {
                 if (!isBlank && cursor < allWrappedLines.length) {
@@ -18682,8 +18750,8 @@ ${currentDocPrintHtml}
                 }
             }
 
-            // Page 3+ (Continuation sheets: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒, ... - Image 3)
-            const CONT_BODY_ROWS = 23;
+            // Page 3+ (Continuation sheets: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒, ... - Image 3): 1 header + 24 body + 3 sig + 2 blank = 30 rows
+            const CONT_BODY_ROWS = 24;
             const continuationPages = [];
             let sheetNo = 1;
             while (sheetNo === 1 || (!isBlank && cursor < allWrappedLines.length)) {
@@ -18940,7 +19008,7 @@ ${currentDocPrintHtml}
                                 <div class="flex-1 border-b border-dotted border-black text-center">${escapeHtml(m.victimReligion)}</div>
                             </div>
 
-                            <!-- Rows 12-14: อาชีพ (Row 13 has no dotted line; Row 14 is full-width dotted line as in Image 2) -->
+                            <!-- Rows 12-14: อาชีพ (Row 13 has no dotted line; Row 14 is full-width dotted line, Center Aligned) -->
                             <div class="h-[27px] leading-[26px] flex justify-between whitespace-nowrap overflow-hidden">
                                 <span>อาชีพ &nbsp;&nbsp;(ลงให้ชัดเจนว่าอาชีพใด &nbsp;ถ้าเป็นข้าราชการ &nbsp;ให้ปรากฏว่าในหรือนอกราชการ &nbsp;มีเบี้ยหวัด</span>
                             </div>
@@ -18948,7 +19016,7 @@ ${currentDocPrintHtml}
                                 <span class="shrink-0 mr-1.5">หรือมีบำเหน็จหรือมีบำนาญ ให้ลงตามประเภทรับ)</span>
                                 <div class="flex-1 px-2 truncate">${escapeHtml(m.careerLine1)}</div>
                             </div>
-                            <div class="border-b border-dotted border-black h-[27px] leading-[26px] px-2 truncate">${escapeHtml(m.careerLine2)}</div>
+                            <div class="border-b border-dotted border-black h-[27px] leading-[26px] px-2 text-center truncate">${escapeHtml(m.careerLine2)}</div>
 
                             <!-- Row 15: ตั้งบ้านเรือนอยู่บ้านเลขที่ หมู่ที่ ตำบล (Left half 49% so หมู่ที่/ชื่อกำนัน/จังหวัด/ชื่อมารดา align vertically) -->
                             <div class="flex items-baseline h-[27px] leading-[26px]">
@@ -19018,8 +19086,9 @@ ${currentDocPrintHtml}
                                 <span class="truncate">${escapeHtml(data.q1QuestionText)}</span>
                             </div>
 
-                            <!-- Rows 22-24: ตอบ (NO period '.', 3 dotted lines at bottom of Page 1) -->
+                            <!-- Rows 22-25: ตอบ (NO period '.', 4 dotted lines at bottom of Page 1 + vertical line tail matching Image 3) -->
                             ${data.page1AnsLines.map(ln => renderDottedLineHtml(ln)).join('')}
+                            <div class="h-[20px]"></div>
                         </div>
                     </div>
                 </div>
@@ -19041,7 +19110,7 @@ ${currentDocPrintHtml}
                         </div>
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px] flex items-baseline">
                             <span style="width: 24%;" class="text-right pr-2">ลงชื่อ</span>
-                            <span style="width: 44%;"></span>
+                            <span style="width: 44%;" class="pl-2">${escapeHtml(m.officerShortRank || '')}</span>
                             <span>สอบสวน/พิมพ์/อ่าน</span>
                         </div>
                     </div>
@@ -19060,7 +19129,7 @@ ${currentDocPrintHtml}
                             <span class="shrink-0 mr-10">ผู้กล่าวหา</span>
                             <span class="shrink-0 pr-2">แผ่นที่ ${cp.sheetNoThai}</span>
                         </div>
-                        <!-- 23 Dotted body rows -->
+                        <!-- 24 Dotted body rows -->
                         ${cp.rows.map(ln => renderDottedLineHtml(ln)).join('')}
                         <!-- Bottom Signature Block matching Image 3 -->
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px] text-center">
@@ -19073,11 +19142,12 @@ ${currentDocPrintHtml}
                         </div>
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px] flex items-baseline">
                             <span style="width: 24%;" class="text-right pr-2">ลงชื่อ</span>
-                            <span style="width: 44%;"></span>
+                            <span style="width: 44%;" class="pl-2">${escapeHtml(m.officerShortRank || '')}</span>
                             <span>สอบสวน/พิมพ์/อ่าน</span>
                         </div>
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px]"></div>
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px]"></div>
+                        <div class="h-[14px]"></div>
                     </div>
                 </div>
             `).join('');
@@ -19220,7 +19290,9 @@ ${viewport.innerHTML}
                         const sz = cell.sz || 32;
                         const bold = !!cell.bold;
                         const align = cell.align || 'left';
-                        const line = cell.line || (r.height ? Math.max(240, r.height - 40) : 420);
+                        const isAutoLine = (r.hRule === 'atLeast' || cell.autoLine);
+                        const lineRule = isAutoLine ? 'auto' : 'exact';
+                        const line = cell.line || (isAutoLine ? 240 : (r.height ? Math.max(240, r.height - 40) : 420));
                         const indXml = (cell.indLeft || cell.indRight)
                             ? `<w:ind${cell.indLeft ? ` w:left="${cell.indLeft}"` : ''}${cell.indRight ? ` w:right="${cell.indRight}"` : ''}/>`
                             : '';
@@ -19229,7 +19301,7 @@ ${viewport.innerHTML}
                             ? cell.runsXml
                             : (cell.text ? runTxt(cell.text, sz, bold) : '');
 
-                        return `<w:tc><w:tcPr><w:tcW w:w="${cell.w}" w:type="dxa"/>${spanXml}${vMergeXml}${tcBordersXml}${vAlignXml}</w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${line}" w:lineRule="exact"/>${indXml}<w:jc w:val="${align}"/><w:rPr>${makeRPr(sz, bold)}</w:rPr></w:pPr>${innerRuns}</w:p></w:tc>`;
+                        return `<w:tc><w:tcPr><w:tcW w:w="${cell.w}" w:type="dxa"/>${spanXml}${vMergeXml}${tcBordersXml}${vAlignXml}</w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${line}" w:lineRule="${lineRule}"/>${indXml}<w:jc w:val="${align}"/><w:rPr>${makeRPr(sz, bold)}</w:rPr></w:pPr>${innerRuns}</w:p></w:tc>`;
                     }).join('');
 
                     return `<w:tr><w:trPr>${trPrParts.join('')}</w:trPr>${tcsXml}</w:tr>`;
@@ -19239,23 +19311,23 @@ ${viewport.innerHTML}
             }
 
             // =====================================================================
-            // PAGE 1 TABLE (Matches Image 2 100%: Left Col = 2330 + 70 gap = 2400 dxa, Right Col = 50 gap + 8350 = 8400 dxa, Total = 10800 dxa)
+            // PAGE 1 TABLE (Matches Image 2 & Image 3 100%: Left Col = 2330 + 70 gap = 2400 dxa, Right Col = 50 gap + 8350 = 8400 dxa, Total = 10800 dxa)
             // =====================================================================
-            const H_ROW = 475;
+            const H_ROW = 545;
             const page1Rows = [
                 // Row 0: Garuda emblem
                 {
-                    height: 1520,
+                    height: 1600,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
                         { w: 50, leftSolid: true, text: '' },
-                        { w: 8350, align: 'center', line: 1440, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
+                        { w: 8350, align: 'center', line: 1480, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
                     ]
                 },
                 // Row 1: สำนักงานตำรวจแห่งชาติ
                 {
-                    height: 440,
+                    height: 480,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19265,7 +19337,7 @@ ${viewport.innerHTML}
                 },
                 // Row 2: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน (with centered solid bottom border as in Image 2)
                 {
-                    height: 500,
+                    height: 540,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19312,7 +19384,7 @@ ${viewport.innerHTML}
                 },
                 // Row 5: เป็น ผู้กล่าวหา | { [ชื่อผู้กล่าวหา] ผู้กล่าวหา
                 {
-                    height: 440,
+                    height: 480,
                     cells: [
                         { w: 620, dotted: true, text: 'เป็น' },
                         { w: 1710, dotted: true, align: 'center', text: m.victimRoleLabel },
@@ -19326,7 +19398,7 @@ ${viewport.innerHTML}
                 },
                 // Row 6: (blank) | คดีระหว่าง
                 {
-                    height: 360,
+                    height: 400,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19339,7 +19411,7 @@ ${viewport.innerHTML}
                 },
                 // Row 7: เลขบัตรประจำตัวประชาชน (1 line, never wraps) | { [ชื่อผู้ต้องหา] ผู้ต้องหา
                 {
-                    height: 440,
+                    height: 480,
                     cells: [
                         { w: 2330, sz: 30, indLeft: -20, indRight: -80, text: 'เลขบัตรประจำตัวประชาชน' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19411,7 +19483,7 @@ ${viewport.innerHTML}
                 {
                     height: H_ROW,
                     cells: [
-                        { w: 560, bold: true, sz: 24, text: ' ' + m.officerRank },
+                        { w: 560, bold: true, sz: 24, text: ' ' + (m.officerShortRank || m.officerRank) },
                         { w: 1220, dotted: true, sz: 24, text: '' },
                         { w: 550, align: 'right', bold: true, sz: 24, text: 'บันทึก ' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19430,14 +19502,14 @@ ${viewport.innerHTML}
                         { w: 3930, dotted: false, text: '  ' + (m.careerLine1 || '') }
                     ]
                 },
-                // Row 14: (blank) | [บรรทัดต่ออาชีพ / โทรศัพท์] (Full-width dotted line right above ตั้งบ้านเรือนอยู่บ้านเลขที่ as in Image 2)
+                // Row 14: (blank) | [อาชีพ และ โทรศัพท์] (Full-width dotted line right above ตั้งบ้านเรือนอยู่บ้านเลขที่, Center Aligned)
                 {
                     height: H_ROW,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
-                        { w: 50, leftSolid: true, text: '' },
-                        { w: 8350, dotted: true, text: m.careerLine2 || '' }
+                        { w: 50, leftSolid: true, dotted: true, text: '' },
+                        { w: 8350, dotted: true, align: 'center', text: m.careerLine2 || '' }
                     ]
                 },
                 // Row 15: ตั้งบ้านเรือนอยู่บ้านเลขที่ ... หมู่ที่ ... ตำบล ...
@@ -19521,26 +19593,38 @@ ${viewport.innerHTML}
                         { w: 6850, dotted: true, text: '  ข้าฯขอให้การต่อหน้าพนักงานสอบสวนด้วยความสัตย์จริงดังต่อไปนี้' }
                     ]
                 },
-                // Row 21: ถาม   ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด (NO period '.')
+                // Row 21: ถาม   ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด (NO period '.', hRule='atLeast')
                 {
                     height: H_ROW,
+                    hRule: 'atLeast',
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
-                        { w: 50, leftSolid: true, text: '' },
+                        { w: 50, leftSolid: true, dotted: true, text: '' },
                         { w: 8350, dotted: true, text: `ถาม     ${data.q1QuestionText}` }
                     ]
                 },
-                // Rows 22-24: ตอบ   ... (3 dotted lines at bottom of Page 1, NO period '.')
+                // Rows 22-25: ตอบ   ... (4 dotted lines at bottom of Page 1 matching Image 3, NO period '.', hRule='atLeast')
                 ...data.page1AnsLines.map(ln => ({
                     height: H_ROW,
+                    hRule: 'atLeast',
+                    cells: [
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, dotted: true, text: '' },
+                        { w: 8350, dotted: true, text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '') }
+                    ]
+                })),
+                // Row 26: Vertical black line tail extending slightly below the 4th dotted line to the bottom of Page 1 (matching Image 3)
+                {
+                    height: 380,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
                         { w: 50, leftSolid: true, text: '' },
-                        { w: 8350, dotted: true, text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '') }
+                        { w: 8350, text: '' }
                     ]
-                }))
+                }
             ];
 
             const page1TableXml = compileRowsToWordTable(page1Rows, 20);
@@ -19549,11 +19633,12 @@ ${viewport.innerHTML}
             const pageBreakP = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>`;
 
             // =====================================================================
-            // PAGE 2 TABLE (Matches Image 2 100%: Solid vertical border on RIGHT + top dotted line + 25 body rows + 3 signature rows)
+            // PAGE 2 TABLE (Matches Image 2 100%: Solid vertical border on RIGHT + top dotted line + 27 body rows + 3 signature rows reaching bottom of page)
             // =====================================================================
             const page2Rows = [
                 ...data.page2BodyLines.map((ln, idx) => ({
-                    height: 490,
+                    height: 515,
+                    hRule: 'atLeast',
                     cells: [
                         {
                             w: 10800,
@@ -19565,11 +19650,11 @@ ${viewport.innerHTML}
                     ]
                 })),
                 {
-                    height: 490,
+                    height: 515,
                     cells: [{ w: 10800, dotted: true, rightSolid: true, align: 'center', text: 'อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน' }]
                 },
                 {
-                    height: 490,
+                    height: 515,
                     cells: [
                         { w: 3100, dotted: true, align: 'right', text: 'ลงชื่อ' },
                         { w: 4200, dotted: true, text: '' },
@@ -19577,10 +19662,10 @@ ${viewport.innerHTML}
                     ]
                 },
                 {
-                    height: 490,
+                    height: 515,
                     cells: [
                         { w: 3100, dotted: true, align: 'right', text: 'ลงชื่อ' },
-                        { w: 4200, dotted: true, text: '' },
+                        { w: 4200, dotted: true, align: 'left', text: '  ' + (m.officerShortRank || '') },
                         { w: 3500, dotted: true, rightSolid: true, align: 'left', text: 'สอบสวน/พิมพ์/อ่าน' }
                     ]
                 }
@@ -19589,7 +19674,7 @@ ${viewport.innerHTML}
             const page2TableXml = pageBreakP + compileRowsToWordTable(page2Rows, 80);
 
             // =====================================================================
-            // PAGE 3+ TABLES (Matches Image 3 100%: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒... with solid vertical border on LEFT)
+            // PAGE 3+ TABLES (Matches Image 3 100%: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒... with solid vertical border on LEFT reaching bottom of page)
             // =====================================================================
             const contTablesXml = data.continuationPages.map(cp => {
                 const contRows = [
@@ -19603,9 +19688,10 @@ ${viewport.innerHTML}
                             { w: 1800, bottomSolid: true, align: 'right', bold: true, text: `แผ่นที่ ${cp.sheetNoThai}  ` }
                         ]
                     },
-                    // 23 dotted body rows
+                    // 24 dotted body rows (hRule='atLeast' so long edited text never gets clipped)
                     ...cp.rows.map(ln => ({
-                        height: 485,
+                        height: 505,
+                        hRule: 'atLeast',
                         cells: [
                             {
                                 w: 10800,
@@ -19615,13 +19701,13 @@ ${viewport.innerHTML}
                             }
                         ]
                     })),
-                    // Signature rows + 2 blank dotted rows at bottom matching Image 3
+                    // Signature rows + 2 blank dotted rows + bottom vertical border tail matching Image 3
                     {
-                        height: 485,
+                        height: 505,
                         cells: [{ w: 10800, leftSolid: true, dotted: true, align: 'center', text: 'อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน' }]
                     },
                     {
-                        height: 485,
+                        height: 505,
                         cells: [
                             { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
                             { w: 4200, dotted: true, text: '' },
@@ -19629,27 +19715,31 @@ ${viewport.innerHTML}
                         ]
                     },
                     {
-                        height: 485,
+                        height: 505,
                         cells: [
                             { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
-                            { w: 4200, dotted: true, text: '' },
+                            { w: 4200, dotted: true, align: 'left', text: '  ' + (m.officerShortRank || '') },
                             { w: 3500, dotted: true, align: 'left', text: 'สอบสวน/พิมพ์/อ่าน' }
                         ]
                     },
                     {
-                        height: 485,
+                        height: 505,
                         cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
                     },
                     {
-                        height: 485,
+                        height: 505,
                         cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
+                    },
+                    {
+                        height: 240,
+                        cells: [{ w: 10800, leftSolid: true, dotted: false, text: '' }]
                     }
                 ];
                 return pageBreakP + compileRowsToWordTable(contRows, 80);
             }).join('');
 
             const docHeaderOpen = origDocXml.slice(0, origDocXml.indexOf('<w:body>') + 8);
-            const cleanSectPr = `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="620" w:right="550" w:bottom="480" w:left="550" w:header="300" w:footer="300" w:gutter="0"/></w:sectPr>`;
+            const cleanSectPr = `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="560" w:right="550" w:bottom="220" w:left="550" w:header="200" w:footer="150" w:gutter="0"/></w:sectPr>`;
             const newDocXml = `${docHeaderOpen}${page1TableXml}${page2TableXml}${contTablesXml}${cleanSectPr}</w:body></w:document>`;
 
             zip.file('word/document.xml', newDocXml);
