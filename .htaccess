@@ -1,16 +1,38 @@
+# Security: Block direct access to sensitive system, database, and config files
+<FilesMatch "(^\.env|\.sql$|\.db(-wal|-shm)?$|^server\.js$|^package(-lock)?\.json$|^vercel\.json$|^_redirects$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
+
+  # Block sensitive directories (.git, data, node_modules, scratch)
+  RewriteRule ^(\.git|data|node_modules|scratch)(/|$) - [F,L]
+
   # Rewrite /victim-form to victim-form.html
   RewriteRule ^victim-form/?$ victim-form.html [L,QSA]
   RewriteRule ^victim-form/(.*)$ victim-form.html [L,QSA]
-  
+
   # Static files check
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-  
+
   # Fallback to index.html for SPA
   RewriteRule ^(.*)$ index.html [L,QSA]
 </IfModule>

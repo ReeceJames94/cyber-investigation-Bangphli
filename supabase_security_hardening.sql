@@ -32,7 +32,74 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 
 -- 2. ลบ Policy เดิมที่เปิดให้ anon บนทุกตาราง แล้วสร้าง Policy ใหม่สำหรับ authenticated เท่านั้น
 
--- 2.1 public.users (เจ้าหน้าที่ตำรวจ - ห้าม anon อ่าน username/password_hash/salt!)
+-- 2.0 ฟังก์ชันช่วยตรวจสอบสิทธิ์ Admin และความเป็นเจ้าของแถว (SECURITY DEFINER + search_path = public)
+CREATE OR REPLACE FUNCTION public.is_station_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+    SELECT COALESCE(
+        (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+        OR EXISTS (
+            SELECT 1
+            FROM public.users u
+            WHERE lower(coalesce(u.status, 'active')) = 'active'
+              AND u.role = 'admin'
+              AND (
+                  u.id = auth.uid()
+                  OR lower(trim(u.username)) = lower(trim(coalesce(auth.jwt() ->> 'email', '')))
+                  OR lower(trim(u.username)) = lower(trim(split_part(coalesce(auth.jwt() ->> 'email', ''), '@', 1)))
+              )
+        ),
+        FALSE
+    );
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_own_user_row(target_id UUID, target_username TEXT)
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+    SELECT auth.uid() IS NOT NULL AND (
+        target_id = auth.uid()
+        OR lower(trim(coalesce(target_username, ''))) = lower(trim(coalesce(auth.jwt() ->> 'email', '')))
+        OR lower(trim(coalesce(target_username, ''))) = lower(trim(split_part(coalesce(auth.jwt() ->> 'email', ''), '@', 1)))
+    );
+$$;
+
+-- Trigger ป้องกันผู้ใช้ทั่วไปเลื่อนสิทธิ์ role/status ของตนเองผ่าน API โดยตรง
+CREATE OR REPLACE FUNCTION public.prevent_self_privilege_escalation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+    IF auth.uid() IS NOT NULL AND NOT public.is_station_admin() THEN
+        IF NEW.role IS DISTINCT FROM OLD.role OR NEW.status IS DISTINCT FROM OLD.status THEN
+            RAISE EXCEPTION 'Forbidden: Only station administrators can modify user role or status';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_prevent_self_privilege_escalation ON public.users;
+CREATE TRIGGER trg_prevent_self_privilege_escalation
+    BEFORE UPDATE ON public.users
+    FOR EACH ROW
+    EXECUTE FUNCTION public.prevent_self_privilege_escalation();
+
+GRANT EXECUTE ON FUNCTION public.is_station_admin() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_own_user_row(UUID, TEXT) TO authenticated;
+
+-- 2.1 public.users (เจ้าหน้าที่ตำรวจ - ห้าม anon อ่านเด็ดขาด, จำกัดการแก้ไขเฉพาะ Admin หรือเจ้าของบัญชี, ลบได้เฉพาะ Admin)
+-- ⚠️ แนะนำเพิ่มเติมใน Supabase Dashboard -> Authentication -> Sign In / Providers:
+--    ปิด "Allow new users to sign up" (ให้สร้างบัญชีผ่าน Admin / Invite User เท่านั้น) เพื่อป้องกันบุคคลภายนอกสมัครบัญชีเอง
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "users_select_all" ON public.users;
 DROP POLICY IF EXISTS "users_insert_all" ON public.users;
@@ -44,9 +111,19 @@ DROP POLICY IF EXISTS "users_auth_update" ON public.users;
 DROP POLICY IF EXISTS "users_auth_delete" ON public.users;
 
 CREATE POLICY "users_auth_select" ON public.users FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
-CREATE POLICY "users_auth_insert" ON public.users FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL AND length(trim(username)) > 0);
-CREATE POLICY "users_auth_update" ON public.users FOR UPDATE TO authenticated USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
-CREATE POLICY "users_auth_delete" ON public.users FOR DELETE TO authenticated USING (auth.uid() IS NOT NULL);
+CREATE POLICY "users_auth_insert" ON public.users FOR INSERT TO authenticated WITH CHECK (
+    auth.uid() IS NOT NULL
+    AND length(trim(username)) > 0
+    AND (
+        public.is_station_admin()
+        OR (public.is_own_user_row(id, username) AND role <> 'admin')
+    )
+);
+CREATE POLICY "users_auth_update" ON public.users FOR UPDATE TO authenticated
+    USING (public.is_station_admin() OR public.is_own_user_row(id, username))
+    WITH CHECK (public.is_station_admin() OR (public.is_own_user_row(id, username) AND role <> 'admin'));
+CREATE POLICY "users_auth_delete" ON public.users FOR DELETE TO authenticated
+    USING (public.is_station_admin());
 
 -- 2.2 public.cases (สารบบคดีหลัก)
 ALTER TABLE public.cases ENABLE ROW LEVEL SECURITY;

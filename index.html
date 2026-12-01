@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.4</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.5</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.4</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.5</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.4</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.5</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.4</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.5</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.4</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.5</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -7983,22 +7983,27 @@
             }
 
             list.forEach(w => {
+                const safeWId = escapeJsStr(w.id);
+                const safeArrestPdfJs = escapeJsStr(w.arrestPdf || '');
+                const safeArrestPdfHtml = escapeHtml(w.arrestPdf || '');
+                const safeWarrantPdfJs = escapeJsStr(w.warrantPdf || '');
+                const safeWarrantPdfHtml = escapeHtml(w.warrantPdf || '');
                 const filedCheckbox = `
                     <div class="space-y-1">
                         <label class="flex items-center gap-1.5 font-semibold text-xs cursor-pointer ${w.filed ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500'}">
-                            <input type="checkbox" ${w.filed ? 'checked' : ''} onchange="toggleWarrantField('${w.id}', 'filed', this.checked)" class="rounded text-blue-600">
+                            <input type="checkbox" ${w.filed ? 'checked' : ''} onchange="toggleWarrantField('${safeWId}', 'filed', this.checked)" class="rounded text-blue-600">
                             <span>${w.filed ? 'ส่งสำนวนแล้ว' : 'ยังไม่ส่งสำนวน'}</span>
                         </label>
                         <div>
-                            <input type="date" value="${w.filedDate || ''}" onchange="updateWarrantDate('${w.id}', 'filedDate', this.value)" class="p-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-xs w-36">
+                            <input type="date" value="${escapeHtml(w.filedDate || '')}" onchange="updateWarrantDate('${safeWId}', 'filedDate', this.value)" class="p-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-xs w-36">
                         </div>
                     </div>
                 `;
 
                 const arrestPdfHtml = w.arrestPdf ? `
                     <div class="pt-1.5">
-                        <a href="javascript:void(0)" onclick="toast('ดาวน์โหลด: ' + '${w.arrestPdf}')" class="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline">
-                            <span>📥</span> <span class="truncate max-w-[280px]" title="${w.arrestPdf}">${w.arrestPdf}</span>
+                        <a href="javascript:void(0)" onclick="toast('ดาวน์โหลด: ' + '${safeArrestPdfJs}')" class="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline">
+                            <span>📥</span> <span class="truncate max-w-[280px]" title="${safeArrestPdfHtml}">${safeArrestPdfHtml}</span>
                         </a>
                     </div>
                 ` : '';
@@ -8006,46 +8011,48 @@
                 const arrestedCheckbox = `
                     <div class="space-y-1">
                         <label class="flex items-center gap-1.5 font-semibold text-xs cursor-pointer ${w.arrested ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}">
-                            <input type="checkbox" ${w.arrested ? 'checked' : ''} onchange="toggleWarrantField('${w.id}', 'arrested', this.checked)" class="rounded text-emerald-600">
+                            <input type="checkbox" ${w.arrested ? 'checked' : ''} onchange="toggleWarrantField('${safeWId}', 'arrested', this.checked)" class="rounded text-emerald-600">
                             <span>${w.arrested ? 'จับกุมแล้ว' : 'ยังไม่จับกุม'}</span>
                         </label>
                         <div>
-                            <input type="date" value="${w.arrestedDate || ''}" onchange="updateWarrantDate('${w.id}', 'arrestedDate', this.value)" class="p-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-xs w-36">
+                            <input type="date" value="${escapeHtml(w.arrestedDate || '')}" onchange="updateWarrantDate('${safeWId}', 'arrestedDate', this.value)" class="p-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-xs w-36">
                         </div>
                         ${arrestPdfHtml}
                     </div>
                 `;
 
                 const warrantPdfHtml = w.warrantPdf ? `
-                    <a href="javascript:void(0)" onclick="toast('เปิดเอกสารหมายจับ: ' + '${w.warrantPdf}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline">
-                        <span>📄</span> <span class="truncate max-w-[150px]">${w.warrantPdf}</span>
+                    <a href="javascript:void(0)" onclick="toast('เปิดเอกสารหมายจับ: ' + '${safeWarrantPdfJs}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline">
+                        <span>📄</span> <span class="truncate max-w-[150px]">${safeWarrantPdfHtml}</span>
                     </a>
                 ` : '<span class="text-slate-400">ไม่มีไฟล์แนบ</span>';
+
+                const suspectDisplay = w.suspect || (w.suspectName ? `${w.idCard ? w.idCard + ' ' : ''}${w.suspectName} (${w.charges || ''})` : '123456897897 นายไม่ดี ไม่ได้แล้ว (ฉ้อโกงประชาชน)');
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                         <td class="p-4 align-top text-center">
                             <div class="flex flex-col items-center gap-1.5">
-                                <button onclick="openEditWarrantModal('${w.id}')" class="inline-flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 font-bold transition text-xs border border-amber-500/20 shadow-sm" title="แก้ไขข้อมูลหมายจับ">
+                                <button onclick="openEditWarrantModal('${safeWId}')" class="inline-flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 font-bold transition text-xs border border-amber-500/20 shadow-sm" title="แก้ไขข้อมูลหมายจับ">
                                     <span>✏️</span> จัดการ
                                 </button>
                                 <div class="inline-flex items-center gap-1">
-                                    <button onclick="printIndividualDossier('${w.id}')" class="text-emerald-600 hover:text-emerald-700 p-1.5 rounded-lg hover:bg-emerald-500/10 transition" title="พิมพ์รายงานสืบสวน 1 ราย (A4)">
+                                    <button onclick="printIndividualDossier('${safeWId}')" class="text-emerald-600 hover:text-emerald-700 p-1.5 rounded-lg hover:bg-emerald-500/10 transition" title="พิมพ์รายงานสืบสวน 1 ราย (A4)">
                                         📄
                                     </button>
-                                    <button onclick="deleteMockWarrant('${w.id}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบหมายจับ">
+                                    <button onclick="deleteMockWarrant('${safeWId}')" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบหมายจับ">
                                         🗑️
                                     </button>
                                 </div>
                             </div>
                         </td>
                         <td class="p-4 align-top">
-                            <div class="font-bold text-rose-600 dark:text-rose-400 text-xs">${w.no}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">${w.court || 'ศาลจังหวัดสมุทรปราการ'}</div>
-                            ${w.date ? `<div class="text-[10px] text-slate-400">ออกเมื่อ: ${w.date}</div>` : ''}
+                            <div class="font-bold text-rose-600 dark:text-rose-400 text-xs">${escapeHtml(w.no)}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(w.court || 'ศาลจังหวัดสมุทรปราการ')}</div>
+                            ${w.date ? `<div class="text-[10px] text-slate-400">ออกเมื่อ: ${escapeHtml(w.date)}</div>` : ''}
                         </td>
                         <td class="p-4 align-top font-medium text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">
-                            ${w.suspect || (w.suspectName ? `${w.idCard ? w.idCard + ' ' : ''}${w.suspectName} (${w.charges || ''})` : '123456897897 นายไม่ดี ไม่ได้แล้ว (ฉ้อโกงประชาชน)')}
+                            ${escapeHtml(suspectDisplay)}
                         </td>
                         <td class="p-4 align-top text-slate-500">
                             ${warrantPdfHtml}
@@ -9588,10 +9595,14 @@ ${currentDocPrintHtml}
                 }
 
                 list.forEach(d => {
-                    const statusClass = d.status.includes('เสร็จสิ้น') || d.status.includes('ตอบกลับ') ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : (d.status.includes('ยกเลิก') ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20');
+                    const safeDId = escapeJsStr(d.id);
+                    const safeDocNoJs = escapeJsStr(d.docNo);
+                    const safeDocNoHtml = escapeHtml(d.docNo);
+                    const safeFileHtml = escapeHtml(d.file || '');
+                    const statusClass = (d.status || '').includes('เสร็จสิ้น') || (d.status || '').includes('ตอบกลับ') ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : ((d.status || '').includes('ยกเลิก') ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20');
                     const fileHtml = d.file ? `
-                        <a href="javascript:void(0)" onclick="openDispatchAttachment('${d.id}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline max-w-[140px] truncate" title="คลิกเพื่อเปิดดู/ดาวน์โหลด/พิมพ์เอกสารแนบ: ${d.file}">
-                            <span>📄</span> <span class="truncate">${d.file}</span>
+                        <a href="javascript:void(0)" onclick="openDispatchAttachment('${safeDId}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline max-w-[140px] truncate" title="คลิกเพื่อเปิดดู/ดาวน์โหลด/พิมพ์เอกสารแนบ: ${safeFileHtml}">
+                            <span>📄</span> <span class="truncate">${safeFileHtml}</span>
                         </a>
                     ` : '<span class="text-slate-400 text-[11px]">ไม่มีไฟล์</span>';
 
@@ -9599,40 +9610,40 @@ ${currentDocPrintHtml}
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                             <td class="p-3 text-center align-top">
                                 <div class="inline-flex items-center gap-1">
-                                    <button onclick="openEditDispatchModal('${d.id}')" class="text-amber-500 hover:text-amber-600 p-1.5 rounded-lg hover:bg-amber-500/10 transition" title="แก้ไขข้อมูล">
+                                    <button onclick="openEditDispatchModal('${safeDId}')" class="text-amber-500 hover:text-amber-600 p-1.5 rounded-lg hover:bg-amber-500/10 transition" title="แก้ไขข้อมูล">
                                         ✏️
                                     </button>
-                                    <button onclick="printDispatchSlip('${d.id}')" class="text-emerald-500 hover:text-emerald-600 p-1.5 rounded-lg hover:bg-emerald-500/10 transition" title="พิมพ์ใบนำส่งหนังสือ">
+                                    <button onclick="printDispatchSlip('${safeDId}')" class="text-emerald-500 hover:text-emerald-600 p-1.5 rounded-lg hover:bg-emerald-500/10 transition" title="พิมพ์ใบนำส่งหนังสือ">
                                         📄
                                     </button>
-                                    <button onclick="copyDispatchInfo('${d.id}')" class="text-sky-500 hover:text-sky-600 p-1.5 rounded-lg hover:bg-sky-500/10 transition" title="คัดลอกข้อความสรุป">
+                                    <button onclick="copyDispatchInfo('${safeDId}')" class="text-sky-500 hover:text-sky-600 p-1.5 rounded-lg hover:bg-sky-500/10 transition" title="คัดลอกข้อความสรุป">
                                         📋
                                     </button>
-                                    <button onclick="deleteDispatchDoc('${d.id}')" class="text-rose-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบรายการ">
+                                    <button onclick="deleteDispatchDoc('${safeDId}')" class="text-rose-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบรายการ">
                                         🗑️
                                     </button>
                                 </div>
                             </td>
                             <td class="p-3 align-top">
                                 <div class="font-bold text-amber-600 dark:text-amber-400 font-mono flex items-center gap-1.5">
-                                    <span>${d.docNo}</span>
-                                    <button type="button" onclick="navigator.clipboard.writeText('${d.docNo}'); toast('คัดลอก ${d.docNo}');" class="text-slate-400 hover:text-amber-500 text-[10px]" title="คัดลอกเลขที่หนังสือ">📋</button>
+                                    <span>${safeDocNoHtml}</span>
+                                    <button type="button" onclick="navigator.clipboard.writeText('${safeDocNoJs}'); toast('คัดลอก ' + '${safeDocNoJs}');" class="text-slate-400 hover:text-amber-500 text-[10px]" title="คัดลอกเลขที่หนังสือ">📋</button>
                                 </div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">${d.date}</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(d.date)}</div>
                             </td>
-                            <td class="p-3 align-top font-medium text-slate-700 dark:text-slate-300">${d.from}</td>
-                            <td class="p-3 align-top text-slate-800 dark:text-slate-200 font-medium">${d.to}</td>
+                            <td class="p-3 align-top font-medium text-slate-700 dark:text-slate-300">${escapeHtml(d.from)}</td>
+                            <td class="p-3 align-top text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(d.to)}</td>
                             <td class="p-3 align-top">
-                                <div class="font-medium text-slate-900 dark:text-white">${d.subject}</div>
-                                ${d.caseNo ? `<div class="text-[11px] text-sky-500 mt-0.5">คดี: ${d.caseNo}</div>` : ''}
+                                <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(d.subject)}</div>
+                                ${d.caseNo ? `<div class="text-[11px] text-sky-500 mt-0.5">คดี: ${escapeHtml(d.caseNo)}</div>` : ''}
                             </td>
-                            <td class="p-3 align-top text-slate-600 dark:text-slate-300">${d.officer}</td>
+                            <td class="p-3 align-top text-slate-600 dark:text-slate-300">${escapeHtml(d.officer)}</td>
                             <td class="p-3 align-top">${fileHtml}</td>
                             <td class="p-3 align-top">
-                                <button type="button" onclick="toggleDispatchStatus('${d.id}')" title="คลิกเพื่อสลับสถานะด่วน" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer hover:opacity-80 ${statusClass}">
-                                    <span>${d.status}</span> <span class="text-[9px] opacity-70">🔄</span>
+                                <button type="button" onclick="toggleDispatchStatus('${safeDId}')" title="คลิกเพื่อสลับสถานะด่วน" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer hover:opacity-80 ${statusClass}">
+                                    <span>${escapeHtml(d.status)}</span> <span class="text-[9px] opacity-70">🔄</span>
                                 </button>
-                                ${d.trackingNo ? `<div class="text-[10px] text-slate-400 mt-1 font-mono">${d.channel}: ${d.trackingNo}</div>` : `<div class="text-[10px] text-slate-400 mt-1">${d.channel}</div>`}
+                                ${d.trackingNo ? `<div class="text-[10px] text-slate-400 mt-1 font-mono">${escapeHtml(d.channel)}: ${escapeHtml(d.trackingNo)}</div>` : `<div class="text-[10px] text-slate-400 mt-1">${escapeHtml(d.channel)}</div>`}
                             </td>
                         </tr>
                     `;
@@ -9673,10 +9684,14 @@ ${currentDocPrintHtml}
                 }
 
                 list.forEach(r => {
-                    const statusClass = r.status.includes('แล้วเสร็จ') ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : (r.status.includes('สืบสวน') ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20');
+                    const safeRId = escapeJsStr(r.id);
+                    const safeReceiptNoJs = escapeJsStr(r.receiptNo);
+                    const safeReceiptNoHtml = escapeHtml(r.receiptNo);
+                    const safeRFileHtml = escapeHtml(r.file || '');
+                    const statusClass = (r.status || '').includes('แล้วเสร็จ') ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : ((r.status || '').includes('สืบสวน') ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20');
                     const fileHtml = r.file ? `
-                        <a href="javascript:void(0)" onclick="openReceiptAttachment('${r.id}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline max-w-[140px] truncate" title="คลิกเพื่อเปิดดู/ดาวน์โหลด/พิมพ์เอกสารแนบ: ${r.file}">
-                            <span>📄</span> <span class="truncate">${r.file}</span>
+                        <a href="javascript:void(0)" onclick="openReceiptAttachment('${safeRId}')" class="inline-flex items-center gap-1 text-blue-500 hover:underline max-w-[140px] truncate" title="คลิกเพื่อเปิดดู/ดาวน์โหลด/พิมพ์เอกสารแนบ: ${safeRFileHtml}">
+                            <span>📄</span> <span class="truncate">${safeRFileHtml}</span>
                         </a>
                     ` : '<span class="text-slate-400 text-[11px]">ไม่มีไฟล์</span>';
 
@@ -9684,38 +9699,38 @@ ${currentDocPrintHtml}
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                             <td class="p-3 text-center align-top">
                                 <div class="inline-flex items-center gap-1">
-                                    <button onclick="openEditReceiptModal('${r.id}')" class="text-blue-500 hover:text-blue-600 p-1.5 rounded-lg hover:bg-blue-500/10 transition" title="แก้ไขข้อมูล">
+                                    <button onclick="openEditReceiptModal('${safeRId}')" class="text-blue-500 hover:text-blue-600 p-1.5 rounded-lg hover:bg-blue-500/10 transition" title="แก้ไขข้อมูล">
                                         ✏️
                                     </button>
-                                    <button onclick="copyReceiptInfo('${r.id}')" class="text-sky-500 hover:text-sky-600 p-1.5 rounded-lg hover:bg-sky-500/10 transition" title="คัดลอกข้อความสรุป">
+                                    <button onclick="copyReceiptInfo('${safeRId}')" class="text-sky-500 hover:text-sky-600 p-1.5 rounded-lg hover:bg-sky-500/10 transition" title="คัดลอกข้อความสรุป">
                                         📋
                                     </button>
-                                    <button onclick="deleteReceiptDoc('${r.id}')" class="text-rose-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบรายการ">
+                                    <button onclick="deleteReceiptDoc('${safeRId}')" class="text-rose-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-500/10 transition" title="ลบรายการ">
                                         🗑️
                                     </button>
                                 </div>
                             </td>
                             <td class="p-3 align-top">
                                 <div class="font-bold text-blue-600 dark:text-blue-400 font-mono flex items-center gap-1.5">
-                                    <span>${r.receiptNo}</span>
-                                    <button type="button" onclick="navigator.clipboard.writeText('${r.receiptNo}'); toast('คัดลอก ${r.receiptNo}');" class="text-slate-400 hover:text-blue-500 text-[10px]" title="คัดลอกเลขทะเบียนรับ">📋</button>
+                                    <span>${safeReceiptNoHtml}</span>
+                                    <button type="button" onclick="navigator.clipboard.writeText('${safeReceiptNoJs}'); toast('คัดลอก ' + '${safeReceiptNoJs}');" class="text-slate-400 hover:text-blue-500 text-[10px]" title="คัดลอกเลขทะเบียนรับ">📋</button>
                                 </div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">${r.date}</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.date)}</div>
                             </td>
                             <td class="p-3 align-top">
-                                <div class="font-bold text-slate-800 dark:text-slate-200">${r.originDocNo}</div>
-                                <div class="text-[11px] text-slate-400">ลงวันที่ ${r.originDate || '-'}</div>
+                                <div class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(r.originDocNo)}</div>
+                                <div class="text-[11px] text-slate-400">ลงวันที่ ${escapeHtml(r.originDate || '-')}</div>
                             </td>
-                            <td class="p-3 align-top font-medium text-slate-700 dark:text-slate-300">${r.from}</td>
-                            <td class="p-3 align-top text-slate-600 dark:text-slate-400">${r.to}</td>
-                            <td class="p-3 align-top font-medium text-slate-900 dark:text-white">${r.subject}</td>
-                            <td class="p-3 align-top text-slate-600 dark:text-slate-300">${r.assignTo}</td>
+                            <td class="p-3 align-top font-medium text-slate-700 dark:text-slate-300">${escapeHtml(r.from)}</td>
+                            <td class="p-3 align-top text-slate-600 dark:text-slate-400">${escapeHtml(r.to)}</td>
+                            <td class="p-3 align-top font-medium text-slate-900 dark:text-white">${escapeHtml(r.subject)}</td>
+                            <td class="p-3 align-top text-slate-600 dark:text-slate-300">${escapeHtml(r.assignTo)}</td>
                             <td class="p-3 align-top">${fileHtml}</td>
                             <td class="p-3 align-top">
-                                <button type="button" onclick="toggleReceiptStatus('${r.id}')" title="คลิกเพื่อสลับสถานะด่วน" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer hover:opacity-80 ${statusClass}">
-                                    <span>${r.status}</span> <span class="text-[9px] opacity-70">🔄</span>
+                                <button type="button" onclick="toggleReceiptStatus('${safeRId}')" title="คลิกเพื่อสลับสถานะด่วน" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer hover:opacity-80 ${statusClass}">
+                                    <span>${escapeHtml(r.status)}</span> <span class="text-[9px] opacity-70">🔄</span>
                                 </button>
-                                ${r.action ? `<div class="text-[10px] text-slate-400 mt-1">${r.action}</div>` : ''}
+                                ${r.action ? `<div class="text-[10px] text-slate-400 mt-1">${escapeHtml(r.action)}</div>` : ''}
                             </td>
                         </tr>
                     `;
@@ -9935,7 +9950,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.4'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.5'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14428,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.4';
+        const PORTAL_APP_VERSION = '2.7.5';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -14668,6 +14683,24 @@ ${currentDocPrintHtml}
                 // ล้าง key ใน memory/sessionStorage เมื่อออกจากระบบ (ยกเว้นกรณีผู้ใช้บันทึกไว้บนเครื่องสถานีอย่างชัดเจน)
                 try { if (!localStorage.getItem('cyber_zk_station_master_key')) ZeroKnowledgeCrypto.clearSavedMasterKey(); } catch (_) {}
             }
+            // PDPA Security: Purge cached plaintext PII / case records from browser storage on logout (shared station PC protection)
+            const sensitiveCacheKeys = [
+                'cyber_cases',
+                'cyber_dispatch_docs',
+                'cyber_receipt_docs',
+                'cyber_warrants',
+                'cyber_arrest_records',
+                'cyber_deleted_cases',
+                'cyber_deleted_warrants',
+                'cyber_auth_user_cache',
+                'cyber_last_unlocked_user'
+            ];
+            for (const k of sensitiveCacheKeys) {
+                try { localStorage.removeItem(k); } catch (_) {}
+                try { sessionStorage.removeItem(k); } catch (_) {}
+            }
+            if (Array.isArray(mockCases)) mockCases.length = 0;
+
             setAuthToken('');
             currentAuthUser = null;
             currentLoggedInUser = null;
@@ -14676,7 +14709,7 @@ ${currentDocPrintHtml}
             if (selfBannerEl) selfBannerEl.classList.add('hidden');
             _inquiryPreviewReadOnly = false;
             if (typeof renderInquiry === 'function') renderInquiry();
-            toast('🚪 ออกจากระบบเรียบร้อยแล้ว');
+            toast('🚪 ออกจากระบบและล้างแคชข้อมูลส่วนบุคคลในเบราว์เซอร์เรียบร้อยแล้ว');
             openModal('policeLoginModal');
         }
 
@@ -14972,7 +15005,7 @@ ${currentDocPrintHtml}
                     renderAuditLogsTable(loadedAuditLogs);
                     updateAuditStats(loadedAuditLogs);
                 } else {
-                    if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-rose-400 font-bold">⚠️ ${result.data.error || 'ไม่มีสิทธิ์เข้าดู Audit Log'}</td></tr>`;
+                    if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-rose-400 font-bold">⚠️ ${escapeHtml(result.data.error || 'ไม่มีสิทธิ์เข้าดู Audit Log')}</td></tr>`;
                 }
                 return;
             }
@@ -18249,6 +18282,17 @@ ${currentDocPrintHtml}
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsStr(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\r/g, '')
+                .replace(/\n/g, ' ');
         }
 
         function updateInterrogationField(idx, field, val) {

@@ -809,6 +809,13 @@ function applySecurityHeaders(res, req) {
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+    res.setHeader(
+        'Content-Security-Policy',
+        "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://api.qrserver.com https://*.supabase.co https://www.gstatic.com https://maps.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net http://localhost:* http://127.0.0.1:*; frame-src 'self' blob: https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    );
+    if (req?.socket?.encrypted || String(req?.headers?.['x-forwarded-proto'] || '').toLowerCase() === 'https') {
+        res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
 }
 
 function sendJson(res, statusCode, data) {
@@ -2511,10 +2518,11 @@ const server = http.createServer(async (req, res) => {
             safePath = '/victim-form.html';
         }
 
-        const filePath = path.join(__dirname, safePath);
+        const resolvedRoot = path.resolve(__dirname);
+        const filePath = path.resolve(resolvedRoot, safePath.replace(/^[\/\\]+/, ''));
 
-        // Security check: must stay within root
-        if (!filePath.startsWith(__dirname)) {
+        // Security check: must stay strictly within workspace root (with path.sep boundary)
+        if (filePath !== resolvedRoot && !filePath.startsWith(resolvedRoot + path.sep)) {
             res.writeHead(403);
             res.end('Access Denied');
             return;
