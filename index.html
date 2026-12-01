@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.0</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.1</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.0</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.1</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.0</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.1</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.0</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.1</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.0</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.1</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9935,7 +9935,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.0'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.1'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14413,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.0';
+        const PORTAL_APP_VERSION = '2.7.1';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -19311,13 +19311,37 @@ ${viewport.innerHTML}
             }
 
             // =====================================================================
-            // PAGE 1 TABLE (Matches Image 2 & Image 3 100%: Left Col = 2330 + 70 gap = 2400 dxa, Right Col = 50 gap + 8350 = 8400 dxa, Total = 10800 dxa)
+            // UNIFIED HEADER-BACKGROUND + NATURAL WORD PARAGRAPH ARCHITECTURE
+            // - Page 1 Top Form (Rows 0..20 = 23 * H_LINE) lives directly in document.xml (100% black & directly editable in Word)
+            // - Dotted lines, vertical borders, Page 3+ header, and bottom signature blocks live in Header (Behind Text)
+            // - ALL ถาม / ตอบ (Q1..Qn) live in document.xml as normal <w:p> paragraphs with exact line spacing = H_LINE (535 dxa)
+            //   so typing/editing long text in Word wraps naturally onto dotted lines, pushes subsequent Q&As down, and flows across pages automatically!
             // =====================================================================
-            const H_ROW = 545;
+            const H_LINE = 535;
+            const TOP_MAR = 560;
+            const LEFT_MAR = 550;
+            const H_ROW = H_LINE;
+
+            // Helper to create an anchored DrawingML box inside Header XML (either behindDoc="1" background table, or layout wrap blocker)
+            function makeHeaderAnchoredBoxXml({ id, xDxa, yDxa, wDxa, hDxa, behindDoc = true, wrapMode = 'none', innerXml = '' }) {
+                const xEmu = Math.round(xDxa * 635);
+                const yEmu = Math.round(yDxa * 635);
+                const wEmu = Math.round(wDxa * 635);
+                const hEmu = Math.round(hDxa * 635);
+                let wrapXml = '<wp:wrapNone/>';
+                if (wrapMode === 'topAndBottom') wrapXml = '<wp:wrapTopAndBottom/>';
+                else if (wrapMode === 'squareRight') wrapXml = '<wp:wrapSquare wrapText="right"/>';
+                const txbxContent = innerXml
+                    ? `${innerXml}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>`
+                    : `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>`;
+                return `<w:r><w:rPr><w:noProof/></w:rPr><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${251650000 + id}" behindDoc="${behindDoc ? 1 : 0}" locked="0" layoutInCell="0" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>${xEmu}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>${yEmu}</wp:posOffset></wp:positionV><wp:extent cx="${wEmu}" cy="${hEmu}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>${wrapXml}<wp:docPr id="${id}" name="StmtBg_${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr><a:spLocks noChangeArrowheads="1"/></wps:cNvSpPr><wps:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="${wEmu}" cy="${hEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr><wps:txbx><w:txbxContent>${txbxContent}</w:txbxContent></wps:txbx><wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0"><a:noAutofit/></wps:bodyPr></wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></mc:Choice></mc:AlternateContent></w:r>`;
+            }
+
+            // PAGE 1 TOP FORM TABLE (Rows 0..20 = exact 23 * H_LINE = 12,305 dxa)
             const page1Rows = [
-                // Row 0: Garuda emblem
+                // Row 0: Garuda emblem (3 * H_LINE = 1605 dxa)
                 {
-                    height: 1600,
+                    height: 1605,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19327,7 +19351,7 @@ ${viewport.innerHTML}
                 },
                 // Row 1: สำนักงานตำรวจแห่งชาติ
                 {
-                    height: 480,
+                    height: H_ROW,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19335,9 +19359,9 @@ ${viewport.innerHTML}
                         { w: 8350, align: 'center', bold: true, sz: 38, text: 'สำนักงานตำรวจแห่งชาติ' }
                     ]
                 },
-                // Row 2: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน (with centered solid bottom border as in Image 2)
+                // Row 2: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน (with centered solid bottom border)
                 {
-                    height: 540,
+                    height: H_ROW,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19382,9 +19406,9 @@ ${viewport.innerHTML}
                         { w: 1960, dotted: true, align: 'center', text: m.stmtYear }
                     ]
                 },
-                // Row 5: เป็น ผู้กล่าวหา | { [ชื่อผู้กล่าวหา] ผู้กล่าวหา
+                // Rows 5-7: เป็น ผู้กล่าวหา / คดีระหว่าง { (555 + 495 + 555 = 1605 = 3 * H_LINE)
                 {
-                    height: 480,
+                    height: 555,
                     cells: [
                         { w: 620, dotted: true, text: 'เป็น' },
                         { w: 1710, dotted: true, align: 'center', text: m.victimRoleLabel },
@@ -19398,7 +19422,7 @@ ${viewport.innerHTML}
                 },
                 // Row 6: (blank) | คดีระหว่าง
                 {
-                    height: 400,
+                    height: 495,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19411,7 +19435,7 @@ ${viewport.innerHTML}
                 },
                 // Row 7: เลขบัตรประจำตัวประชาชน (1 line, never wraps) | { [ชื่อผู้ต้องหา] ผู้ต้องหา
                 {
-                    height: 480,
+                    height: 555,
                     cells: [
                         { w: 2330, sz: 30, indLeft: -20, indRight: -80, text: 'เลขบัตรประจำตัวประชาชน' },
                         { w: 70, rightSolid: true, text: '' },
@@ -19592,69 +19616,64 @@ ${viewport.innerHTML}
                         { w: 1500, text: 'ขอให้ถ้อยคำว่า' },
                         { w: 6850, dotted: true, text: '  ข้าฯขอให้การต่อหน้าพนักงานสอบสวนด้วยความสัตย์จริงดังต่อไปนี้' }
                     ]
-                },
-                // Row 21: ถาม   ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด (NO period '.', hRule='atLeast')
-                {
-                    height: H_ROW,
-                    hRule: 'atLeast',
-                    cells: [
-                        { w: 2330, text: '' },
-                        { w: 70, rightSolid: true, text: '' },
-                        { w: 50, leftSolid: true, dotted: true, text: '' },
-                        { w: 8350, dotted: true, text: `ถาม     ${data.q1QuestionText}` }
-                    ]
-                },
-                // Rows 22-25: ตอบ   ... (4 dotted lines at bottom of Page 1 matching Image 3, NO period '.', hRule='atLeast')
-                ...data.page1AnsLines.map(ln => ({
-                    height: H_ROW,
-                    hRule: 'atLeast',
-                    cells: [
-                        { w: 2330, text: '' },
-                        { w: 70, rightSolid: true, text: '' },
-                        { w: 50, leftSolid: true, dotted: true, text: '' },
-                        { w: 8350, dotted: true, text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '') }
-                    ]
-                })),
-                // Row 26: Vertical black line tail extending slightly below the 4th dotted line to the bottom of Page 1 (matching Image 3)
-                {
-                    height: 380,
-                    cells: [
-                        { w: 2330, text: '' },
-                        { w: 70, rightSolid: true, text: '' },
-                        { w: 50, leftSolid: true, text: '' },
-                        { w: 8350, text: '' }
-                    ]
                 }
             ];
 
-            const page1TableXml = compileRowsToWordTable(page1Rows, 20);
-
-            // Compact page break paragraph (20 dxa = 1pt tall so it never creates an extra blank page)
-            const pageBreakP = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>`;
+            const page1TopTableXml = compileRowsToWordTable(page1Rows, 20);
 
             // =====================================================================
-            // PAGE 2 TABLE (Matches Image 2 100%: Solid vertical border on RIGHT + top dotted line + 27 body rows + 3 signature rows reaching bottom of page)
+            // HEADERS (BEHIND TEXT) FOR PAGE 1, PAGE 2 (EVEN), AND PAGE 3+ (ODD)
             // =====================================================================
-            const page2Rows = [
-                ...data.page2BodyLines.map((ln, idx) => ({
-                    height: 515,
-                    hRule: 'atLeast',
+            const HDR_OPEN = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 wp14">`;
+            const HDR_CLOSE = `</w:hdr>`;
+            const EMPTY_FTR_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p></w:ftr>`;
+
+            // 1) header1.xml (First Page = Page 1 bottom 5 dotted lines + vertical tail + left-column wrapSquare + bottom page-1 boundary)
+            const p1BgRows = [];
+            for (let i = 0; i < 5; i++) {
+                p1BgRows.push({
+                    height: H_LINE,
                     cells: [
-                        {
-                            w: 10800,
-                            topDotted: idx === 0,
-                            dotted: true,
-                            rightSolid: true,
-                            text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '')
-                        }
+                        { w: 2330, text: '' },
+                        { w: 70, rightSolid: true, text: '' },
+                        { w: 50, leftSolid: true, dotted: true, text: '' },
+                        { w: 8350, dotted: true, text: '' }
                     ]
-                })),
+                });
+            }
+            p1BgRows.push({
+                height: 360,
+                cells: [
+                    { w: 2330, text: '' },
+                    { w: 70, rightSolid: true, text: '' },
+                    { w: 50, leftSolid: true, text: '' },
+                    { w: 8350, text: '' }
+                ]
+            });
+            const p1BgTableXml = compileRowsToWordTable(p1BgRows, 20);
+            const header1Xml = `${HDR_OPEN}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>${
+                makeHeaderAnchoredBoxXml({ id: 101, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE, wDxa: 11000, hDxa: 5 * H_LINE + 420, behindDoc: true, wrapMode: 'none', innerXml: p1BgTableXml })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 103, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE + 40, wDxa: 2450, hDxa: 5 * H_LINE - 40, behindDoc: false, wrapMode: 'squareRight', innerXml: '' })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 104, xDxa: LEFT_MAR, yDxa: TOP_MAR + 28 * H_LINE + 60, wDxa: 10800, hDxa: 900, behindDoc: false, wrapMode: 'topAndBottom', innerXml: '' })
+            }</w:p>${HDR_CLOSE}`;
+
+            // 2) header2.xml (Even Pages = Page 2, 4, 6...: 25 dotted rows + 3 signature rows + solid vertical line on RIGHT)
+            const p2BgRows = [];
+            for (let i = 0; i < 25; i++) {
+                p2BgRows.push({
+                    height: H_LINE,
+                    cells: [{ w: 10800, topDotted: i === 0, dotted: true, rightSolid: true, text: '' }]
+                });
+            }
+            p2BgRows.push(
                 {
-                    height: 515,
+                    height: H_LINE,
                     cells: [{ w: 10800, dotted: true, rightSolid: true, align: 'center', text: 'อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน' }]
                 },
                 {
-                    height: 515,
+                    height: H_LINE,
                     cells: [
                         { w: 3100, dotted: true, align: 'right', text: 'ลงชื่อ' },
                         { w: 4200, dotted: true, text: '' },
@@ -19662,85 +19681,159 @@ ${viewport.innerHTML}
                     ]
                 },
                 {
-                    height: 515,
+                    height: H_LINE,
                     cells: [
                         { w: 3100, dotted: true, align: 'right', text: 'ลงชื่อ' },
                         { w: 4200, dotted: true, align: 'left', text: '  ' + (m.officerShortRank || '') },
                         { w: 3500, dotted: true, rightSolid: true, align: 'left', text: 'สอบสวน/พิมพ์/อ่าน' }
                     ]
                 }
+            );
+            const p2BgTableXml = compileRowsToWordTable(p2BgRows, 80);
+            const header2Xml = `${HDR_OPEN}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>${
+                makeHeaderAnchoredBoxXml({ id: 201, xDxa: LEFT_MAR, yDxa: TOP_MAR, wDxa: 11000, hDxa: 28 * H_LINE + 100, behindDoc: true, wrapMode: 'none', innerXml: p2BgTableXml })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 202, xDxa: LEFT_MAR, yDxa: TOP_MAR + 25 * H_LINE, wDxa: 10800, hDxa: 3 * H_LINE + 300, behindDoc: false, wrapMode: 'topAndBottom', innerXml: '' })
+            }</w:p>${HDR_CLOSE}`;
+
+            // 3) header3.xml (Odd Continuation Pages = Page 3, 5, 7...: ใบต่อคำให้การ header + dynamic sheet no + 22 dotted rows + 3 signature rows + 2 blank dotted rows + tail + solid vertical line on LEFT)
+            const dynamicSheetRunsXml =
+                runTxt('แผ่นที่ ', 32, true) +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="begin"/></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:instrText xml:space="preserve"> = ( </w:instrText></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="begin"/></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="separate"/></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:t>3</w:t></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="end"/></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:instrText xml:space="preserve"> - 1 ) / 2 \\# 0 </w:instrText></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="separate"/></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:t>1</w:t></w:r>` +
+                `<w:r><w:rPr>${makeRPr(32, true)}</w:rPr><w:fldChar w:fldCharType="end"/></w:r>` +
+                runTxt('  ', 32, true);
+
+            const p3BgRows = [
+                {
+                    height: H_LINE,
+                    cells: [
+                        { w: 2000, leftSolid: true, bottomSolid: true, bold: true, text: 'ใบต่อคำให้การของ' },
+                        { w: 5200, bottomSolid: true, align: 'center', bold: true, text: m.victimFullName || '' },
+                        { w: 1800, bottomSolid: true, align: 'center', bold: true, text: 'ผู้กล่าวหา' },
+                        { w: 1800, bottomSolid: true, align: 'right', bold: true, runsXml: dynamicSheetRunsXml }
+                    ]
+                }
             ];
+            for (let i = 0; i < 22; i++) {
+                p3BgRows.push({
+                    height: H_LINE,
+                    cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
+                });
+            }
+            p3BgRows.push(
+                {
+                    height: H_LINE,
+                    cells: [{ w: 10800, leftSolid: true, dotted: true, align: 'center', text: 'อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน' }]
+                },
+                {
+                    height: H_LINE,
+                    cells: [
+                        { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
+                        { w: 4200, dotted: true, text: '' },
+                        { w: 3500, dotted: true, align: 'left', text: 'ผู้กล่าวหา' }
+                    ]
+                },
+                {
+                    height: H_LINE,
+                    cells: [
+                        { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
+                        { w: 4200, dotted: true, align: 'left', text: '  ' + (m.officerShortRank || '') },
+                        { w: 3500, dotted: true, align: 'left', text: 'สอบสวน/พิมพ์/อ่าน' }
+                    ]
+                },
+                {
+                    height: H_LINE,
+                    cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
+                },
+                {
+                    height: H_LINE,
+                    cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
+                },
+                {
+                    height: 240,
+                    cells: [{ w: 10800, leftSolid: true, dotted: false, text: '' }]
+                }
+            );
+            const p3BgTableXml = compileRowsToWordTable(p3BgRows, 80);
+            const header3Xml = `${HDR_OPEN}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>${
+                makeHeaderAnchoredBoxXml({ id: 301, xDxa: LEFT_MAR, yDxa: TOP_MAR, wDxa: 11000, hDxa: 28 * H_LINE + 300, behindDoc: true, wrapMode: 'none', innerXml: p3BgTableXml })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 302, xDxa: LEFT_MAR, yDxa: TOP_MAR, wDxa: 10800, hDxa: H_LINE, behindDoc: false, wrapMode: 'topAndBottom', innerXml: '' })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 303, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE, wDxa: 10800, hDxa: 5 * H_LINE + 300, behindDoc: false, wrapMode: 'topAndBottom', innerXml: '' })
+            }</w:p>${HDR_CLOSE}`;
 
-            const page2TableXml = pageBreakP + compileRowsToWordTable(page2Rows, 80);
+            // Write clean background headers & empty footers into the template zip (using existing rId9/rId10/rId13 & rId11/rId12/rId15)
+            zip.file('word/header1.xml', header1Xml);
+            zip.file('word/header2.xml', header2Xml);
+            zip.file('word/header3.xml', header3Xml);
+            zip.file('word/footer1.xml', EMPTY_FTR_XML);
+            zip.file('word/footer2.xml', EMPTY_FTR_XML);
+            zip.file('word/footer3.xml', EMPTY_FTR_XML);
+
+            // Ensure settings.xml enables evenAndOddHeaders and auto-updates sheet number fields on open
+            let settingsXml = await zip.file('word/settings.xml')?.async('string');
+            if (settingsXml) {
+                if (!settingsXml.includes('<w:evenAndOddHeaders')) {
+                    settingsXml = settingsXml.replace('</w:settings>', '<w:evenAndOddHeaders/></w:settings>');
+                }
+                if (!settingsXml.includes('<w:updateFields')) {
+                    settingsXml = settingsXml.replace('</w:settings>', '<w:updateFields w:val="true"/></w:settings>');
+                }
+                zip.file('word/settings.xml', settingsXml);
+            }
 
             // =====================================================================
-            // PAGE 3+ TABLES (Matches Image 3 100%: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒... with solid vertical border on LEFT reaching bottom of page)
+            // NATURAL FLOWING Q&A PARAGRAPHS (NO TABLE LOCK — WRAPS NATURALLY IN WORD!)
             // =====================================================================
-            const contTablesXml = data.continuationPages.map(cp => {
-                const contRows = [
-                    // Header row with solid black bottom border and 4 aligned columns
-                    {
-                        height: 520,
-                        cells: [
-                            { w: 2000, leftSolid: true, bottomSolid: true, bold: true, text: 'ใบต่อคำให้การของ' },
-                            { w: 5200, bottomSolid: true, align: 'center', bold: true, text: m.victimFullName || '' },
-                            { w: 1800, bottomSolid: true, align: 'center', bold: true, text: 'ผู้กล่าวหา' },
-                            { w: 1800, bottomSolid: true, align: 'right', bold: true, text: `แผ่นที่ ${cp.sheetNoThai}  ` }
-                        ]
-                    },
-                    // 24 dotted body rows (hRule='atLeast' so long edited text never gets clipped)
-                    ...cp.rows.map(ln => ({
-                        height: 505,
-                        hRule: 'atLeast',
-                        cells: [
-                            {
-                                w: 10800,
-                                leftSolid: true,
-                                dotted: true,
-                                text: (ln.prefix ? `${ln.prefix}     ` : '') + (ln.text || '')
-                            }
-                        ]
-                    })),
-                    // Signature rows + 2 blank dotted rows + bottom vertical border tail matching Image 3
-                    {
-                        height: 505,
-                        cells: [{ w: 10800, leftSolid: true, dotted: true, align: 'center', text: 'อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน' }]
-                    },
-                    {
-                        height: 505,
-                        cells: [
-                            { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
-                            { w: 4200, dotted: true, text: '' },
-                            { w: 3500, dotted: true, align: 'left', text: 'ผู้กล่าวหา' }
-                        ]
-                    },
-                    {
-                        height: 505,
-                        cells: [
-                            { w: 3100, leftSolid: true, dotted: true, align: 'right', text: 'ลงชื่อ' },
-                            { w: 4200, dotted: true, align: 'left', text: '  ' + (m.officerShortRank || '') },
-                            { w: 3500, dotted: true, align: 'left', text: 'สอบสวน/พิมพ์/อ่าน' }
-                        ]
-                    },
-                    {
-                        height: 505,
-                        cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
-                    },
-                    {
-                        height: 505,
-                        cells: [{ w: 10800, leftSolid: true, dotted: true, text: '' }]
-                    },
-                    {
-                        height: 240,
-                        cells: [{ w: 10800, leftSolid: true, dotted: false, text: '' }]
-                    }
-                ];
-                return pageBreakP + compileRowsToWordTable(contRows, 80);
-            }).join('');
+            const qaSource = Array.isArray(qas) && qas.length > 0
+                ? qas
+                : ((Array.isArray(interrogationQAList) && interrogationQAList.length > 0) ? interrogationQAList : (c?.interrogationStatements || []));
+
+            function makeQAParagraphXml(prefix, text) {
+                const prefixRuns = prefix
+                    ? `${runTxt(prefix, 32, false)}<w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>`
+                    : '';
+                return `<w:p><w:pPr><w:widowControl w:val="0"/><w:tabs><w:tab w:val="left" w:pos="720"/><w:tab w:val="left" w:pos="3170"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/><w:ind w:left="70" w:right="70"/><w:jc w:val="left"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr>${prefixRuns}${runTxt(text || '', 32, false)}</w:p>`;
+            }
+
+            function emitMultiParagraphQA(prefix, rawText) {
+                const parts = String(rawText || '').replace(/\r/g, '').split('\n').map(s => s.trim()).filter((s, i, arr) => s || arr.length === 1);
+                if (!parts.length) return makeQAParagraphXml(prefix, '');
+                return parts.map((part, idx) => makeQAParagraphXml(idx === 0 ? prefix : '', part)).join('');
+            }
+
+            const qaXmlParts = [];
+            // Q1 (Question 1 starts on Page 1 bottom dotted lines)
+            const q1Obj = qaSource[0] || {
+                question: 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด',
+                answer: ''
+            };
+            const q1AnswerText = resolveTransferPlaceholders(q1Obj.answer || '', c);
+            qaXmlParts.push(emitMultiParagraphQA('ถาม', data.q1QuestionText));
+            qaXmlParts.push(emitMultiParagraphQA('ตอบ', q1AnswerText));
+
+            // Q2..Qn (Flow naturally across Page 1 -> Page 2 -> Page 3+ without any forced page breaks or table locks)
+            for (let i = 1; i < qaSource.length; i++) {
+                const rq = resolveTransferPlaceholders((qaSource[i]?.question || '').trim(), c);
+                const ra = resolveTransferPlaceholders((qaSource[i]?.answer || '').trim(), c);
+                if (!rq && !ra) continue;
+                if (rq) qaXmlParts.push(emitMultiParagraphQA('ถาม', rq));
+                qaXmlParts.push(emitMultiParagraphQA('ตอบ', ra || '-'));
+            }
 
             const docHeaderOpen = origDocXml.slice(0, origDocXml.indexOf('<w:body>') + 8);
-            const cleanSectPr = `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="560" w:right="550" w:bottom="220" w:left="550" w:header="200" w:footer="150" w:gutter="0"/></w:sectPr>`;
-            const newDocXml = `${docHeaderOpen}${page1TableXml}${page2TableXml}${contTablesXml}${cleanSectPr}</w:body></w:document>`;
+            const cleanSectPr = `<w:sectPr><w:headerReference w:type="first" r:id="rId9"/><w:headerReference w:type="even" r:id="rId10"/><w:headerReference w:type="default" r:id="rId13"/><w:footerReference w:type="first" r:id="rId11"/><w:footerReference w:type="even" r:id="rId12"/><w:footerReference w:type="default" r:id="rId15"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${TOP_MAR}" w:right="${LEFT_MAR}" w:bottom="750" w:left="${LEFT_MAR}" w:header="0" w:footer="0" w:gutter="0"/><w:titlePg/></w:sectPr>`;
+            const newDocXml = `${docHeaderOpen}${page1TopTableXml}${qaXmlParts.join('')}${cleanSectPr}</w:body></w:document>`;
 
             zip.file('word/document.xml', newDocXml);
             return await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
