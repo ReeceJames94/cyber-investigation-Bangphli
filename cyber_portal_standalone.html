@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.2</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.3</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.2</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.3</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.2</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.3</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.2</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.3</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.2</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.3</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9935,7 +9935,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.2'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.3'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14413,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.2';
+        const PORTAL_APP_VERSION = '2.7.3';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -18833,9 +18833,10 @@ ${currentDocPrintHtml}
         }
 
         function renderDottedLineHtml(lineObj, extraClass = '') {
-            const pfx = lineObj && lineObj.prefix ? `<span class="font-normal mr-3 shrink-0">${escapeHtml(lineObj.prefix)}</span>` : '';
-            const txt = lineObj && lineObj.text ? `<span class="text-black">${escapeHtml(lineObj.text)}</span>` : '';
-            return `<div class="border-b border-dotted border-black h-[26px] leading-[25px] px-1.5 flex items-baseline overflow-hidden whitespace-nowrap ${extraClass}">${pfx}${txt}</div>`;
+            const pfxTxt = (lineObj && lineObj.prefix) ? escapeHtml(lineObj.prefix) : '';
+            const txt = (lineObj && lineObj.text) ? escapeHtml(lineObj.text) : '';
+            const pfxSpan = (pfxTxt || txt) ? `<span class="font-normal w-[48px] shrink-0 inline-block">${pfxTxt}</span>` : '';
+            return `<div class="border-b border-dotted border-black h-[26px] leading-[25px] px-1.5 flex items-baseline overflow-hidden whitespace-nowrap ${extraClass}">${pfxSpan}<span class="text-black">${txt}</span></div>`;
         }
 
         function renderOfficialStatementFormPreview() {
@@ -19081,8 +19082,8 @@ ${currentDocPrintHtml}
                             </div>
 
                             <!-- Row 21: ถาม (NO period '.') -->
-                            <div class="border-b border-dotted border-black h-[27px] leading-[26px] flex items-baseline overflow-hidden whitespace-nowrap">
-                                <span class="shrink-0 mr-3">ถาม</span>
+                            <div class="border-b border-dotted border-black h-[27px] leading-[26px] px-1.5 flex items-baseline overflow-hidden whitespace-nowrap">
+                                <span class="w-[48px] shrink-0 inline-block">ถาม</span>
                                 <span class="truncate">${escapeHtml(data.q1QuestionText)}</span>
                             </div>
 
@@ -19654,7 +19655,9 @@ ${viewport.innerHTML}
             const header1Xml = `${HDR_OPEN}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>${
                 makeHeaderAnchoredBoxXml({ id: 101, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE, wDxa: 11000, hDxa: 5 * H_LINE + 420, behindDoc: true, wrapMode: 'none', innerXml: p1BgTableXml })
             }${
-                makeHeaderAnchoredBoxXml({ id: 103, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE + 40, wDxa: 2450, hDxa: 5 * H_LINE - 40, behindDoc: false, wrapMode: 'squareRight', innerXml: '' })
+                makeHeaderAnchoredBoxXml({ id: 103, xDxa: LEFT_MAR, yDxa: TOP_MAR + 23 * H_LINE + 40, wDxa: 2450, hDxa: 2 * H_LINE - 40, behindDoc: false, wrapMode: 'squareRight', innerXml: '' })
+            }${
+                makeHeaderAnchoredBoxXml({ id: 105, xDxa: LEFT_MAR, yDxa: TOP_MAR + 25 * H_LINE + 40, wDxa: 3170, hDxa: 3 * H_LINE - 40, behindDoc: false, wrapMode: 'squareRight', innerXml: '' })
             }${
                 makeHeaderAnchoredBoxXml({ id: 104, xDxa: LEFT_MAR, yDxa: TOP_MAR + 28 * H_LINE + 60, wDxa: 10800, hDxa: 900, behindDoc: false, wrapMode: 'topAndBottom', innerXml: '' })
             }</w:p>${HDR_CLOSE}`;
@@ -19803,7 +19806,12 @@ ${viewport.innerHTML}
                 const prefixRuns = prefix
                     ? `${runTxt(prefix, 32, false)}<w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>`
                     : '';
-                return `<w:p><w:pPr><w:widowControl w:val="0"/><w:tabs><w:tab w:val="left" w:pos="720"/><w:tab w:val="left" w:pos="3170"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/><w:ind w:left="70" w:right="70"/><w:jc w:val="left"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr>${prefixRuns}${runTxt(text || '', 32, false)}</w:p>`;
+                // Hanging indent (left=790, hanging=720) keeps ถาม/ตอบ cleanly in the left margin column
+                // and aligns all wrapped lines and multi-line (\n) continuation paragraphs straight underneath the text column!
+                const indXml = prefix
+                    ? `<w:ind w:left="790" w:right="70" w:hanging="720"/>`
+                    : `<w:ind w:left="790" w:right="70"/>`;
+                return `<w:p><w:pPr><w:widowControl w:val="0"/><w:tabs><w:tab w:val="left" w:pos="790"/><w:tab w:val="left" w:pos="3170"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/>${indXml}<w:jc w:val="left"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr>${prefixRuns}${runTxt(text || '', 32, false)}</w:p>`;
             }
 
             function emitMultiParagraphQA(prefix, rawText) {
