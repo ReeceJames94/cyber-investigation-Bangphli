@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.3</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.4</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.3</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.4</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.3</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.4</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.3</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.4</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.3</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.4</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9935,7 +9935,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.3'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.4'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14413,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.3';
+        const PORTAL_APP_VERSION = '2.7.4';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -18879,7 +18879,7 @@ ${currentDocPrintHtml}
 
             // 1. PAGE 1 HTML (Matches Image 1 100%, row-by-row aligned across vertical border, NO dot after ถาม/ตอบ)
             const page1Html = `
-                <div id="stmt-a4-page-1" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 11mm 12mm 11mm 12mm; font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
+                <div id="stmt-a4-page-1" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 11mm 12mm 11mm 12mm; font-family: 'TH SarabunIT๙', 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
                     <div class="absolute top-2 right-4 text-[11px] font-sans font-bold text-slate-400 print:hidden">หน้าที่ ๑ (ตามภาพที่ 1: บันทึกคำให้การของผู้ร้องทุกข์ ผู้กล่าวหา หรือพยาน)</div>
                     <div class="grid" style="grid-template-columns: 42mm 1fr; min-height: 273mm;">
                         <!-- LEFT COLUMN (With solid vertical black line on the right) -->
@@ -19097,7 +19097,7 @@ ${currentDocPrintHtml}
 
             // 2. PAGE 2 HTML (Matches Image 2 100%: Solid vertical black line on RIGHT + top dotted line + dotted rows + bottom signature block)
             const page2Html = `
-                <div id="stmt-a4-page-2" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 13mm 18mm 13mm 15mm; font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
+                <div id="stmt-a4-page-2" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 13mm 18mm 13mm 15mm; font-family: 'TH SarabunIT๙', 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
                     <div class="absolute top-2 right-4 text-[11px] font-sans font-bold text-slate-400 print:hidden">หน้าที่ ๒ (ตามภาพที่ 2: ด้านหลังแผ่นแรก เส้นขอบตั้งด้านขวา + ลงลายมือชื่อท้ายหน้า)</div>
                     <div class="border-r-[1.8px] border-t border-t-dotted border-black flex flex-col" style="min-height: 268mm;">
                         ${data.page2BodyLines.map(ln => renderDottedLineHtml(ln)).join('')}
@@ -19120,7 +19120,7 @@ ${currentDocPrintHtml}
 
             // 3. PAGE 3+ HTML (Matches Image 3 100%: ใบต่อคำให้การของ ... ผู้กล่าวหา แผ่นที่ ๑, ๒... with solid vertical line on LEFT + solid header divider + dotted lines + signature block)
             const contPagesHtml = data.continuationPages.map(cp => `
-                <div id="stmt-a4-page-${cp.pageNumber}" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 13mm 15mm 13mm 18mm; font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
+                <div id="stmt-a4-page-${cp.pageNumber}" class="stmt-a4-sheet bg-white text-black shadow-2xl relative select-text" style="width: 210mm; min-height: 297mm; padding: 13mm 15mm 13mm 18mm; font-family: 'TH SarabunIT๙', 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 15.5px; line-height: 1.35;">
                     <div class="absolute top-2 right-4 text-[11px] font-sans font-bold text-slate-400 print:hidden">หน้าที่ ${toThaiNumerals(String(cp.pageNumber))} (ตามภาพที่ 3: ใบต่อคำให้การของ ผู้กล่าวหา แผ่นที่ ${cp.sheetNoThai})</div>
                     <div class="border-l-[1.8px] border-black flex flex-col" style="min-height: 268mm;">
                         <!-- Header Row with solid black bottom border -->
@@ -19173,7 +19173,7 @@ ${currentDocPrintHtml}
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 portrait; margin: 0; }
-  body { margin: 0; padding: 0; background: #fff; font-family: 'TH SarabunPSK', 'Sarabun', sans-serif; }
+  body { margin: 0; padding: 0; background: #fff; font-family: 'TH SarabunIT๙', 'TH SarabunPSK', 'Sarabun', sans-serif; }
   .stmt-a4-sheet { page-break-after: always; box-shadow: none !important; margin: 0 auto !important; }
   .stmt-a4-sheet:last-child { page-break-after: auto; }
 </style>
@@ -19194,10 +19194,12 @@ ${viewport.innerHTML}
             const zip = await JSZip.loadAsync(templateBytes);
             const origDocXml = await zip.file('word/document.xml').async('string');
 
-            // Normalize styles.xml to black text
+            // Normalize styles.xml to black text and TH SarabunIT๙ everywhere
             let stylesXml = await zip.file('word/styles.xml')?.async('string');
             if (stylesXml) {
-                stylesXml = stylesXml.replace(/<w:color\s+w:val="FF0000"\/>/g, '<w:color w:val="000000"/>');
+                stylesXml = stylesXml
+                    .replace(/<w:color\s+w:val="FF0000"\/>/g, '<w:color w:val="000000"/>')
+                    .replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
                 zip.file('word/styles.xml', stylesXml);
             }
 
@@ -19233,7 +19235,7 @@ ${viewport.innerHTML}
             const m = data.meta;
 
             const makeRPr = (sz = 32, bold = false) =>
-                `<w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK" w:eastAsia="TH SarabunPSK"/>${bold ? '<w:b/><w:bCs/>' : ''}<w:color w:val="000000"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`;
+                `<w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙" w:eastAsia="TH SarabunIT๙"/>${bold ? '<w:b/><w:bCs/>' : ''}<w:color w:val="000000"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`;
 
             const runTxt = (txt, sz = 32, bold = false) =>
                 `<w:r><w:rPr>${makeRPr(sz, bold)}</w:rPr><w:t xml:space="preserve">${xmlEscape(txt)}</w:t></w:r>`;
@@ -20284,9 +20286,9 @@ ${viewport.innerHTML}
 
             const chargeStr = v?.charge || c.charge || c.type || 'ฉ้อโกงประชาชน และนำเข้าสู่ระบบคอมพิวเตอร์ฯ';
 
-            const vNameXml = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(victimFullName)}</w:t></w:r>`;
-            const sNameXml = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(suspectFullName)}</w:t></w:r>`;
-            const chgXml = `<w:r><w:rPr><w:rFonts w:hint="cs" w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(chargeStr)}</w:t></w:r>`;
+            const vNameXml = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(victimFullName)}</w:t></w:r>`;
+            const sNameXml = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(suspectFullName)}</w:t></w:r>`;
+            const chgXml = `<w:r><w:rPr><w:rFonts w:hint="cs" w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${xmlEscape(chargeStr)}</w:t></w:r>`;
 
             // เติมชื่อผู้กล่าวหา (Row 3/4) ลงในเซลล์กว้าง 7082 บนเส้นจุด
             const idxVictimLabel = docXml.indexOf('<w:t>ผู้กล่าวหา</w:t>');
@@ -20348,24 +20350,24 @@ ${viewport.innerHTML}
                     const priceStr = amt.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     const shortDateStr = formatThaiShortDate(it.date || '');
                     rowsXml += `<w:tr w:rsidR="002E601E" w:rsidTr="00A831EC">
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[0]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${toThaiNumerals((idx + 1).toString())}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[1]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.description || '-')}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[2]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.quantity || '๑ รายการ')}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[3]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${toThaiNumerals(priceStr)}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[4]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.owner || victimFullName || 'ผู้กล่าวหา')}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[5]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${shortDateStr}</w:t></w:r></w:p></w:tc>
-                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[6]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.note || '-')}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[0]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${toThaiNumerals((idx + 1).toString())}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[1]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.description || '-')}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[2]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.quantity || '๑ รายการ')}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[3]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${toThaiNumerals(priceStr)}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[4]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.owner || victimFullName || 'ผู้กล่าวหา')}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[5]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${shortDateStr}</w:t></w:r></w:p></w:tc>
+                      <w:tc><w:tcPr><w:tcW w:w="${colWidths[6]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>${xmlEscape(it.note || '-')}</w:t></w:r></w:p></w:tc>
                     </w:tr>`;
                 });
             } else {
                 rowsXml += `<w:tr w:rsidR="002E601E" w:rsidTr="00A831EC">
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[0]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[1]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>- ไม่มีรายการทรัพย์ -</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[2]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[3]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[4]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[5]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
-                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[6]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[0]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[1]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>- ไม่มีรายการทรัพย์ -</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[2]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[3]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[4]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[5]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
+                  <w:tc><w:tcPr><w:tcW w:w="${colWidths[6]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t>-</w:t></w:r></w:p></w:tc>
                 </w:tr>`;
             }
 
@@ -20380,10 +20382,10 @@ ${viewport.innerHTML}
             const totalAmountThai = toThaiNumerals(totalAmountStr);
             const bahtText = thaiBahtCurrencyText(totalAmount);
 
-            const bm2Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalItemsThai} </w:t></w:r>`;
+            const bm2Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalItemsThai} </w:t></w:r>`;
             docXml = docXml.replace(/(<w:bookmarkStart\s+w:name="BM2"[^>]*\/>\s*<w:bookmarkEnd[^>]*\/>)/, '$1' + bm2Insert);
 
-            const bm3Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalAmountThai} (${bahtText})</w:t></w:r>`;
+            const bm3Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalAmountThai} (${bahtText})</w:t></w:r>`;
             docXml = docXml.replace(/(<w:bookmarkStart\s+w:name="BM3"[^>]*\/>\s*<w:bookmarkEnd[^>]*\/>)/, '$1' + bm3Insert);
 
             // ป้องกันฟอนต์สีแดงตกค้างในตารางสรุป
@@ -20395,6 +20397,14 @@ ${viewport.innerHTML}
             docXml = docXml.replace(/ว่าที่\s+ร\.ต\.ต\./g, oParsed.prefix || 'ร.ต.ต.');
             docXml = docXml.replace(/<w:t>รอง\s+สว\.<\/w:t>/g, `<w:t>${xmlEscape(officerPosition)}<\/w:t>`);
             docXml = docXml.replace(/ตำแหน่ง\s+รอง\s+สว\./g, 'ตำแหน่ง ' + officerPosition);
+
+            // บังคับใช้ฟอนต์ TH SarabunIT๙ ทั้งเอกสารบัญชีทรัพย์ (รวม styles.xml)
+            docXml = docXml.replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
+            let propStylesXml = await zip.file('word/styles.xml')?.async('string');
+            if (propStylesXml) {
+                propStylesXml = propStylesXml.replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
+                zip.file('word/styles.xml', propStylesXml);
+            }
 
             zip.file('word/document.xml', docXml);
             return await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
