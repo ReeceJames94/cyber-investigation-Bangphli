@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.1</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.2</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.1</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.2</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.1</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.2</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.1</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.2</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.1</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.2</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9935,7 +9935,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.1'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.2'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14413,7 +14413,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.1';
+        const PORTAL_APP_VERSION = '2.7.2';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -19200,12 +19200,12 @@ ${viewport.innerHTML}
                 zip.file('word/styles.xml', stylesXml);
             }
 
-            // 1. Extract the original Garuda <w:drawing> XML node (rId8) and scale to match Image 2
+            // 1. Extract the original Garuda <w:drawing> XML node (rId8) and scale to fit Row 0 (1605 dxa = 1,019,175 EMU) with exact 150x148 aspect ratio (no top clipping!)
             const drawingMatch = origDocXml.match(/<w:drawing>[\s\S]*?<\/w:drawing>/);
             let garudaDrawingXml = drawingMatch ? drawingMatch[0] : '';
             if (garudaDrawingXml) {
                 garudaDrawingXml = garudaDrawingXml
-                    .replace(/cx="1123950"\s+cy="1225550"/g, 'cx="1520000" cy="1420000"');
+                    .replace(/cx="1123950"\s+cy="1225550"/g, 'cx="990000" cy="977000"');
             }
             // Also inject the crisp official line-art Garuda from assets/garuda_police_stmt.png if available
             try {
@@ -19339,14 +19339,14 @@ ${viewport.innerHTML}
 
             // PAGE 1 TOP FORM TABLE (Rows 0..20 = exact 23 * H_LINE = 12,305 dxa)
             const page1Rows = [
-                // Row 0: Garuda emblem (3 * H_LINE = 1605 dxa)
+                // Row 0: Garuda emblem (3 * H_LINE = 1605 dxa; autoLine prevents exact-line clipping of the top of Garuda)
                 {
                     height: 1605,
                     cells: [
                         { w: 2330, text: '' },
                         { w: 70, rightSolid: true, text: '' },
                         { w: 50, leftSolid: true, text: '' },
-                        { w: 8350, align: 'center', line: 1480, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
+                        { w: 8350, align: 'center', vAlign: 'center', autoLine: true, runsXml: `<w:r><w:rPr><w:noProof/></w:rPr>${garudaDrawingXml}</w:r>` }
                     ]
                 },
                 // Row 1: สำนักงานตำรวจแห่งชาติ
