@@ -218,9 +218,151 @@ CREATE POLICY "inquiry_templates_write_auth" ON public.inquiry_templates FOR INS
 CREATE POLICY "inquiry_templates_update_auth" ON public.inquiry_templates FOR UPDATE TO authenticated USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
 CREATE POLICY "inquiry_templates_delete_auth" ON public.inquiry_templates FOR DELETE TO authenticated USING (auth.uid() IS NOT NULL);
 
--- 3. อนุญาต anon เฉพาะ SECURITY DEFINER RPCs สำหรับผู้เสียหายและการตรวจสอบ Login Challenge เท่านั้น
+-- 3. อนุญาต anon เฉพาะ SECURITY DEFINER RPCs สำหรับผู้เสียหาย, Login Challenge, และการดึงข้อมูลของโครงการ newpolice (ผ่าน Approved Clearance Token เท่านั้น)
 GRANT EXECUTE ON FUNCTION public.verify_victim_case(TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.submit_victim_case(TEXT, TEXT, JSONB, JSONB, JSONB, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.reset_victim_case(TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.get_officer_login_challenge(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.verify_officer_login(TEXT, TEXT) TO anon, authenticated;
+
+-- 4. ตรวจสอบให้ตาราง newpolice_user_requests มีข้อมูล Clearance Token ที่ได้รับอนุมัติของเจ้าหน้าที่ สภ.บางพลี (Idempotent)
+INSERT INTO public.newpolice_user_requests (request_code, badge_no, rank_name, position, agency, phone, purpose, status, access_token, reviewed_by_name, reviewed_at, station_code)
+VALUES
+    ('REQ-NP-1794889712288', '10006', 'พ.ต.ต.ธีรเดช สุขเกษม', 'รอง สว.(สอบสวน) สภ.บางพลี', 'งานสอบสวน สภ.บางพลี (newpolice)', '0890000006', 'เชื่อมโยงข้อมูลคดีไซเบอร์เข้าสำนวนสอบสวน สภ.บางพลี', 'approved', 'NP-ACC-EAA525535589C445', 'แอดมิน สภ.บางพลี', NOW(), 'POLICE-STN-BANGPHLI-001'),
+    ('REQ-NP-1795022539612', '10000', 'ร.ต.ต.ธนกฤต ไทยกมล', 'รอง สว.(สอบสวน) สภ.บางพลี', 'ฝ่ายสืบสวน สภ.บางพลี (newpolice)', '0890000000', 'เชื่อมโยงข้อมูลคดีไซเบอร์เข้าสำนวนสอบสวน สภ.บางพลี', 'approved', 'NP-ACC-42B9B7396E1C575B', 'แอดมิน สภ.บางพลี', NOW(), 'POLICE-STN-BANGPHLI-001')
+ON CONFLICT (request_code) DO UPDATE
+    SET status = EXCLUDED.status,
+        access_token = COALESCE(public.newpolice_user_requests.access_token, EXCLUDED.access_token);
+
+-- 5. SECURITY DEFINER RPC สำหรับโครงการ newpolice ดึงข้อมูลคดีปัจจุบันอย่างปลอดภัย (ตรวจ Approved Clearance Token เสมอ)
+CREATE OR REPLACE FUNCTION public.get_newpolice_cases(p_access_token TEXT DEFAULT '')
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_clean_token TEXT;
+    v_is_allowed BOOLEAN := FALSE;
+    v_cd JSONB;
+    v_cases JSONB;
+BEGIN
+    v_clean_token := TRIM(COALESCE(p_access_token, ''));
+
+    -- อนุญาตเมื่อล็อกอิน Supabase Auth แล้ว หรือมี Clearance Token ที่ได้รับอนุมัติ (status = 'approved') ใน public.newpolice_user_requests
+    IF auth.uid() IS NOT NULL THEN
+        v_is_allowed := TRUE;
+    ELSIF v_clean_token <> '' THEN
+        SELECT EXISTS (
+            SELECT 1
+            FROM public.newpolice_user_requests
+            WHERE access_token = v_clean_token
+              AND status = 'approved'
+              AND station_code = 'POLICE-STN-BANGPHLI-001'
+        ) INTO v_is_allowed;
+    END IF;
+
+    IF NOT v_is_allowed THEN
+        RETURN jsonb_build_object(
+            'success', false,
+            'error_code', 'UNAUTHORIZED',
+            'error', 'ต้องใช้ Clearance Token ของโครงการ newpolice ที่ได้รับอนุมัติจากแอดมิน สภ.บางพลี ก่อนดึงข้อมูลคดี'
+        );
+    END IF;
+
+    SELECT COALESCE(jsonb_agg(row_to_json(t)::jsonb ORDER BY t.updated_at ASC), '[]'::jsonb)
+    INTO v_cd
+    FROM public.cyber_details t
+    WHERE t.station_code = 'POLICE-STN-BANGPHLI-001';
+
+    SELECT COALESCE(jsonb_agg(row_to_json(c)::jsonb ORDER BY c.updated_at ASC), '[]'::jsonb)
+    INTO v_cases
+    FROM public.cases c
+    WHERE c.station_code = 'POLICE-STN-BANGPHLI-001';
+
+    RETURN jsonb_build_object(
+        'success', true,
+        'cyber_details', v_cd,
+        'cases', v_cases
+    );
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.check_newpolice_clearance(
+    p_request_code TEXT DEFAULT '',
+    p_badge_no TEXT DEFAULT '',
+    p_access_token TEXT DEFAULT ''
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_row RECORD;
+BEGIN
+    SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status, access_token, reviewed_by_name, reviewed_at, requested_at
+    INTO v_row
+    FROM public.newpolice_user_requests
+    WHERE station_code = 'POLICE-STN-BANGPHLI-001'
+      AND (
+          (TRIM(COALESCE(p_access_token, '')) <> '' AND access_token = TRIM(p_access_token))
+          OR (TRIM(COALESCE(p_request_code, '')) <> '' AND request_code = TRIM(p_request_code))
+          OR (TRIM(COALESCE(p_badge_no, '')) <> '' AND badge_no = TRIM(p_badge_no))
+      )
+    ORDER BY requested_at DESC
+    LIMIT 1;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('success', false, 'found', false);
+    END IF;
+
+    RETURN jsonb_build_object(
+        'success', true,
+        'found', true,
+        'request', row_to_json(v_row)::jsonb
+    );
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.submit_newpolice_request(
+    p_request_code TEXT,
+    p_badge_no TEXT,
+    p_rank_name TEXT,
+    p_position TEXT DEFAULT 'รอง สว.(สอบสวน) สภ.บางพลี',
+    p_agency TEXT DEFAULT 'โครงการ newpolice',
+    p_phone TEXT DEFAULT '',
+    p_purpose TEXT DEFAULT 'เชื่อมโยงข้อมูลคดีไซเบอร์ สภ.บางพลี'
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_code TEXT;
+BEGIN
+    v_code := COALESCE(NULLIF(TRIM(p_request_code), ''), 'REQ-NP-' || extract(epoch from now())::bigint::text);
+    INSERT INTO public.newpolice_user_requests (
+        request_code, badge_no, rank_name, position, agency, phone, purpose, status, station_code
+    )
+    VALUES (
+        v_code,
+        TRIM(COALESCE(p_badge_no, '')),
+        TRIM(COALESCE(p_rank_name, '')),
+        TRIM(COALESCE(p_position, 'รอง สว.(สอบสวน) สภ.บางพลี')),
+        TRIM(COALESCE(p_agency, 'โครงการ newpolice')),
+        TRIM(COALESCE(p_phone, '')),
+        TRIM(COALESCE(p_purpose, 'เชื่อมโยงข้อมูลคดีไซเบอร์ สภ.บางพลี')),
+        'pending',
+        'POLICE-STN-BANGPHLI-001'
+    )
+    ON CONFLICT (request_code) DO NOTHING;
+
+    RETURN jsonb_build_object('success', true, 'request_code', v_code, 'status', 'pending');
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_newpolice_cases(TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.check_newpolice_clearance(TEXT, TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.submit_newpolice_request(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT) TO anon, authenticated;
