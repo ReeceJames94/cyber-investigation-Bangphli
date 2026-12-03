@@ -225,7 +225,26 @@ GRANT EXECUTE ON FUNCTION public.reset_victim_case(TEXT, TEXT) TO anon, authenti
 GRANT EXECUTE ON FUNCTION public.get_officer_login_challenge(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.verify_officer_login(TEXT, TEXT) TO anon, authenticated;
 
--- 4. ตรวจสอบให้ตาราง newpolice_user_requests มีข้อมูล Clearance Token ที่ได้รับอนุมัติของเจ้าหน้าที่ สภ.บางพลี (Idempotent)
+-- 4. ตรวจสอบให้ตาราง newpolice_user_requests มีคอลัมน์ครบถ้วนและมีข้อมูล Clearance Token ที่ได้รับอนุมัติของเจ้าหน้าที่ สภ.บางพลี (Idempotent)
+ALTER TABLE public.newpolice_user_requests
+    ADD COLUMN IF NOT EXISTS request_code TEXT,
+    ADD COLUMN IF NOT EXISTS badge_no TEXT,
+    ADD COLUMN IF NOT EXISTS rank_name TEXT,
+    ADD COLUMN IF NOT EXISTS position TEXT,
+    ADD COLUMN IF NOT EXISTS agency TEXT,
+    ADD COLUMN IF NOT EXISTS phone TEXT,
+    ADD COLUMN IF NOT EXISTS purpose TEXT,
+    ADD COLUMN IF NOT EXISTS access_token TEXT,
+    ADD COLUMN IF NOT EXISTS ip_address TEXT DEFAULT '10.220.14.88',
+    ADD COLUMN IF NOT EXISTS requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    ADD COLUMN IF NOT EXISTS reviewed_by TEXT,
+    ADD COLUMN IF NOT EXISTS reviewed_by_name TEXT,
+    ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS notes TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_newpolice_user_requests_request_code
+    ON public.newpolice_user_requests (request_code);
+
 INSERT INTO public.newpolice_user_requests (request_code, badge_no, rank_name, position, agency, phone, purpose, status, access_token, reviewed_by_name, reviewed_at, station_code)
 VALUES
     ('REQ-NP-1794889712288', '10006', 'พ.ต.ต.ธีรเดช สุขเกษม', 'รอง สว.(สอบสวน) สภ.บางพลี', 'งานสอบสวน สภ.บางพลี (newpolice)', '0890000006', 'เชื่อมโยงข้อมูลคดีไซเบอร์เข้าสำนวนสอบสวน สภ.บางพลี', 'approved', 'NP-ACC-EAA525535589C445', 'แอดมิน สภ.บางพลี', NOW(), 'POLICE-STN-BANGPHLI-001'),
@@ -366,3 +385,5 @@ $$;
 GRANT EXECUTE ON FUNCTION public.get_newpolice_cases(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.check_newpolice_clearance(TEXT, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.submit_newpolice_request(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TEXT) TO anon, authenticated;
+
+NOTIFY pgrst, 'reload schema';
