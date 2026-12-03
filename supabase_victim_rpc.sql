@@ -78,29 +78,34 @@ CREATE INDEX IF NOT EXISTS idx_cyber_details_case_no ON public.cyber_details(UPP
 ALTER TABLE public.cyber_details ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "cyber_details_select_read_only" ON public.cyber_details;
-CREATE POLICY "cyber_details_select_read_only"
-ON public.cyber_details FOR SELECT
-TO anon, authenticated
-USING (true);
-
 DROP POLICY IF EXISTS "cyber_details_insert_officer" ON public.cyber_details;
-CREATE POLICY "cyber_details_insert_officer"
-ON public.cyber_details FOR INSERT
-TO anon, authenticated
-WITH CHECK (length(trim(case_no)) > 0);
-
 DROP POLICY IF EXISTS "cyber_details_update_officer" ON public.cyber_details;
-CREATE POLICY "cyber_details_update_officer"
-ON public.cyber_details FOR UPDATE
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
-
 DROP POLICY IF EXISTS "cyber_details_delete_officer" ON public.cyber_details;
-CREATE POLICY "cyber_details_delete_officer"
+DROP POLICY IF EXISTS "cyber_details_auth_select" ON public.cyber_details;
+DROP POLICY IF EXISTS "cyber_details_auth_insert" ON public.cyber_details;
+DROP POLICY IF EXISTS "cyber_details_auth_update" ON public.cyber_details;
+DROP POLICY IF EXISTS "cyber_details_auth_delete" ON public.cyber_details;
+
+CREATE POLICY "cyber_details_auth_select"
+ON public.cyber_details FOR SELECT
+TO authenticated
+USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
+
+CREATE POLICY "cyber_details_auth_insert"
+ON public.cyber_details FOR INSERT
+TO authenticated
+WITH CHECK (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001' AND length(trim(case_no)) > 0);
+
+CREATE POLICY "cyber_details_auth_update"
+ON public.cyber_details FOR UPDATE
+TO authenticated
+USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001')
+WITH CHECK (station_code = 'POLICE-STN-BANGPHLI-001');
+
+CREATE POLICY "cyber_details_auth_delete"
 ON public.cyber_details FOR DELETE
-TO anon, authenticated
-USING (true);
+TO authenticated
+USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
 
 -- Pre-seed ข้อมูลคดีหลักลงใน public.cyber_details
 INSERT INTO public.cyber_details (
@@ -152,11 +157,12 @@ TO anon, authenticated
 USING (true);
 
 DROP POLICY IF EXISTS "inquiry_templates_upsert_all" ON public.inquiry_templates;
-CREATE POLICY "inquiry_templates_upsert_all"
-ON public.inquiry_templates FOR ALL
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
+DROP POLICY IF EXISTS "inquiry_templates_write_auth" ON public.inquiry_templates;
+DROP POLICY IF EXISTS "inquiry_templates_update_auth" ON public.inquiry_templates;
+DROP POLICY IF EXISTS "inquiry_templates_delete_auth" ON public.inquiry_templates;
+CREATE POLICY "inquiry_templates_write_auth" ON public.inquiry_templates FOR INSERT TO authenticated WITH CHECK (auth.uid() IS NOT NULL);
+CREATE POLICY "inquiry_templates_update_auth" ON public.inquiry_templates FOR UPDATE TO authenticated USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
+CREATE POLICY "inquiry_templates_delete_auth" ON public.inquiry_templates FOR DELETE TO authenticated USING (auth.uid() IS NOT NULL);
 
 INSERT INTO public.inquiry_templates (id, title, points) VALUES
 (1, '1. หลอกลวงซื้อขายสินค้าออนไลน์', '["สั่งซื้อสินค้าผ่านช่องทางใด (Facebook, Line, TikTok, เว็บไซต์)", "ตรวจสอบหลักฐานการโอนเงิน สลิป และบัญชีปลายทาง", "วันเวลาที่ตกลงส่งสินค้าและช่องทางการติดต่อที่ถูกบล็อก"]'::jsonb),
@@ -747,36 +753,50 @@ CREATE TABLE IF NOT EXISTS public.newpolice_user_requests (
 ALTER TABLE public.newpolice_user_requests ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "newpolice_requests_select_bangphli" ON public.newpolice_user_requests;
-CREATE POLICY "newpolice_requests_select_bangphli"
-ON public.newpolice_user_requests FOR SELECT
-TO anon, authenticated
-USING (true);
-
 DROP POLICY IF EXISTS "newpolice_requests_insert_bangphli" ON public.newpolice_user_requests;
-CREATE POLICY "newpolice_requests_insert_bangphli"
-ON public.newpolice_user_requests FOR INSERT
-TO anon, authenticated
-WITH CHECK (true);
-
 DROP POLICY IF EXISTS "newpolice_requests_update_bangphli" ON public.newpolice_user_requests;
-CREATE POLICY "newpolice_requests_update_bangphli"
+DROP POLICY IF EXISTS "newpolice_requests_auth_select" ON public.newpolice_user_requests;
+DROP POLICY IF EXISTS "newpolice_requests_auth_insert" ON public.newpolice_user_requests;
+DROP POLICY IF EXISTS "newpolice_requests_auth_update" ON public.newpolice_user_requests;
+
+CREATE POLICY "newpolice_requests_auth_select"
+ON public.newpolice_user_requests FOR SELECT
+TO authenticated
+USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
+
+CREATE POLICY "newpolice_requests_auth_insert"
+ON public.newpolice_user_requests FOR INSERT
+TO authenticated
+WITH CHECK (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
+
+CREATE POLICY "newpolice_requests_auth_update"
 ON public.newpolice_user_requests FOR UPDATE
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
+TO authenticated
+USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001')
+WITH CHECK (station_code = 'POLICE-STN-BANGPHLI-001');
 
 -- เพิ่มคอลัมน์ position / department / status บนตาราง public.users (เพื่อเก็บ ฝ่าย/งาน สำหรับกำหนด พงส./สืบสวน)
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS position TEXT;
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS department TEXT DEFAULT 'ฝ่ายสืบสวน';
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active';
 
--- GRANT สิทธิ์ระดับตารางให้ anon และ authenticated เพื่อแก้ปัญหา 401 (code 42501: permission denied)
+-- สิทธิ์ระดับตารางแบบปลอดภัย: ให้สิทธิ์ตารางลับเฉพาะ authenticated (anon เข้าถึงได้เฉพาะ RPC SECURITY DEFINER และอ่าน inquiry_templates)
+REVOKE ALL PRIVILEGES ON TABLE public.users FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.cases FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.subjects FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.cyber_details FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.audit_logs FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.newpolice_user_requests FROM anon;
+REVOKE INSERT, UPDATE, DELETE ON TABLE public.inquiry_templates FROM anon;
+
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT ALL PRIVILEGES ON TABLE public.cases TO anon, authenticated;
-GRANT ALL PRIVILEGES ON TABLE public.subjects TO anon, authenticated;
-GRANT ALL PRIVILEGES ON TABLE public.cyber_details TO anon, authenticated;
-GRANT ALL PRIVILEGES ON TABLE public.inquiry_templates TO anon, authenticated;
-GRANT ALL PRIVILEGES ON TABLE public.newpolice_user_requests TO anon, authenticated;
-GRANT SELECT, INSERT ON TABLE public.audit_logs TO anon, authenticated;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.cases TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.subjects TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.cyber_details TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.users TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.inquiry_templates TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.newpolice_user_requests TO authenticated;
+GRANT SELECT, INSERT ON TABLE public.audit_logs TO authenticated;
+GRANT SELECT ON TABLE public.inquiry_templates TO anon;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 

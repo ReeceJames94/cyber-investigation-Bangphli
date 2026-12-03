@@ -4,6 +4,14 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
+// Global process error guards to prevent station server crash on unexpected async errors
+process.on('uncaughtException', (err) => {
+    console.error('[CRITICAL UNCAUGHT EXCEPTION]', err && err.stack ? err.stack : err);
+});
+process.on('unhandledRejection', (reason) => {
+    console.error('[CRITICAL UNHANDLED REJECTION]', reason && reason.stack ? reason.stack : reason);
+});
+
 // Load .env file if present
 const ENV_PATH = path.join(__dirname, '.env');
 if (fs.existsSync(ENV_PATH)) {
@@ -811,7 +819,7 @@ function applySecurityHeaders(res, req) {
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
     res.setHeader(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://api.qrserver.com https://*.supabase.co https://www.gstatic.com https://maps.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net http://localhost:* http://127.0.0.1:*; frame-src 'self' blob: https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co https://www.gstatic.com https://maps.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net http://localhost:* http://127.0.0.1:*; frame-src 'self' blob: https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
     );
     if (req?.socket?.encrypted || String(req?.headers?.['x-forwarded-proto'] || '').toLowerCase() === 'https') {
         res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -829,14 +837,27 @@ function sendJson(res, statusCode, data) {
 
 function readBody(req) {
     return new Promise((resolve, reject) => {
-        let body = '';
+        const chunks = [];
+        let totalBytes = 0;
+        let settled = false;
+        const MAX_BODY_BYTES = 25 * 1024 * 1024; // 25MB limit
+
         req.on('data', chunk => {
-            body += chunk;
-            if (body.length > 25 * 1024 * 1024) { // 25MB limit
-                reject(new Error('Body payload too large'));
+            if (settled) return;
+            totalBytes += chunk.length;
+            if (totalBytes > MAX_BODY_BYTES) {
+                settled = true;
+                const err = new Error('Body payload too large');
+                err.statusCode = 413;
+                try { req.destroy(); } catch (_) {}
+                return reject(err);
             }
+            chunks.push(chunk);
         });
         req.on('end', () => {
+            if (settled) return;
+            settled = true;
+            const body = Buffer.concat(chunks).toString('utf8');
             if (!body) return resolve({});
             try {
                 resolve(JSON.parse(body));
@@ -844,7 +865,11 @@ function readBody(req) {
                 resolve({ raw: body });
             }
         });
-        req.on('error', reject);
+        req.on('error', (err) => {
+            if (settled) return;
+            settled = true;
+            reject(err);
+        });
     });
 }
 
@@ -859,6 +884,11 @@ function authenticateReq(req) {
     }
     if (!token) return null;
     return getSession(token);
+}
+
+// STRICT Role-Based Admin Check (never trust editable position text!)
+function isAdminSession(session) {
+    return Boolean(session && String(session.role || '').toLowerCase() === 'admin');
 }
 
 function verifyApprovedNewpoliceToken(req) {
@@ -1018,13 +1048,15 @@ const server = http.createServer(async (req, res) => {
                 });
             }
 
-            // 4c. NEWPOLICE: LIST CONNECTION REQUESTS (OFFICER AUTH REQUIRED)
+            // 4c. NEWPOLICE: LIST CONNECTION REQUESTS (OFFICER AUTH REQUIRED; TOKEN REDACTED FOR NON-ADMIN)
             if (pathname === '/api/external/newpolice/requests' && req.method === 'GET') {
                 const session = authenticateReq(req);
                 if (!session) {
                     return sendJson(res, 401, { success: false, error: 'โปรดเข้าสู่ระบบเจ้าหน้าที่ตำรวจก่อนดูคำขอเชื่อมต่อ (401 Unauthorized)' });
                 }
-                const requests = db.prepare("SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status, access_token, ip_address, requested_at, reviewed_by_name, reviewed_at FROM newpolice_user_requests ORDER BY id DESC;").all();
+                const adminView = isAdminSession(session);
+                const rawRequests = db.prepare("SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status, access_token, ip_address, requested_at, reviewed_by_name, reviewed_at FROM newpolice_user_requests ORDER BY id DESC;").all();
+                const requests = rawRequests.map(r => adminView ? r : ({ ...r, access_token: null, has_token: Boolean(r.access_token) }));
                 return sendJson(res, 200, {
                     success: true,
                     requests,
@@ -1580,7 +1612,7 @@ const server = http.createServer(async (req, res) => {
                 let targetInvestigator = requestedInvestigator;
                 let targetBadge = requestedBadge;
 
-                const isAdmin = session.role === 'admin' || (session.position && session.position.includes('ผกก'));
+                const isAdmin = isAdminSession(session);
                 if (isAdmin) {
                     targetInvestigator = requestedInvestigator || '';
                     targetBadge = requestedBadge || '';
@@ -1816,7 +1848,7 @@ const server = http.createServer(async (req, res) => {
                 if (!session) {
                     return sendJson(res, 401, { success: false, error: 'โปรดเข้าสู่ระบบก่อนแก้ไขแม่แบบคำถาม (401 Unauthorized)' });
                 }
-                if (session.role !== 'admin' && !String(session.position || '').includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถแก้ไขแม่แบบคำถามได้' });
                 }
                 const body = await readBody(req);
@@ -2150,11 +2182,11 @@ const server = http.createServer(async (req, res) => {
                 return sendJson(res, 200, { success: true, message: 'ลบบันทึกเรียบร้อย' });
             }
 
-            // 8. AUDIT LOGS: VIEW (ADMIN ONLY OR PERMITTED OFFICERS)
+            // 8. AUDIT LOGS: VIEW (ADMIN ONLY)
             if (pathname === '/api/audit-logs' && req.method === 'GET') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก') && !session.position.includes('รอง ผกก')) {
+                if (!isAdminSession(session)) {
                     recordAuditLog(session, 'UNAUTHORIZED_ACCESS', 'AUDIT_LOG', 'ALL', 'พยายามเข้าดูบันทึก Audit Log โดยไม่มีสิทธิ์', req);
-                    return sendJson(res, 403, { success: false, error: 'เฉพาะผู้บังคับบัญชา (ผกก./รอง ผกก.) หรือผู้ดูแลระบบเท่านั้นที่สามารถดูประวัติ Audit Log ได้' });
+                    return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถดูประวัติ Audit Log ได้' });
                 }
 
                 const limit = parseInt(parsedUrl.searchParams.get('limit') || '200', 10);
@@ -2184,9 +2216,9 @@ const server = http.createServer(async (req, res) => {
 
             // 11. USER MANAGEMENT: CREATE NEW POLICE USER (ADMIN ONLY)
             if (pathname === '/api/users' && req.method === 'POST') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     recordAuditLog(session, 'UNAUTHORIZED_ACCESS', 'USER', 'CREATE', 'พยายามเพิ่มผู้ใช้งานโดยไม่มีสิทธิ์ผู้ดูแลระบบ', req);
-                    return sendJson(res, 403, { success: false, error: 'เฉพาะผู้บังคับบัญชาหรือผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถเพิ่มผู้ใช้งานได้' });
+                    return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถเพิ่มผู้ใช้งานได้' });
                 }
 
                 const body = await readBody(req);
@@ -2241,15 +2273,17 @@ const server = http.createServer(async (req, res) => {
                 }
 
                 const isSelf = Number(session.user_id) === Number(targetUser.id) || String(session.username || '') === String(targetUser.username || '');
-                const isAdmin = session.role === 'admin' || String(session.position || '').includes('ผกก');
+                const isAdmin = isAdminSession(session);
                 if (!isAdmin && !isSelf) {
                     return sendJson(res, 403, { success: false, error: 'คุณสามารถแก้ไขได้เฉพาะโปรไฟล์ของตัวเองเท่านั้น' });
                 }
 
-                const nextRole = isAdmin ? (role || targetUser.role) : ((role && role !== 'admin') ? role : targetUser.role);
+                // ห้ามผู้ใช้ทั่วไปแก้ role / status / position / badge_no / username ของตนเองเพื่อป้องกัน Privilege Escalation
+                const nextRole = isAdmin ? (role || targetUser.role) : targetUser.role;
                 const nextStatus = isAdmin ? (status || targetUser.status) : targetUser.status;
-                const nextBadgeNo = badge_no || targetUser.badge_no;
-                const nextUsername = username || targetUser.username;
+                const nextPosition = isAdmin ? (position || targetUser.position) : targetUser.position;
+                const nextBadgeNo = isAdmin ? (badge_no || targetUser.badge_no) : targetUser.badge_no;
+                const nextUsername = isAdmin ? (username || targetUser.username) : targetUser.username;
 
                 if (password && password.trim().length >= 6) {
                     const { hash, salt } = hashPassword(password.trim());
@@ -2257,14 +2291,14 @@ const server = http.createServer(async (req, res) => {
                         UPDATE users
                         SET username = ?, badge_no = ?, rank_name = ?, position = ?, department = ?, role = ?, status = ?, password_hash = ?, salt = ?
                         WHERE id = ?;
-                    `).run(nextUsername, nextBadgeNo, rank_name || targetUser.rank_name, position || targetUser.position, department || targetUser.department, nextRole, nextStatus, hash, salt, targetUser.id);
+                    `).run(nextUsername, nextBadgeNo, rank_name || targetUser.rank_name, nextPosition, department || targetUser.department, nextRole, nextStatus, hash, salt, targetUser.id);
                     recordAuditLog(session, 'UPDATE_USER', 'USER', nextUsername, `แก้ไขข้อมูลและรีเซ็ตรหัสผ่านของ: ${rank_name || targetUser.rank_name}`, req);
                 } else {
                     db.prepare(`
                         UPDATE users
                         SET username = ?, badge_no = ?, rank_name = ?, position = ?, department = ?, role = ?, status = ?
                         WHERE id = ?;
-                    `).run(nextUsername, nextBadgeNo, rank_name || targetUser.rank_name, position || targetUser.position, department || targetUser.department, nextRole, nextStatus, targetUser.id);
+                    `).run(nextUsername, nextBadgeNo, rank_name || targetUser.rank_name, nextPosition, department || targetUser.department, nextRole, nextStatus, targetUser.id);
                     recordAuditLog(session, 'UPDATE_USER', 'USER', nextUsername, `แก้ไขข้อมูลของ: ${rank_name || targetUser.rank_name} (${nextRole})`, req);
                 }
 
@@ -2273,7 +2307,7 @@ const server = http.createServer(async (req, res) => {
 
             // 13. USER MANAGEMENT: DELETE USER (ADMIN ONLY)
             if (pathname.startsWith('/api/users/') && req.method === 'DELETE') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถลบผู้ใช้งานได้' });
                 }
 
@@ -2293,8 +2327,12 @@ const server = http.createServer(async (req, res) => {
                 return sendJson(res, 200, { success: true, message: `ลบบัญชีผู้ใช้งาน ${targetUser.rank_name} เรียบร้อยแล้ว` });
             }
 
-            // 14. NEWPOLICE INTEGRATION: ADMIN GET ALL INDIVIDUAL ACCESS REQUESTS
+            // 14. NEWPOLICE INTEGRATION: ADMIN GET ALL INDIVIDUAL ACCESS REQUESTS (ADMIN ONLY)
             if (pathname === '/api/admin/newpolice/requests' && req.method === 'GET') {
+                if (!isAdminSession(session)) {
+                    recordAuditLog(session, 'UNAUTHORIZED_NEWPOLICE_LIST', 'NEWPOLICE_USER', '-', 'พยายามดูรายการคำขอและ Token newpolice โดยไม่มีสิทธิ์แอดมิน', req);
+                    return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถดูรายการคำขอและ Clearance Token ได้' });
+                }
                 const requests = db.prepare("SELECT * FROM newpolice_user_requests ORDER BY id DESC;").all();
                 const pendingCount = requests.filter(r => r.status === 'pending').length;
                 const approvedCount = requests.filter(r => r.status === 'approved').length;
@@ -2303,7 +2341,7 @@ const server = http.createServer(async (req, res) => {
 
             // 15. NEWPOLICE INTEGRATION: ADMIN APPROVE INDIVIDUAL USER
             if (pathname === '/api/admin/newpolice/approve-user' && req.method === 'POST') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก') && !session.position.includes('รอง ผกก')) {
+                if (!isAdminSession(session)) {
                     recordAuditLog(session, 'UNAUTHORIZED_NEWPOLICE_APPROVE', 'NEWPOLICE_USER', '-', 'พยายามอนุมัติสิทธิ์ user newpolice โดยไม่มีสิทธิ์แอดมิน', req);
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถอนุมัติสิทธิ์การเข้าถึงข้อมูลได้' });
                 }
@@ -2345,7 +2383,7 @@ const server = http.createServer(async (req, res) => {
 
             // 16. NEWPOLICE INTEGRATION: ADMIN REJECT / REVOKE INDIVIDUAL USER
             if (pathname === '/api/admin/newpolice/reject-user' && req.method === 'POST') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก') && !session.position.includes('รอง ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถระงับสิทธิ์ได้' });
                 }
 
@@ -2382,7 +2420,7 @@ const server = http.createServer(async (req, res) => {
 
             // 17. NEWPOLICE INTEGRATION: RESET SIMULATION REQUESTS (FOR DEMO / TESTING)
             if (pathname === '/api/admin/newpolice/reset-simulation' && req.method === 'POST') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะแอดมินเท่านั้น' });
                 }
 
@@ -2445,7 +2483,7 @@ const server = http.createServer(async (req, res) => {
 
             // 18. DATABASE BACKUP: DOWNLOAD SQLITE SNAPSHOT (ADMIN ONLY)
             if (pathname === '/api/admin/backup-db' && req.method === 'GET') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถดาวน์โหลดฐานข้อมูลแม่ข่ายได้' });
                 }
                 try {
@@ -2469,7 +2507,7 @@ const server = http.createServer(async (req, res) => {
 
             // 19. DATABASE BACKUP: LIST BACKUPS (ADMIN ONLY)
             if (pathname === '/api/admin/backups' && req.method === 'GET') {
-                if (session.role !== 'admin' && !session.position.includes('ผกก')) {
+                if (!isAdminSession(session)) {
                     return sendJson(res, 403, { success: false, error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้น' });
                 }
                 try {
@@ -2550,7 +2588,13 @@ const server = http.createServer(async (req, res) => {
 
     } catch (serverErr) {
         console.error('[SERVER ERROR]', serverErr);
-        sendJson(res, 500, { success: false, error: 'Internal Server Error: ' + serverErr.message });
+        if (!res.writableEnded) {
+            const status = serverErr && serverErr.statusCode ? serverErr.statusCode : 500;
+            const msg = status === 413
+                ? 'ขนาดข้อมูลเกินขีดจำกัดที่ระบบอนุญาต (สูงสุด 25MB)'
+                : ('Internal Server Error: ' + (serverErr?.message || 'Unknown error'));
+            sendJson(res, status, { success: false, error: msg });
+        }
     }
 });
 

@@ -25,6 +25,7 @@
     </script>
     <script src="assets/docx.umd.js"></script>
     <script src="assets/jszip.min.js"></script>
+    <script src="assets/qrcode.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';"></script>
     <script src="assets/docx-templates-data.js"></script>
     <script src="assets/supabase.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';"></script>
     <script src="js/config.js"></script>
@@ -1327,7 +1328,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.8</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.9</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3075,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.8</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.9</span>
                             </div>
                         </div>
 
@@ -3129,7 +3130,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.8</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.9</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3141,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.8</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.9</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3153,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.8</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.9</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -5316,10 +5317,10 @@
             const row = document.createElement('div');
             row.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2 account-row items-center';
             row.innerHTML = `
-                <input type="text" placeholder="ธนาคาร (เช่น กสิกร)" value="${bank}" class="acc-b p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs">
-                <input type="text" placeholder="เลขที่บัญชี" value="${no}" class="acc-n p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs font-mono">
+                <input type="text" placeholder="ธนาคาร (เช่น กสิกร)" value="${escapeHtml(bank)}" class="acc-b p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs">
+                <input type="text" placeholder="เลขที่บัญชี" value="${escapeHtml(no)}" class="acc-n p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs font-mono">
                 <div class="flex gap-1.5 items-center">
-                    <input type="text" placeholder="ชื่อเจ้าของบัญชี" value="${name}" class="acc-m flex-1 p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs">
+                    <input type="text" placeholder="ชื่อเจ้าของบัญชี" value="${escapeHtml(name)}" class="acc-m flex-1 p-2 bg-white dark:bg-slate-900 border rounded-xl text-xs">
                     <button type="button" onclick="this.closest('.account-row').remove()" class="px-2 py-1 text-rose-500 hover:bg-rose-50 rounded-lg font-bold">✕</button>
                 </div>
             `;
@@ -6709,7 +6710,18 @@
             if (smsArea) smsArea.value = smsText;
 
             if (qrImg) {
-                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(directUrl)}`;
+                try {
+                    if (typeof window.qrcode === 'function') {
+                        const qr = window.qrcode(0, 'M');
+                        qr.addData(directUrl);
+                        qr.make();
+                        qrImg.src = qr.createDataURL(6, 4);
+                    } else {
+                        qrImg.removeAttribute('src');
+                    }
+                } catch (qrErr) {
+                    console.warn('[QR LOCAL GEN ERROR]', qrErr);
+                }
             }
 
             // ซิงค์คดีนี้ขึ้น Supabase Cloud อัตโนมัติทันทีที่เปิดลิงก์/QR Code เพื่อให้ผู้เสียหายเปิดจากมือถือหรือเครื่องอื่นได้ 100%
@@ -6747,7 +6759,7 @@
         function openShareVictimDirectUrl() {
             const input = document.getElementById('shareModalDirectUrl');
             if (input && input.value) {
-                window.open(input.value, '_blank');
+                window.open(input.value, '_blank', 'noopener,noreferrer');
             }
         }
 
@@ -9955,7 +9967,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.8'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.9'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -10759,7 +10771,7 @@ ${currentDocPrintHtml}
             const lng = (document.getElementById('mapPinLng')?.value || '').trim();
             const q = (document.getElementById('gmapSearchInput')?.value || '').trim();
             const target = (lat && lng) ? `${lat},${lng}` : (q || 'สถานีตำรวจภูธรบางพลี สมุทรปราการ');
-            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}`, '_blank');
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}`, '_blank', 'noopener,noreferrer');
         }
 
         function selectPresetMapLocation(detail, prov, amp, tam, zip, coords) {
@@ -11890,8 +11902,8 @@ ${currentDocPrintHtml}
                     activeListEl.innerHTML = `<div class="space-y-2.5">` + catItems.map(item => `
                         <div class="p-3 rounded-xl bg-[#202026] border border-zinc-700 flex flex-col sm:flex-row gap-2.5 items-start sm:items-center">
                             <span class="text-lg">${meta.icon}</span>
-                            <input type="text" value="${item.description || ''}" oninput="updateEvidenceItem('${item.id}', 'description', this.value)" placeholder="${meta.placeholder}" class="flex-1 w-full p-2 bg-[#2a2a32] border border-zinc-700 rounded-lg text-white text-xs">
-                            <button type="button" onclick="removeEvidenceItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 text-xs font-bold shrink-0">✕ ลบ</button>
+                            <input type="text" value="${escapeHtml(item.description || '')}" oninput="updateEvidenceItem('${escapeJsStr(item.id)}', 'description', this.value)" placeholder="${escapeHtml(meta.placeholder)}" class="flex-1 w-full p-2 bg-[#2a2a32] border border-zinc-700 rounded-lg text-white text-xs">
+                            <button type="button" onclick="removeEvidenceItem('${escapeJsStr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 text-xs font-bold shrink-0">✕ ลบ</button>
                         </div>
                     `).join('') + `</div>`;
                 }
@@ -11911,8 +11923,8 @@ ${currentDocPrintHtml}
                             <button type="button" onclick="moveEvidenceItem(${idx}, -1)" class="p-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300" title="เลื่อนขึ้น">▲</button>
                             <button type="button" onclick="moveEvidenceItem(${idx}, 1)" class="p-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300" title="เลื่อนลง">▼</button>
                         </div>
-                        <div class="font-semibold text-white flex-1">${ev.description || '(ยังไม่ระบุรายละเอียดของกลาง)'}</div>
-                        <input type="text" value="${ev.foundLocation || ''}" oninput="updateEvidenceItem('${ev.id}', 'foundLocation', this.value, false)" placeholder="ตำแหน่งที่พบของกลาง (เช่น พบในมือขวาของผู้ต้องหา)" class="w-full sm:w-72 p-2 bg-[#2a2a32] border border-zinc-700 rounded-lg text-amber-300 placeholder-zinc-500">
+                        <div class="font-semibold text-white flex-1">${escapeHtml(ev.description || '(ยังไม่ระบุรายละเอียดของกลาง)')}</div>
+                        <input type="text" value="${escapeHtml(ev.foundLocation || '')}" oninput="updateEvidenceItem('${escapeJsStr(ev.id)}', 'foundLocation', this.value, false)" placeholder="ตำแหน่งที่พบของกลาง (เช่น พบในมือขวาของผู้ต้องหา)" class="w-full sm:w-72 p-2 bg-[#2a2a32] border border-zinc-700 rounded-lg text-amber-300 placeholder-zinc-500">
                     </div>
                 `).join('');
             }
@@ -14200,14 +14212,14 @@ ${currentDocPrintHtml}
 
         function setAuthToken(token, userObj) {
             if (token) {
-                sessionStorage.setItem('police_token', token);
-                localStorage.setItem('police_token', token);
+                try { sessionStorage.setItem('police_token', token); } catch (_) {}
+                try { localStorage.setItem('police_token', token); } catch (_) {}
                 if (userObj) {
                     try { localStorage.setItem('police_auth_user', JSON.stringify(userObj)); } catch (_) {}
                 }
             } else {
-                sessionStorage.removeItem('police_token');
-                localStorage.removeItem('police_token');
+                try { sessionStorage.removeItem('police_token'); } catch (_) {}
+                try { localStorage.removeItem('police_token'); } catch (_) {}
                 try { localStorage.removeItem('police_auth_user'); } catch (_) {}
             }
         }
@@ -14433,7 +14445,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.8';
+        const PORTAL_APP_VERSION = '2.7.9';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -16108,21 +16120,21 @@ ${currentDocPrintHtml}
                 resEl.className = 'p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 text-xs space-y-2 max-h-64 overflow-y-auto';
                 resEl.innerHTML = `
                     <div class="font-bold text-emerald-400 flex items-center justify-between flex-wrap gap-1">
-                        <span>✅ เชื่อมต่อ Supabase Cloud จริงสำเร็จ! (Publishable Key Verified • Latency: ${pingMs} ms)</span>
-                        <span class="font-mono text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded">${sampleSubject.key_fingerprint}</span>
+                        <span>✅ เชื่อมต่อ Supabase Cloud จริงสำเร็จ! (Publishable Key Verified • Latency: ${Number(pingMs) || 0} ms)</span>
+                        <span class="font-mono text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded">${escapeHtml(sampleSubject.key_fingerprint || '')}</span>
                     </div>
                     <div class="text-[11px] text-slate-200 space-y-1 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
-                        <div><strong>1. Supabase Endpoint:</strong> <span class="font-mono text-emerald-400">${url}</span> (Auth Key Verified)</div>
+                        <div><strong>1. Supabase Endpoint:</strong> <span class="font-mono text-emerald-400">${escapeHtml(url)}</span> (Auth Key Verified)</div>
                         <div><strong>2. Web Crypto API (AES-256-GCM):</strong> <span class="text-emerald-400 font-bold">${cryptoVerified ? 'PASSED (เข้ารหัส/ถอดรหัส 256-bit สำเร็จ)' : 'FAILED'}</span></div>
                         <div class="text-[10px] font-mono text-slate-400 break-all pl-2 border-l-2 border-indigo-500 space-y-0.5 mt-1">
-                            <div>• เลขบัตร 13 หลัก (Ciphertext): <span class="text-amber-300">${sampleSubject.national_id_enc.slice(0, 42)}...</span></div>
-                            <div>• เลขบัญชีธนาคาร (Ciphertext): <span class="text-amber-300">${sampleSubject.bank_account_enc.slice(0, 42)}...</span></div>
+                            <div>• เลขบัตร 13 หลัก (Ciphertext): <span class="text-amber-300">${escapeHtml(String(sampleSubject.national_id_enc || '').slice(0, 42))}...</span></div>
+                            <div>• เลขบัญชีธนาคาร (Ciphertext): <span class="text-amber-300">${escapeHtml(String(sampleSubject.bank_account_enc || '').slice(0, 42))}...</span></div>
                         </div>
                         <div class="pt-1"><strong>3. สถานะตารางฐานข้อมูลบน Supabase:</strong></div>
                         <div class="pl-2 space-y-0.5 text-[11px]">
-                            <div>• ตาราง <code>public.cases</code>: ${tableChecks.cases}</div>
-                            <div>• ตาราง <code>public.subjects</code>: ${tableChecks.subjects}</div>
-                            <div>• ตาราง <code>public.audit_logs</code>: ${tableChecks.audit_logs}</div>
+                            <div>• ตาราง <code>public.cases</code>: ${escapeHtml(String(tableChecks.cases || ''))}</div>
+                            <div>• ตาราง <code>public.subjects</code>: ${escapeHtml(String(tableChecks.subjects || ''))}</div>
+                            <div>• ตาราง <code>public.audit_logs</code>: ${escapeHtml(String(tableChecks.audit_logs || ''))}</div>
                         </div>
                     </div>
                 `;
@@ -16130,10 +16142,10 @@ ${currentDocPrintHtml}
             } catch (err) {
                 resEl.className = 'p-3.5 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs space-y-1';
                 resEl.innerHTML = `
-                    <div class="font-bold">❌ การเชื่อมต่อล้มเหลว: ${err.message}</div>
+                    <div class="font-bold">❌ การเชื่อมต่อล้มเหลว: ${escapeHtml(err?.message || String(err))}</div>
                     <div class="text-[11px] text-slate-300">กรุณาตรวจสอบ Supabase URL, Publishable Key หรือการเชื่อมต่ออินเทอร์เน็ต</div>
                 `;
-                toast('❌ ทดสอบเชื่อมต่อ Supabase ไม่สำเร็จ: ' + err.message);
+                toast('❌ ทดสอบเชื่อมต่อ Supabase ไม่สำเร็จ: ' + (err?.message || String(err)));
             }
         }
 

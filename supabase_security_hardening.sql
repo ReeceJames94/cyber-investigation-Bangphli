@@ -225,7 +225,9 @@ GRANT EXECUTE ON FUNCTION public.reset_victim_case(TEXT, TEXT) TO anon, authenti
 GRANT EXECUTE ON FUNCTION public.get_officer_login_challenge(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.verify_officer_login(TEXT, TEXT) TO anon, authenticated;
 
--- 4. ตรวจสอบให้ตาราง newpolice_user_requests มีคอลัมน์ครบถ้วนและมีข้อมูล Clearance Token ที่ได้รับอนุมัติของเจ้าหน้าที่ สภ.บางพลี (Idempotent)
+-- 4. ตรวจสอบให้ตาราง newpolice_user_requests มีคอลัมน์ครบถ้วน (ห้าม Hardcode access_token จริงลงในไฟล์ SQL/Git)
+--    หมายเหตุ: Token ที่อนุมัติไว้แล้วในฐานข้อมูลจะยังคงใช้งานได้ตามปกติ และแอดมินสามารถอนุมัติหรือหมุนเวียน (Rotate)
+--    Token ใหม่ได้จากหน้าผู้ดูแลระบบ Cyber Invest Portal หรือผ่าน Supabase SQL Editor โดยตรงโดยไม่บันทึกลง Git
 ALTER TABLE public.newpolice_user_requests
     ADD COLUMN IF NOT EXISTS request_code TEXT,
     ADD COLUMN IF NOT EXISTS badge_no TEXT,
@@ -245,14 +247,6 @@ ALTER TABLE public.newpolice_user_requests
 CREATE UNIQUE INDEX IF NOT EXISTS idx_newpolice_user_requests_request_code
     ON public.newpolice_user_requests (request_code);
 
-INSERT INTO public.newpolice_user_requests (request_code, badge_no, rank_name, position, agency, phone, purpose, status, access_token, reviewed_by_name, reviewed_at, station_code)
-VALUES
-    ('REQ-NP-1794889712288', '10006', 'พ.ต.ต.ธีรเดช สุขเกษม', 'รอง สว.(สอบสวน) สภ.บางพลี', 'งานสอบสวน สภ.บางพลี (newpolice)', '0890000006', 'เชื่อมโยงข้อมูลคดีไซเบอร์เข้าสำนวนสอบสวน สภ.บางพลี', 'approved', 'NP-ACC-EAA525535589C445', 'แอดมิน สภ.บางพลี', NOW(), 'POLICE-STN-BANGPHLI-001'),
-    ('REQ-NP-1795022539612', '10000', 'ร.ต.ต.ธนกฤต ไทยกมล', 'รอง สว.(สอบสวน) สภ.บางพลี', 'ฝ่ายสืบสวน สภ.บางพลี (newpolice)', '0890000000', 'เชื่อมโยงข้อมูลคดีไซเบอร์เข้าสำนวนสอบสวน สภ.บางพลี', 'approved', 'NP-ACC-42B9B7396E1C575B', 'แอดมิน สภ.บางพลี', NOW(), 'POLICE-STN-BANGPHLI-001')
-ON CONFLICT (request_code) DO UPDATE
-    SET status = EXCLUDED.status,
-        access_token = COALESCE(public.newpolice_user_requests.access_token, EXCLUDED.access_token);
-
 -- 5. SECURITY DEFINER RPC สำหรับโครงการ newpolice ดึงข้อมูลคดีปัจจุบันอย่างปลอดภัย (ตรวจ Approved Clearance Token เสมอ)
 CREATE OR REPLACE FUNCTION public.get_newpolice_cases(p_access_token TEXT DEFAULT '')
 RETURNS JSONB
@@ -268,10 +262,10 @@ DECLARE
 BEGIN
     v_clean_token := TRIM(COALESCE(p_access_token, ''));
 
-    -- อนุญาตเมื่อล็อกอิน Supabase Auth แล้ว หรือมี Clearance Token ที่ได้รับอนุมัติ (status = 'approved') ใน public.newpolice_user_requests
+    -- อนุญาตเมื่อล็อกอิน Supabase Auth แล้ว หรือมี Clearance Token ความยาว >= 16 ตัวอักษรที่ได้รับอนุมัติ (status = 'approved')
     IF auth.uid() IS NOT NULL THEN
         v_is_allowed := TRUE;
-    ELSIF v_clean_token <> '' THEN
+    ELSIF length(v_clean_token) >= 16 THEN
         SELECT EXISTS (
             SELECT 1
             FROM public.newpolice_user_requests
@@ -307,6 +301,9 @@ BEGIN
 END;
 $$;
 
+-- 5b. ตรวจสอบสถานะ Clearance ของโครงการ newpolice อย่างปลอดภัย:
+--     - ห้ามคืนค่า access_token ให้ผู้ที่ไม่ได้เป็น Admin (ป้องกันการขโมย Token จาก anon)
+--     - สำหรับ anon ห้ามค้นหาด้วย p_badge_no 5 หลักเพียงอย่างเดียว ต้องระบุ p_access_token หรือ p_request_code ที่ถูกต้องเท่านั้น
 CREATE OR REPLACE FUNCTION public.check_newpolice_clearance(
     p_request_code TEXT DEFAULT '',
     p_badge_no TEXT DEFAULT '',
@@ -318,19 +315,51 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
+    v_clean_token TEXT := TRIM(COALESCE(p_access_token, ''));
+    v_clean_code TEXT := TRIM(COALESCE(p_request_code, ''));
+    v_clean_badge TEXT := TRIM(COALESCE(p_badge_no, ''));
+    v_is_admin BOOLEAN := FALSE;
     v_row RECORD;
 BEGIN
-    SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status, access_token, reviewed_by_name, reviewed_at, requested_at
-    INTO v_row
-    FROM public.newpolice_user_requests
-    WHERE station_code = 'POLICE-STN-BANGPHLI-001'
-      AND (
-          (TRIM(COALESCE(p_access_token, '')) <> '' AND access_token = TRIM(p_access_token))
-          OR (TRIM(COALESCE(p_request_code, '')) <> '' AND request_code = TRIM(p_request_code))
-          OR (TRIM(COALESCE(p_badge_no, '')) <> '' AND badge_no = TRIM(p_badge_no))
-      )
-    ORDER BY requested_at DESC
-    LIMIT 1;
+    IF auth.uid() IS NOT NULL THEN
+        v_is_admin := public.is_station_admin();
+    END IF;
+
+    IF v_is_admin OR auth.uid() IS NOT NULL THEN
+        SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status,
+               CASE WHEN v_is_admin THEN access_token ELSE NULL END AS access_token,
+               (access_token IS NOT NULL AND length(trim(access_token)) >= 16) AS has_token,
+               reviewed_by_name, reviewed_at, requested_at
+        INTO v_row
+        FROM public.newpolice_user_requests
+        WHERE station_code = 'POLICE-STN-BANGPHLI-001'
+          AND (
+              (length(v_clean_token) >= 16 AND access_token = v_clean_token)
+              OR (length(v_clean_code) >= 8 AND request_code = v_clean_code)
+              OR (v_clean_badge <> '' AND badge_no = v_clean_badge)
+          )
+        ORDER BY requested_at DESC
+        LIMIT 1;
+    ELSE
+        -- ผู้ใช้ทั่วไป (anon / เครื่อง client newpolice): ต้องยืนยันด้วย access_token หรือ request_code เท่านั้น และห้ามส่งออก access_token กลับไป
+        IF length(v_clean_token) < 16 AND length(v_clean_code) < 12 THEN
+            RETURN jsonb_build_object('success', false, 'found', false);
+        END IF;
+
+        SELECT id, request_code, badge_no, rank_name, position, agency, purpose, status,
+               NULL::TEXT AS access_token,
+               (access_token IS NOT NULL AND length(trim(access_token)) >= 16) AS has_token,
+               reviewed_by_name, reviewed_at, requested_at
+        INTO v_row
+        FROM public.newpolice_user_requests
+        WHERE station_code = 'POLICE-STN-BANGPHLI-001'
+          AND (
+              (length(v_clean_token) >= 16 AND access_token = v_clean_token)
+              OR (length(v_clean_code) >= 12 AND request_code = v_clean_code)
+          )
+        ORDER BY requested_at DESC
+        LIMIT 1;
+    END IF;
 
     IF NOT FOUND THEN
         RETURN jsonb_build_object('success', false, 'found', false);
@@ -360,15 +389,21 @@ SET search_path = public
 AS $$
 DECLARE
     v_code TEXT;
+    v_badge TEXT := TRIM(COALESCE(p_badge_no, ''));
+    v_rank TEXT := TRIM(COALESCE(p_rank_name, ''));
 BEGIN
-    v_code := COALESCE(NULLIF(TRIM(p_request_code), ''), 'REQ-NP-' || extract(epoch from now())::bigint::text);
+    IF v_badge = '' OR v_rank = '' THEN
+        RETURN jsonb_build_object('success', false, 'error', 'กรุณาระบุรหัสประจำตัวและยศ-ชื่อให้ครบถ้วน');
+    END IF;
+
+    v_code := COALESCE(NULLIF(TRIM(p_request_code), ''), 'REQ-NP-' || upper(substr(md5(gen_random_uuid()::text), 1, 12)));
     INSERT INTO public.newpolice_user_requests (
         request_code, badge_no, rank_name, position, agency, phone, purpose, status, station_code
     )
     VALUES (
         v_code,
-        TRIM(COALESCE(p_badge_no, '')),
-        TRIM(COALESCE(p_rank_name, '')),
+        v_badge,
+        v_rank,
         TRIM(COALESCE(p_position, 'รอง สว.(สอบสวน) สภ.บางพลี')),
         TRIM(COALESCE(p_agency, 'โครงการ newpolice')),
         TRIM(COALESCE(p_phone, '')),
