@@ -34,7 +34,10 @@
     { "source": "/victim-form/", "destination": "/victim-form.html" },
     { "source": "/victim-form/(.*)", "destination": "/victim-form.html" },
     { "source": "/(.*\\.sql)", "destination": "/404" },
+    { "source": "/(.*\\.db(?:-wal|-shm)?)", "destination": "/404" },
     { "source": "/data/(.*)", "destination": "/404" },
-    { "source": "/api/(.*)", "destination": "/server.js" }
+    { "source": "/scratch/(.*)", "destination": "/404" },
+    { "source": "/(server\\.js|package(?:-lock)?\\.json|\\.htaccess|vercel\\.json|_redirects|\\.env.*|README\\.md)", "destination": "/404" },
+    { "source": "/api/(.*)", "destination": "/404" }
   ]
 }

@@ -1,0 +1,19 @@
+# Exclude backend source, database files, SQL scripts, and secrets from Vercel static deployment
+.env
+.env.*
+server.js
+*.sql
+*.db
+*.db-wal
+*.db-shm
+*.log
+data/
+scratch/
+node_modules/
+.git/
+.gitignore
+.htaccess
+_redirects
+package.json
+package-lock.json
+README.md
