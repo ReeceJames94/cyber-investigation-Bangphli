@@ -1327,7 +1327,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.7</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.8</button>
                         </div>
                     </div>
                 </div>
@@ -3074,7 +3074,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.7</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.8</span>
                             </div>
                         </div>
 
@@ -3129,7 +3129,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.7</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.8</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3140,7 +3140,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.7</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.8</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3152,7 +3152,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.7</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.8</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -9955,7 +9955,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.7'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.8'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14433,7 +14433,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.7';
+        const PORTAL_APP_VERSION = '2.7.8';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -19264,12 +19264,13 @@ ${viewport.innerHTML}
             const zip = await JSZip.loadAsync(templateBytes);
             const origDocXml = await zip.file('word/document.xml').async('string');
 
-            // Normalize styles.xml to black text and TH SarabunIT๙ everywhere
+            // Normalize styles.xml to black text, TH SarabunIT๙, and disable red squiggly spellcheck underlines
             let stylesXml = await zip.file('word/styles.xml')?.async('string');
             if (stylesXml) {
                 stylesXml = stylesXml
                     .replace(/<w:color\s+w:val="FF0000"\/>/g, '<w:color w:val="000000"/>')
-                    .replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
+                    .replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙')
+                    .replace(/<w:lang[^>]*\/>/g, '<w:noProof/><w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/>');
                 zip.file('word/styles.xml', stylesXml);
             }
 
@@ -19305,7 +19306,7 @@ ${viewport.innerHTML}
             const m = data.meta;
 
             const makeRPr = (sz = 32, bold = false) =>
-                `<w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙" w:eastAsia="TH SarabunIT๙"/>${bold ? '<w:b/><w:bCs/>' : ''}<w:color w:val="000000"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`;
+                `<w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙" w:eastAsia="TH SarabunIT๙"/>${bold ? '<w:b/><w:bCs/>' : ''}<w:noProof/><w:color w:val="000000"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/>`;
 
             const runTxt = (txt, sz = 32, bold = false) =>
                 `<w:r><w:rPr>${makeRPr(sz, bold)}</w:rPr><w:t xml:space="preserve">${xmlEscape(txt)}</w:t></w:r>`;
@@ -19862,7 +19863,7 @@ ${viewport.innerHTML}
             zip.file('word/footer2.xml', footer2Xml);
             zip.file('word/footer3.xml', footer3Xml);
 
-            // Ensure settings.xml enables evenAndOddHeaders and auto-updates sheet number fields on open
+            // Ensure settings.xml enables evenAndOddHeaders, auto-updates sheet number fields, and hides red/blue squiggly proofing underlines
             let settingsXml = await zip.file('word/settings.xml')?.async('string');
             if (settingsXml) {
                 if (!settingsXml.includes('<w:evenAndOddHeaders')) {
@@ -19870,6 +19871,12 @@ ${viewport.innerHTML}
                 }
                 if (!settingsXml.includes('<w:updateFields')) {
                     settingsXml = settingsXml.replace('</w:settings>', '<w:updateFields w:val="true"/></w:settings>');
+                }
+                if (!settingsXml.includes('<w:hideSpellingErrors')) {
+                    settingsXml = settingsXml.replace('</w:settings>', '<w:hideSpellingErrors/></w:settings>');
+                }
+                if (!settingsXml.includes('<w:hideGrammaticalErrors')) {
+                    settingsXml = settingsXml.replace('</w:settings>', '<w:hideGrammaticalErrors/></w:settings>');
                 }
                 zip.file('word/settings.xml', settingsXml);
             }
@@ -20460,10 +20467,10 @@ ${viewport.innerHTML}
             const totalAmountThai = toThaiNumerals(totalAmountStr);
             const bahtText = thaiBahtCurrencyText(totalAmount);
 
-            const bm2Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalItemsThai} </w:t></w:r>`;
+            const bm2Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:b/><w:bCs/><w:noProof/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalItemsThai} </w:t></w:r>`;
             docXml = docXml.replace(/(<w:bookmarkStart\s+w:name="BM2"[^>]*\/>\s*<w:bookmarkEnd[^>]*\/>)/, '$1' + bm2Insert);
 
-            const bm3Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalAmountThai} (${bahtText})</w:t></w:r>`;
+            const bm3Insert = `<w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙"/><w:b/><w:bCs/><w:noProof/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/><w:cs/></w:rPr><w:t xml:space="preserve"> ${totalAmountThai} (${bahtText})</w:t></w:r>`;
             docXml = docXml.replace(/(<w:bookmarkStart\s+w:name="BM3"[^>]*\/>\s*<w:bookmarkEnd[^>]*\/>)/, '$1' + bm3Insert);
 
             // ป้องกันฟอนต์สีแดงตกค้างในตารางสรุป
@@ -20476,12 +20483,26 @@ ${viewport.innerHTML}
             docXml = docXml.replace(/<w:t>รอง\s+สว\.<\/w:t>/g, `<w:t>${xmlEscape(officerPosition)}<\/w:t>`);
             docXml = docXml.replace(/ตำแหน่ง\s+รอง\s+สว\./g, 'ตำแหน่ง ' + officerPosition);
 
-            // บังคับใช้ฟอนต์ TH SarabunIT๙ ทั้งเอกสารบัญชีทรัพย์ (รวม styles.xml)
-            docXml = docXml.replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
+            // บังคับใช้ฟอนต์ TH SarabunIT๙ และปิดเส้นหยักสีแดงตรวจคำผิดทั้งเอกสารบัญชีทรัพย์ (รวม styles.xml & settings.xml)
+            docXml = docXml
+                .replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙')
+                .replace(/<w:lang[^>]*\/>/g, '<w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/>');
             let propStylesXml = await zip.file('word/styles.xml')?.async('string');
             if (propStylesXml) {
-                propStylesXml = propStylesXml.replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙');
+                propStylesXml = propStylesXml
+                    .replace(/TH SarabunPSK|TH Sarabun New/g, 'TH SarabunIT๙')
+                    .replace(/<w:lang[^>]*\/>/g, '<w:noProof/><w:lang w:val="th-TH" w:eastAsia="th-TH" w:bidi="th-TH"/>');
                 zip.file('word/styles.xml', propStylesXml);
+            }
+            let propSettingsXml = await zip.file('word/settings.xml')?.async('string');
+            if (propSettingsXml) {
+                if (!propSettingsXml.includes('<w:hideSpellingErrors')) {
+                    propSettingsXml = propSettingsXml.replace('</w:settings>', '<w:hideSpellingErrors/></w:settings>');
+                }
+                if (!propSettingsXml.includes('<w:hideGrammaticalErrors')) {
+                    propSettingsXml = propSettingsXml.replace('</w:settings>', '<w:hideGrammaticalErrors/></w:settings>');
+                }
+                zip.file('word/settings.xml', propSettingsXml);
             }
 
             zip.file('word/document.xml', docXml);
