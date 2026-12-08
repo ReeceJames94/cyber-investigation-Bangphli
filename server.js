@@ -1981,6 +1981,14 @@ const server = http.createServer(async (req, res) => {
                     );
                 }
 
+                if (Array.isArray(body.transferRecords)) {
+                    try {
+                        db.prepare('UPDATE cyber_details SET transfer_records = ? WHERE UPPER(case_no) = ?;').run(
+                            JSON.stringify(body.transferRecords), cleanCaseNo
+                        );
+                    } catch (_) {}
+                }
+
                 if (body.statementVariables) {
                     try {
                         db.prepare('UPDATE cyber_details SET statement_variables = ? WHERE UPPER(case_no) = ?;').run(
