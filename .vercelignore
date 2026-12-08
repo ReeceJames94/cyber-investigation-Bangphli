@@ -9,6 +9,8 @@ server.js
 *.log
 data/
 scratch/
+scripts/
+statement-docx-kit/
 node_modules/
 .git/
 .gitignore

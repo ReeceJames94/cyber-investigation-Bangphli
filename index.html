@@ -524,7 +524,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">ชื่อผู้เสียหาย & เบอร์ติดต่อ</label>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <label class="block font-semibold text-slate-700 dark:text-slate-300">ชื่อผู้เสียหาย & เบอร์ติดต่อ</label>
+                            <button type="button" onclick="readThaiIdCardToAddCaseModal(this)" class="px-2 py-0.5 rounded-lg bg-blue-600/15 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white border border-blue-500/30 text-[10px] font-bold transition flex items-center gap-1" title="อ่านข้อมูลชื่อ-นามสกุล จากเครื่องอ่านบัตรประจำตัวประชาชน Smart Card">
+                                <span>💳</span> <span>อ่านบัตร ปชช.</span>
+                            </button>
+                        </div>
                         <input type="text" id="mCaseVictim" required placeholder="นายสมชาย ใจดี (081-xxx-xxxx)" class="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
@@ -1328,7 +1333,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.8.0</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.8.1</button>
                         </div>
                     </div>
                 </div>
@@ -3085,7 +3090,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.8.0</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.8.1</span>
                             </div>
                         </div>
 
@@ -3140,7 +3145,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.8.0</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.8.1</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3151,7 +3156,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.8.0</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.8.1</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3163,7 +3168,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.8.0</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.8.1</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -4022,6 +4027,9 @@
                                 <span>กำลังโหลดข้อมูล...</span>
                             </div>
                             <div class="flex items-center gap-2 flex-wrap">
+                                <button type="button" id="intReadSmartCardTopBtn" onclick="readThaiIdCardToInterrogation(this)" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-md" title="อ่านข้อมูลจากบัตรประจำตัวประชาชน (Smart Card) เติมชื่อ เลขบัตร อายุ วันออก/หมดอายุ และที่อยู่อัตโนมัติ">
+                                    <span>💳</span> <span>อ่านบัตร ปชช.</span>
+                                </button>
                                 <button type="button" onclick="openStatementFormPreviewModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-md" title="เปิดดูตัวอย่างแบบฟอร์มคำให้การจริง (หน้าแรก + หน้าหลัง + ใบต่อคำให้การ แผ่นที่ ๑...)">
                                     <span>👁️</span> <span>ดูตัวอย่างฟอร์มคำให้การ (ตามภาพ สตช.)</span>
                                 </button>
@@ -4126,11 +4134,17 @@
 
                                     <!-- 2. เลขบัตรประชาชน & 3. ข้อมูลส่วนตัวผู้กล่าวหา -->
                                     <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800/80 space-y-2.5">
-                                        <div class="text-[11px] font-bold text-sky-400 flex items-center justify-between">
+                                        <div class="text-[11px] font-bold text-sky-400 flex flex-wrap items-center justify-between gap-2">
                                             <span class="flex items-center gap-1.5">
                                                 <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                                                 <span>2. เลขบัตรประชาชน & 3. ข้อมูลส่วนตัวผู้กล่าวหา (ชื่อ, อายุ, เชื้อชาติ, สัญชาติ, ศาสนา, อาชีพ, เบอร์โทร)</span>
                                             </span>
+                                            <div class="flex items-center gap-2">
+                                                <span id="intSmartCardReaderStatus" class="text-[10px] font-normal text-slate-400"></span>
+                                                <button type="button" onclick="readThaiIdCardToInterrogation(this)" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold transition flex items-center gap-1 shadow-sm" title="เสียบบัตรประชาชนที่เครื่องอ่าน USB แล้วกดเพื่อดึงข้อมูลครบทุกช่องอัตโนมัติ">
+                                                    <span>💳</span> <span>เสียบบัตรอ่านอัตโนมัติ</span>
+                                                </button>
+                                            </div>
                                         </div>
                                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                                             <div>
@@ -10009,7 +10023,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.8.0'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.8.1'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -11577,12 +11591,195 @@ ${currentDocPrintHtml}
             renderArrestSuspectsSection();
         }
 
-        function simulateSmartCardRead(idx) {
+        // =========================================================================
+        // THAI NATIONAL ID SMART CARD READER (WINDOWS PC/SC VIA LOCAL BRIDGE API)
+        // อ่านบัตรประจำตัวประชาชนจริงผ่านเครื่องอ่าน USB Smart Card (winscard.dll)
+        // =========================================================================
+        async function fetchSmartCardEndpoint(path) {
+            const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+            const candidates = isLocal
+                ? [path]
+                : [path, 'http://127.0.0.1:8000' + path, 'http://localhost:8000' + path];
+
+            const headers = {};
+            try {
+                const token = (typeof getAuthToken === 'function') ? getAuthToken() : '';
+                if (token) headers['Authorization'] = 'Bearer ' + token;
+            } catch (_) {}
+
+            let lastErr = null;
+            for (const url of candidates) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 14000);
+                    const res = await fetch(url, { method: 'GET', headers, signal: controller.signal });
+                    clearTimeout(timer);
+                    const ct = res.headers.get('content-type') || '';
+                    if (ct.includes('application/json')) {
+                        const data = await res.json();
+                        return data;
+                    }
+                } catch (e) {
+                    lastErr = e;
+                }
+            }
+            return {
+                success: false,
+                errorCode: 'BRIDGE_OFFLINE',
+                error: 'ไม่สามารถเชื่อมต่อเครื่องอ่านบัตรบนเครื่องได้ กรุณาเปิดเซิร์ฟเวอร์ในเครื่อง (node server.js พอร์ต 8000) และเสียบเครื่องอ่านบัตร USB'
+            };
+        }
+
+        async function checkThaiSmartCardStatus() {
+            return await fetchSmartCardEndpoint('/api/smartcard/status');
+        }
+
+        async function readThaiNationalIdCard(options = {}) {
+            const q = options.includePhoto ? '?photo=1' : '';
+            return await fetchSmartCardEndpoint('/api/smartcard/read' + q);
+        }
+
+        function applyThaiIdCardDataToInterrogation(card) {
+            if (!card) return;
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== undefined && val !== null && String(val).trim() !== '') {
+                    el.value = String(val).trim();
+                }
+            };
+
+            setVal('intVictimIdCardInput', card.cidFormatted || formatThaiIdCard(card.cid || ''));
+            setVal('intVictimPrefixInput', card.prefix || '');
+            const nameOnly = [card.firstName, card.middleName, card.lastName].filter(Boolean).join(' ').trim();
+            setVal('intVictimNameInput', nameOnly || card.fullName || '');
+            setVal('intVictimAgeInput', card.age || '');
+            setVal('intVictimIdIssueInput', card.issueDateThai ? toThaiNumerals(card.issueDateThai) : '');
+            setVal('intVictimIdExpiryInput', card.expireDateThai ? toThaiNumerals(card.expireDateThai) : '');
+
+            const addr = card.address || {};
+            const houseCombined = [addr.houseNo, addr.trok, addr.soi, addr.road].filter(Boolean).join(' ').trim();
+            setVal('intAddrHouseNoInput', houseCombined || addr.houseNo || '');
+            setVal('intAddrMooInput', addr.moo || '-');
+            setVal('intAddrTambonInput', addr.tambon || '');
+            setVal('intAddrAmphoeInput', addr.amphoe || '');
+            setVal('intAddrProvinceInput', addr.province || '');
+
+            // ซิงค์ที่อยู่เข้าคำตอบข้อที่ 1 อัตโนมัติ (ถ้าข้อที่ 1 ยังเป็นค่าเริ่มต้นหรือยังว่าง)
+            if (Array.isArray(interrogationQAList) && interrogationQAList.length > 0) {
+                const q1Ans = String(interrogationQAList[0]?.answer || '');
+                if (!q1Ans.trim() || q1Ans.includes('บ้านเลขที่ -') || q1Ans.includes('ต.-') || (currentInterrogationCase && currentInterrogationCase._isQuickStandalone)) {
+                    syncAddressToQuestion1();
+                }
+            }
+
+            // เติมชื่อเจ้าของทรัพย์ในบัญชีทรัพย์ด่วนถ้ายังว่าง
+            if (currentInterrogationCase && Array.isArray(currentInterrogationCase.propertyDamaged)) {
+                const fullName = [card.prefix, nameOnly].filter(Boolean).join(' ').trim() || card.fullName || '';
+                currentInterrogationCase.propertyDamaged.forEach(it => {
+                    if (it && !String(it.owner || '').trim()) it.owner = fullName;
+                });
+            }
+
+            const statusEl = document.getElementById('intSmartCardReaderStatus');
+            if (statusEl) {
+                statusEl.className = 'text-[10px] font-bold text-emerald-400';
+                statusEl.textContent = `✓ อ่านจาก ${card.reader || 'Smart Card'} แล้ว`;
+            }
+        }
+
+        async function readThaiIdCardToInterrogation(btnEl) {
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<span>⏳</span> <span>กำลังอ่านบัตร...</span>';
+            }
+            const statusEl = document.getElementById('intSmartCardReaderStatus');
+            if (statusEl) {
+                statusEl.className = 'text-[10px] text-sky-400';
+                statusEl.textContent = '⏳ กำลังเชื่อมต่อเครื่องอ่านบัตร...';
+            }
+
+            try {
+                const res = await readThaiNationalIdCard();
+                if (res && res.success) {
+                    applyThaiIdCardDataToInterrogation(res);
+                    toast(`💳 อ่านบัตรประชาชนสำเร็จ: ${res.fullName} (${res.cidFormatted || res.cid})`);
+                } else {
+                    if (statusEl) {
+                        statusEl.className = 'text-[10px] text-amber-400';
+                        statusEl.textContent = res?.errorCode === 'NO_CARD' ? '⚠️ กรุณาเสียบบัตรประชาชน' : '⚠️ ยังไม่พบเครื่องอ่านบัตร';
+                    }
+                    toast(`⚠️ ${res?.error || 'ไม่สามารถอ่านบัตรประชาชนได้ กรุณาตรวจสอบเครื่องอ่านบัตร USB'}`);
+                }
+            } catch (err) {
+                toast(`❌ เกิดข้อผิดพลาดในการอ่านบัตร: ${err?.message || err}`);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origHtml;
+                }
+            }
+        }
+
+        async function readThaiIdCardToAddCaseModal(btnEl) {
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<span>⏳</span> <span>อ่านบัตร...</span>';
+            }
+            try {
+                const res = await readThaiNationalIdCard();
+                if (res && res.success) {
+                    const input = document.getElementById('mCaseVictim');
+                    if (input) {
+                        const existingPhone = (input.value.match(/\b0\d{8,9}\b/) || [''])[0];
+                        input.value = existingPhone ? `${res.fullName} ${existingPhone}` : res.fullName;
+                    }
+                    window._lastSmartCardAddCaseProfile = res;
+                    toast(`💳 ดึงชื่อผู้เสียหายจากบัตรประชาชนสำเร็จ: ${res.fullName}`);
+                } else {
+                    toast(`⚠️ ${res?.error || 'ไม่พบเครื่องอ่านบัตรประชาชน Smart Card'}`);
+                }
+            } catch (err) {
+                toast(`❌ อ่านบัตรไม่สำเร็จ: ${err?.message || err}`);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origHtml;
+                }
+            }
+        }
+
+        async function simulateSmartCardRead(idx) {
             const s = arrestFormState.suspects[idx];
             if (!s) return;
-            // Check if matches warrant in mockWarrants
+
+            toast('⏳ กำลังอ่านข้อมูลจากเครื่องอ่านบัตรประชาชน Smart Card...');
+            const res = await readThaiNationalIdCard();
+            if (res && res.success) {
+                s.idCard = res.cid || '';
+                s.prefix = res.prefix || '';
+                s.firstName = res.firstName || '';
+                s.lastName = [res.middleName, res.lastName].filter(Boolean).join(' ').trim();
+                if (res.birthDate) s.birthDate = res.birthDate;
+                if (res.age) s.age = res.age;
+                if (res.gender) s.gender = res.gender;
+                s.nationality = 'ไทย';
+                s.ethnicity = 'ไทย';
+                const addr = res.address || {};
+                s.address = [addr.houseNo, addr.moo ? `หมู่ ${addr.moo}` : '', addr.trok, addr.soi, addr.road].filter(Boolean).join(' ').trim();
+                s.tam = addr.tambon || '';
+                s.amp = addr.amphoe || '';
+                s.prov = addr.province || '';
+                renderArrestSuspectsSection();
+                toast(`💳 อ่านบัตรประชาชนจริงสำเร็จ: ${res.fullName} (${res.cidFormatted || res.cid})`);
+                return;
+            }
+
+            // หากไม่พบเครื่องอ่านบัตรจริง แจ้งเตือนชัดเจนและให้เลือกเติมข้อมูลจำลองได้เฉพาะเมื่อยืนยัน
+            toast(`⚠️ ${res?.error || 'ยังไม่พบเครื่องอ่านบัตร Smart Card'}`);
             const existingW = (mockWarrants || []).find(w => w.idCard && w.idCard === s.idCard) || (mockWarrants && mockWarrants[0]);
-            if (existingW) {
+            if (existingW && confirm(`${res?.error || 'ยังไม่พบเครื่องอ่านบัตรประชาชน USB'}\n\nต้องการเติมข้อมูลทดสอบจากฐานข้อมูลหมายจับแทนหรือไม่?`)) {
                 s.idCard = existingW.idCard || '1100501284912';
                 const rawName = (existingW.suspectName || 'น.ส.ชฎาพร หมื่นทิพย์').replace(/^(น\.ส\.|นางสาว|นาย|นาง)\s*/, '');
                 const parts = rawName.split(/\s+/);
@@ -11601,7 +11798,7 @@ ${currentDocPrintHtml}
                 s.tam = 'บางพลีใหญ่';
                 s.zip = '10540';
                 renderArrestSuspectsSection();
-                toast(`💳 อ่านข้อมูลบัตรประชาชน (${s.idCard} - ${s.prefix}${s.firstName} ${s.lastName}) สำเร็จ!`);
+                toast(`🧪 เติมข้อมูลทดสอบจากหมายจับ (${s.idCard} - ${s.prefix}${s.firstName} ${s.lastName}) แล้ว`);
             }
         }
 
@@ -14487,7 +14684,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.8.0';
+        const PORTAL_APP_VERSION = '2.8.1';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {

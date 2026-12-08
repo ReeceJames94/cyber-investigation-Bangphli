@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { execFile } = require('node:child_process');
 const { DatabaseSync } = require('node:sqlite');
 
 // Global process error guards to prevent station server crash on unexpected async errors
@@ -800,8 +801,52 @@ function isAllowedOrigin(origin, hostHeader) {
         const u = new URL(origin);
         if (hostHeader && u.host === hostHeader) return true;
         if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
+        if (u.origin === 'https://cyberinvestigation.vercel.app') return true;
     } catch (_) {}
     return false;
+}
+
+function isLocalLoopback(req) {
+    const addr = String(req?.socket?.remoteAddress || '').trim();
+    return addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
+}
+
+function runThaiSmartCardReader(mode = 'read', includePhoto = false) {
+    return new Promise((resolve) => {
+        if (process.platform !== 'win32') {
+            return resolve({
+                success: false,
+                errorCode: 'UNSUPPORTED_OS',
+                error: 'ฟีเจอร์อ่านบัตร Smart Card PC/SC รองรับเฉพาะเครื่อง Windows ที่เชื่อมต่อเครื่องอ่านบัตร USB'
+            });
+        }
+        const scriptPath = path.join(__dirname, 'scripts', 'read_thai_id.ps1');
+        if (!fs.existsSync(scriptPath)) {
+            return resolve({
+                success: false,
+                errorCode: 'SCRIPT_MISSING',
+                error: 'ไม่พบสคริปต์อ่านบัตรประชาชน (scripts/read_thai_id.ps1)'
+            });
+        }
+        const args = ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-Mode', mode === 'status' ? 'status' : 'read'];
+        if (includePhoto && mode !== 'status') args.push('-IncludePhoto');
+
+        execFile('powershell.exe', args, { timeout: 12000, maxBuffer: 4 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
+            const rawOut = String(stdout || '').trim();
+            if (rawOut) {
+                const lines = rawOut.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                const jsonLine = lines[lines.length - 1] || '';
+                try {
+                    return resolve(JSON.parse(jsonLine));
+                } catch (_) {}
+            }
+            return resolve({
+                success: false,
+                errorCode: 'READER_EXEC_ERROR',
+                error: 'ไม่สามารถสื่อสารกับเครื่องอ่านบัตรประชาชนได้: ' + (err?.message || String(stderr || 'Unknown error').slice(0, 200))
+            });
+        });
+    });
 }
 
 function applySecurityHeaders(res, req) {
@@ -1046,6 +1091,34 @@ const server = http.createServer(async (req, res) => {
                     supabaseAnonKey: SUPABASE_ANON_KEY,
                     stationCode: STATION_CODE
                 });
+            }
+
+            // 4b-2. THAI NATIONAL ID SMART CARD READER (LOCAL WORKSTATION OR AUTHENTICATED OFFICER ONLY)
+            if ((pathname === '/api/smartcard/status' || pathname === '/api/smartcard/read') && req.method === 'GET') {
+                const session = authenticateReq(req);
+                if (!isLocalLoopback(req) && !session) {
+                    return sendJson(res, 401, {
+                        success: false,
+                        errorCode: 'UNAUTHORIZED',
+                        error: 'อนุญาตให้อ่านบัตรประชาชนเฉพาะจากเครื่องที่เชื่อมต่อเครื่องอ่านบัตร (localhost) หรือเจ้าหน้าที่ที่เข้าสู่ระบบแล้วเท่านั้น'
+                    });
+                }
+                const rl = checkRateLimit('smartcard', getClientIp(req), 30, 60 * 1000);
+                if (!rl.allowed) {
+                    return sendJson(res, 429, { success: false, errorCode: 'RATE_LIMITED', error: 'เรียกอ่านบัตรถี่เกินไป กรุณารอสักครู่แล้วลองใหม่' });
+                }
+
+                const mode = pathname === '/api/smartcard/status' ? 'status' : 'read';
+                const includePhoto = parsedUrl.searchParams.get('photo') === '1';
+                const cardResult = await runThaiSmartCardReader(mode, includePhoto);
+
+                if (mode === 'read' && cardResult && cardResult.success) {
+                    const maskedCid = cardResult.cid && cardResult.cid.length >= 13
+                        ? `${cardResult.cid.slice(0, 1)}-xxxx-xxxxx-${cardResult.cid.slice(10, 12)}-${cardResult.cid.slice(12)}`
+                        : '-';
+                    recordAuditLog(session, 'READ_THAI_ID_CARD', 'SMARTCARD', maskedCid, `อ่านบัตรประจำตัวประชาชนผ่านเครื่องอ่าน ${cardResult.reader || 'PC/SC'} สำเร็จ`, req);
+                }
+                return sendJson(res, 200, cardResult);
             }
 
             // 4c. NEWPOLICE: LIST CONNECTION REQUESTS (OFFICER AUTH REQUIRED; TOKEN REDACTED FOR NON-ADMIN)
@@ -2541,7 +2614,7 @@ const server = http.createServer(async (req, res) => {
             /\.sql$/i.test(cleanCheckPath) ||
             /\.db(-wal|-shm)?$/i.test(cleanCheckPath) ||
             /\.env/i.test(cleanCheckPath) ||
-            /^\/?(data|scratch|\.git|node_modules)(\/|$)/i.test(cleanCheckPath) ||
+            /^\/?(data|scratch|scripts|\.git|node_modules)(\/|$)/i.test(cleanCheckPath) ||
             /^\/?(server\.js|package(-lock)?\.json|\.htaccess|vercel\.json|_redirects)$/i.test(cleanCheckPath);
 
         if (isSensitiveStaticPath) {
