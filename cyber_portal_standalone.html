@@ -1333,7 +1333,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.8.2</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.8.3</button>
                         </div>
                     </div>
                 </div>
@@ -3090,7 +3090,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.8.2</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.8.3</span>
                             </div>
                         </div>
 
@@ -3145,7 +3145,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.8.2</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.8.3</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3156,7 +3156,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.8.2</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.8.3</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3168,7 +3168,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.8.2</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.8.3</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -4316,8 +4316,14 @@
                                     <button type="button" onclick="addInterrogationTransferRow()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-md">
                                         <span>➕</span> <span>เพิ่มรายการโอนเงิน</span>
                                     </button>
-                                    <button type="button" onclick="syncTransferRecordsToInterrogation(true)" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md" title="นำรายการโอนเงินทั้งหมดแทรกลงคำให้การ (ถาม-ตอบ) และซิงค์เข้าบัญชีทรัพย์ถูกประทุษร้าย">
-                                        <span>🔄</span> <span>ซิงค์ลงคำให้การ + บัญชีทรัพย์</span>
+                                    <button type="button" onclick="syncTransferRecordsToInterrogation(false)" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition flex items-center gap-1 shadow-sm" title="แทรกรายการโอน (วันที่ เวลา จำนวนเงิน บัญชีต้นทาง-ปลายทาง) ลงในคำให้การ ถาม-ตอบ">
+                                        <span>📝</span> <span>แทรกในคำให้การ</span>
+                                    </button>
+                                    <button type="button" onclick="syncTransferRecordsToPropertyAccounts(true)" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center gap-1 shadow-sm" title="นำรายการโอนทั้งหมดไปเติมในตารางบัญชีทรัพย์ถูกประทุษร้ายและไม่ได้คืน แล้วเปิดดูตารางบัญชีทรัพย์">
+                                        <span>📦</span> <span>แทรกในบัญชีทรัพย์</span>
+                                    </button>
+                                    <button type="button" onclick="syncTransferRecordsToInterrogation(true)" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md" title="นำรายการโอนเงินทั้งหมดแทรกลงทั้งคำให้การ (ถาม-ตอบ) และบัญชีทรัพย์พร้อมกัน">
+                                        <span>🔄</span> <span>แทรกทั้งคำให้การ + บัญชีทรัพย์</span>
                                     </button>
                                 </div>
                             </div>
@@ -10103,7 +10109,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.8.2'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.8.3'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14764,7 +14770,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.8.2';
+        const PORTAL_APP_VERSION = '2.8.3';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -17902,33 +17908,53 @@ ${currentDocPrintHtml}
                         </div>
                     `;
                 } else {
-                    listEl.innerHTML = records.map((tr, idx) => `
+                    listEl.innerHTML = records.map((tr, idx) => {
+                        const dtInfo = parseTransferDateSafe(tr.transferDate || '');
+                        const thaiShortDt = tr.transferDate ? toThaiNumerals(dtInfo.shortThai || '') : '';
+                        const amtVal = Number(tr.amount) || 0;
+                        const amtBahtPreview = amtVal > 0 ? toThaiBahtText(amtVal) : '';
+                        const timePreview = (tr.transferTime || '').trim() ? `เวลา ${toThaiNumerals(tr.transferTime.trim())} น.` : '';
+                        return `
                         <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3 shadow-sm">
-                            <!-- แถวหัวการ์ด + วันเวลา/ยอดเงิน -->
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
-                                <div class="flex items-center gap-2">
+                            <!-- หัวการ์ด -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold text-xs">รายการโอนครั้งที่ ${idx + 1}</span>
+                                    <span id="intTransferCardMeta_${idx}" class="text-[11px] text-amber-300 font-semibold">${escapeHtml([thaiShortDt, timePreview, amtVal > 0 ? `${toThaiNumerals(amtVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} บาท` : ''].filter(Boolean).join(' • '))}</span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <div class="flex items-center gap-1">
-                                        <label class="text-[10px] font-bold text-slate-400">วันที่โอน:</label>
-                                        <input type="date" value="${escapeHtml(tr.transferDate || '')}" onchange="updateInterrogationTransferField(${idx}, 'transferDate', this.value)" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-purple-500">
+                                <button type="button" onclick="deleteInterrogationTransferRow(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 text-[11px] font-bold transition" title="ลบรายการโอนนี้">
+                                    🗑️ ลบรายการนี้
+                                </button>
+                            </div>
+
+                            <!-- แถวที่ ๑: วันที่โอน • เวลาโอน • จำนวนเงิน (โดดเด่น ชัดเจน) -->
+                            <div class="p-3 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                                <div class="text-[11px] font-bold text-amber-400 flex items-center gap-1.5">
+                                    <span>🧾</span> <span>ข้อมูลสลิปการโอน (วันที่โอน • เวลา • จำนวนเงิน)</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <label class="text-[10px] font-bold text-slate-300">วันที่โอน</label>
+                                            <button type="button" onclick="setInterrogationTransferDateToday(${idx})" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-bold transition">📅 วันนี้</button>
+                                        </div>
+                                        <input type="date" id="intTransferDate_${idx}" value="${escapeHtml(tr.transferDate || '')}" onchange="updateInterrogationTransferField(${idx}, 'transferDate', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                        <div id="intTransferDateThai_${idx}" class="text-[10px] text-amber-300/90 mt-0.5 font-mono">${escapeHtml(thaiShortDt ? 'พ.ศ. ' + thaiShortDt : 'เลือกวันที่ตามสลิป')}</div>
                                     </div>
-                                    <div class="flex items-center gap-1">
-                                        <label class="text-[10px] font-bold text-slate-400">เวลา:</label>
-                                        <input type="text" value="${escapeHtml(tr.transferTime || '')}" placeholder="14:30" oninput="updateInterrogationTransferField(${idx}, 'transferTime', this.value)" class="w-20 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white text-center font-mono focus:outline-none focus:ring-1 focus:ring-purple-500">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-300 mb-1">เวลาที่โอน (น.)</label>
+                                        <input type="text" value="${escapeHtml(tr.transferTime || '')}" placeholder="เช่น 14:30 หรือ 09.15" oninput="updateInterrogationTransferField(${idx}, 'transferTime', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                        <div id="intTransferTimeThai_${idx}" class="text-[10px] text-slate-400 mt-0.5 font-mono">${escapeHtml(timePreview || 'กรอกเวลาตามสลิป เช่น 14:30')}</div>
                                     </div>
-                                    <div class="flex items-center gap-1">
-                                        <label class="text-[10px] font-bold text-emerald-400">จำนวนเงิน (บาท):</label>
-                                        <input type="number" step="0.01" min="0" value="${Number(tr.amount) || ''}" placeholder="0.00" oninput="updateInterrogationTransferField(${idx}, 'amount', this.value)" class="w-28 px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/40 text-xs text-emerald-400 text-right font-mono font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-emerald-400 mb-1">จำนวนเงิน (บาท)</label>
+                                        <input type="number" step="0.01" min="0" value="${amtVal || ''}" placeholder="0.00" oninput="updateInterrogationTransferField(${idx}, 'amount', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm text-emerald-400 text-right font-mono font-extrabold focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                        <div id="intTransferBahtThai_${idx}" class="text-[10px] text-emerald-300/90 mt-0.5 text-right truncate">${escapeHtml(amtBahtPreview ? `(${amtBahtPreview})` : 'ระบุยอดเงินที่โอน')}</div>
                                     </div>
-                                    <button type="button" onclick="deleteInterrogationTransferRow(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 text-[11px] font-bold transition" title="ลบรายการโอนนี้">
-                                        🗑️ ลบ
-                                    </button>
                                 </div>
                             </div>
 
-                            <!-- 2 คอลัมน์ชัดเจน: บัญชีผู้เสียหาย (ต้นทาง) -> บัญชีคนร้าย (ปลายทาง) -->
+                            <!-- แถวที่ ๒: บัญชีผู้เสียหาย (ต้นทาง) -> บัญชีคนร้าย (ปลายทาง) -->
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                 <!-- บัญชีผู้เสียหาย (ต้นทาง) -->
                                 <div class="p-3 rounded-xl bg-sky-950/20 border border-sky-500/30 space-y-2">
@@ -17972,8 +17998,8 @@ ${currentDocPrintHtml}
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    `).join('');
+                        </div>`;
+                    }).join('');
                 }
             }
 
@@ -18005,6 +18031,13 @@ ${currentDocPrintHtml}
             toast(`➕ เพิ่มรายการโอนเงินครั้งที่ ${records.length} แล้ว`);
         }
 
+        function setInterrogationTransferDateToday(idx) {
+            const todayIso = new Date().toISOString().split('T')[0];
+            const el = document.getElementById('intTransferDate_' + idx);
+            if (el) el.value = todayIso;
+            updateInterrogationTransferField(idx, 'transferDate', todayIso);
+        }
+
         function updateInterrogationTransferField(idx, field, value) {
             if (!currentInterrogationCase) return;
             const records = getInterrogationTransferRecords(currentInterrogationCase);
@@ -18012,7 +18045,25 @@ ${currentDocPrintHtml}
             records[idx][field] = field === 'amount' ? (Number(value) || 0) : value;
             currentInterrogationCase.transfer_records = records;
 
-            // อัปเดตยอดรวม + ตัวอย่างข้อความสรุปแบบเรียลไทม์โดยไม่เสียโฟกัสช่องพิมพ์
+            // อัปเดตยอดรวม + ตัวอย่างวันที่/เวลา/บาทไทยของใบนี้แบบเรียลไทม์โดยไม่เสียโฟกัสช่องพิมพ์
+            const tr = records[idx];
+            const dtInfo = parseTransferDateSafe(tr.transferDate || '');
+            const thaiShortDt = tr.transferDate ? toThaiNumerals(dtInfo.shortThai || '') : '';
+            const amtVal = Number(tr.amount) || 0;
+            const amtBahtPreview = amtVal > 0 ? toThaiBahtText(amtVal) : '';
+            const timePreview = (tr.transferTime || '').trim() ? `เวลา ${toThaiNumerals(tr.transferTime.trim())} น.` : '';
+
+            const dtEl = document.getElementById('intTransferDateThai_' + idx);
+            if (dtEl) dtEl.textContent = thaiShortDt ? ('พ.ศ. ' + thaiShortDt) : 'เลือกวันที่ตามสลิป';
+            const tmEl = document.getElementById('intTransferTimeThai_' + idx);
+            if (tmEl) tmEl.textContent = timePreview || 'กรอกเวลาตามสลิป เช่น 14:30';
+            const bhEl = document.getElementById('intTransferBahtThai_' + idx);
+            if (bhEl) bhEl.textContent = amtBahtPreview ? `(${amtBahtPreview})` : 'ระบุยอดเงินที่โอน';
+            const metaEl = document.getElementById('intTransferCardMeta_' + idx);
+            if (metaEl) {
+                metaEl.textContent = [thaiShortDt, timePreview, amtVal > 0 ? `${toThaiNumerals(amtVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} บาท` : ''].filter(Boolean).join(' • ');
+            }
+
             const tv = buildTransferVariablesForCase(currentInterrogationCase);
             const summaryEl = document.getElementById('intTransfersEditorSummary');
             if (summaryEl) {
@@ -18020,6 +18071,11 @@ ${currentDocPrintHtml}
             }
             const tabBadge = document.getElementById('intMainTabTransferCount');
             if (tabBadge) tabBadge.textContent = String(records.length);
+
+            // ซิงค์อัตโนมัติเข้าบัญชีทรัพย์หากบัญชียังว่างหรือซิงค์อัตโนมัติไว้
+            if (isPropertyListBlankOrAutoSynced(currentInterrogationCase.propertyDamaged)) {
+                syncTransferRecordsToPropertyAccounts(false, true);
+            }
             renderTransferVariablesPanel(currentInterrogationCase);
         }
 
@@ -18029,12 +18085,112 @@ ${currentDocPrintHtml}
             if (!records[idx]) return;
             records.splice(idx, 1);
             currentInterrogationCase.transfer_records = records;
+            if (isPropertyListBlankOrAutoSynced(currentInterrogationCase.propertyDamaged)) {
+                syncTransferRecordsToPropertyAccounts(false, true);
+            }
             renderInterrogationTransfersEditor(currentInterrogationCase);
             toast('🗑️ ลบรายการโอนเงินเรียบร้อยแล้ว');
         }
 
+        function isPropertyListBlankOrAutoSynced(list) {
+            if (!Array.isArray(list) || list.length === 0) return true;
+            if (list.every(it => it && it._fromTransferSync)) return true;
+            if (list.length === 1 && !String(list[0]?.description || '').trim() && !Number(list[0]?.amount || 0)) return true;
+            return false;
+        }
+
+        function buildPropertyItemsFromTransferRecords(c) {
+            const target = c || currentInterrogationCase;
+            if (!target) return [];
+            const tRecs = getInterrogationTransferRecords(target);
+            const victimPfx = document.getElementById('intVictimPrefixInput')?.value.trim() || '';
+            const victimNameOnly = document.getElementById('intVictimNameInput')?.value.trim() || '';
+            const vFullName = [victimPfx, victimNameOnly].filter(Boolean).join(' ').trim() || (target._isQuickStandalone ? '' : extractVictimDisplayName(target)) || 'ผู้กล่าวหา';
+
+            const fmtBank = (bRaw) => {
+                const b = String(bRaw || '').trim();
+                if (!b || b === '-') return '';
+                if (b.startsWith('ธนาคาร') || b.startsWith('บัญชี')) return b;
+                if (/^(max\s*card|qr|prompt\s*pay|true\s*money|wallet|พร้อมเพย์)/i.test(b)) return b;
+                return 'ธนาคาร' + b;
+            };
+
+            return tRecs.map((tr, idx) => {
+                const fromBankTxt = fmtBank(tr.fromBank);
+                const fromAccTxt = String(tr.fromAccountNo || '').trim();
+                const toBankTxt = fmtBank(tr.toBank) || 'ธนาคาร -';
+                const toAccTxt = String(tr.toAccountNo || '-').trim();
+                const toNameTxt = String(tr.toAccountName || '-').trim();
+
+                const fromPart = (fromBankTxt || fromAccTxt)
+                    ? `โอนจาก${fromBankTxt ? 'บัญชี' + fromBankTxt : 'บัญชีผู้เสียหาย'}${fromAccTxt ? ' เลขที่ ' + toThaiNumerals(fromAccTxt) : ''} `
+                    : 'โอนผ่านระบบอิเล็กทรอนิกส์ ';
+                const desc = `เงินสด (${fromPart}เข้าบัญชี${toBankTxt} เลขที่ ${toThaiNumerals(toAccTxt)} ชื่อบัญชี ${toNameTxt})`;
+
+                return {
+                    id: 'dmg_tr_' + Date.now() + '_' + idx,
+                    _fromTransferSync: true,
+                    itemNo: idx + 1,
+                    description: desc,
+                    quantity: '๑ รายการ',
+                    amount: Number(tr.amount) || 0,
+                    owner: String(tr.fromAccountName || '').trim() || vFullName,
+                    date: tr.transferDate || target.date || '',
+                    note: (tr.transferTime || '').trim() ? ('เวลา ' + toThaiNumerals(tr.transferTime.trim()) + ' น.') : '-'
+                };
+            });
+        }
+
+        function syncTransferRecordsToPropertyAccounts(openModalAfter = false, silent = false) {
+            if (!currentInterrogationCase) return;
+            const c = currentInterrogationCase;
+            const tRecs = getInterrogationTransferRecords(c);
+            if (tRecs.length === 0) {
+                if (!silent) toast('⚠️ ยังไม่มีรายการโอนเงิน กรุณากด "➕ เพิ่มรายการโอนเงิน" ก่อน');
+                return;
+            }
+            const syncedItems = buildPropertyItemsFromTransferRecords(c);
+            c.propertyDamaged = syncedItems;
+            if (isPropertyListBlankOrAutoSynced(c.propertyUnrecovered) || !openModalAfter) {
+                c.propertyUnrecovered = JSON.parse(JSON.stringify(syncedItems));
+            }
+
+            // อัปเดตตารางบัญชีทรัพย์หากเปิดค้างอยู่
+            const propModal = document.getElementById('propertyManageModal');
+            if (propModal && !propModal.classList.contains('hidden')) {
+                switchPropertyTab(currentPropertyTab);
+            }
+
+            if (!silent) {
+                const tv = buildTransferVariablesForCase(c);
+                toast(`📦 แทรกรายการโอน ${syncedItems.length} รายการ (รวม ${tv.totalAmountThai} บาท) ลงในบัญชีทรัพย์เรียบร้อยแล้ว`);
+            }
+            if (openModalAfter) {
+                openPropertyAccountsModal('damaged');
+            }
+        }
+
+        function appendTransferTextToQABlock(idx) {
+            if (!currentInterrogationCase || !interrogationQAList[idx]) return;
+            const tRecs = getInterrogationTransferRecords(currentInterrogationCase);
+            if (tRecs.length === 0) {
+                toast('⚠️ ยังไม่มีรายการโอนเงิน กรุณากรอกในหน้า "๒. บัญชีธนาคาร / โอนเงิน" ก่อน');
+                return;
+            }
+            const tv = buildTransferVariablesForCase(currentInterrogationCase);
+            const cur = String(interrogationQAList[idx].answer || '').trim();
+            interrogationQAList[idx].answer = cur ? `${cur}\n${tv.transfer_details_text}` : tv.transfer_details_text;
+            renderInterrogationBlocks();
+            toast(`💳 แทรกสรุปรายการโอนเงินลงในข้อที่ ${idx + 1} เรียบร้อยแล้ว`);
+        }
+
         function syncTransferRecordsToInterrogation(alsoSyncProperty = false) {
             if (!currentInterrogationCase) return;
+            const tRecs = getInterrogationTransferRecords(currentInterrogationCase);
+            if (tRecs.length === 0) {
+                toast('⚠️ ยังไม่มีรายการโอนเงิน กรุณากด "➕ เพิ่มรายการโอนเงิน" ก่อน');
+                return;
+            }
             const tv = buildTransferVariablesForCase(currentInterrogationCase);
             let tIdx = interrogationQAList.findIndex(q => q.type === 'transfer_summary');
             if (tIdx === -1) {
@@ -18053,26 +18209,33 @@ ${currentDocPrintHtml}
                 });
             }
 
+            // อัปเดตยอดรวมความเสียหายในข้อที่ 2 อัตโนมัติ (หากข้อ 2 มีคำว่ารวมเป็นเงินทั้งสิ้น)
+            if (interrogationQAList[1] && tv.totalAmount > 0) {
+                const a2 = String(interrogationQAList[1].answer || '');
+                if (a2.includes('รวมเป็นเงินทั้งสิ้น')) {
+                    interrogationQAList[1].answer = a2.replace(/รวมเป็นเงินทั้งสิ้น\s*[^\n]+/, `รวมเป็นเงินทั้งสิ้น ${tv.totalAmountThai} บาท (${tv.totalBahtText})`);
+                }
+            }
+
             // เติมชื่อผู้ต้องหา (เจ้าของบัญชีคนร้าย) ในหน้า ๑ อัตโนมัติถ้ายังว่าง
             const susEl = document.getElementById('intSuspectNameInput');
             if (susEl && (!susEl.value.trim() || susEl.value.includes('คนร้ายไม่ทราบชื่อ'))) {
                 const suspectNames = [];
-                getInterrogationTransferRecords(currentInterrogationCase).forEach(tr => {
+                tRecs.forEach(tr => {
                     const n = String(tr.toAccountName || '').trim();
                     if (n && !suspectNames.includes(n)) suspectNames.push(n);
                 });
                 if (suspectNames.length > 0) susEl.value = suspectNames.join(', ');
             }
 
-            if (alsoSyncProperty && tv.count > 0) {
-                delete currentInterrogationCase.propertyDamaged;
-                getPropertyItemsForCase(currentInterrogationCase, 'damaged');
+            if (alsoSyncProperty) {
+                syncTransferRecordsToPropertyAccounts(false, true);
             }
 
             renderInterrogationBlocks();
             toast(alsoSyncProperty
-                ? `🔄 ซิงค์รายการโอนเงิน ${tv.count} ครั้ง รวม ${tv.totalAmountThai} บาท ลงคำให้การและบัญชีทรัพย์เรียบร้อยแล้ว`
-                : `🔄 แทรกสรุปรายการโอนเงิน ${tv.count} ครั้ง รวม ${tv.totalAmountThai} บาท ลงในคำให้การเรียบร้อยแล้ว`);
+                ? `🔄 แทรกรายการโอนเงิน ${tv.count} ครั้ง รวม ${tv.totalAmountThai} บาท ลงคำให้การและบัญชีทรัพย์เรียบร้อยแล้ว`
+                : `📝 แทรกสรุปรายการโอนเงิน ${tv.count} ครั้ง รวม ${tv.totalAmountThai} บาท ลงในคำให้การเรียบร้อยแล้ว`);
         }
 
         function renderTransferVariablesPanel(c) {
@@ -19130,7 +19293,10 @@ ${currentDocPrintHtml}
                             <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-amber-400 font-bold text-xs">ข้อที่ ${idx + 1}</span>
                             ${badgeHtml}
                         </div>
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="appendTransferTextToQABlock(${idx})" class="px-2 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500 text-purple-300 hover:text-white border border-purple-500/30 text-[11px] font-semibold transition" title="แทรกสรุปรายการโอนเงิน (วันที่ เวลา ยอดเงิน บัญชี) ต่อท้ายคำตอบข้อนี้">
+                                💳 แทรกรายการโอน
+                            </button>
                             <button type="button" onclick="moveInterrogationBlock(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-slate-300 border border-slate-800 text-[11px] font-semibold transition" title="เลื่อนขึ้น">
                                 ⬆️ เลื่อนขึ้น
                             </button>
@@ -20916,27 +21082,19 @@ ${viewport.innerHTML}
             }
 
             // tab === 'damaged'
-            if (!Array.isArray(c.propertyDamaged) || c.propertyDamaged.length === 0) {
-                const tRecs = Array.isArray(c.transferRecords) ? c.transferRecords : (Array.isArray(c.transfer_records) ? c.transfer_records : []);
+            const tRecs = Array.isArray(c.transferRecords) ? c.transferRecords : (Array.isArray(c.transfer_records) ? c.transfer_records : []);
+            const isBlankPlaceholder = Array.isArray(c.propertyDamaged) && c.propertyDamaged.length === 1 && !String(c.propertyDamaged[0]?.description || '').trim() && !Number(c.propertyDamaged[0]?.amount || 0);
+            if (!Array.isArray(c.propertyDamaged) || c.propertyDamaged.length === 0 || (isBlankPlaceholder && tRecs.length > 0)) {
                 if (tRecs.length > 0) {
-                    c.propertyDamaged = tRecs.map((tr, idx) => ({
-                        id: 'dmg_' + Date.now() + '_' + idx,
-                        itemNo: idx + 1,
-                        description: `เงินสด (โอนผ่านระบบอิเล็กทรอนิกส์ เข้าบัญชีธนาคาร ${tr.toBank || '-'} เลขที่ ${tr.toAccountNo || '-'} ชื่อบัญชี ${tr.toAccountName || '-'})`,
-                        quantity: '๑ รายการ',
-                        amount: Number(tr.amount) || 0,
-                        owner: vFullName,
-                        date: tr.transferDate || '',
-                        note: tr.transferTime ? ('เวลา ' + toThaiNumerals(tr.transferTime) + ' น.') : '-'
-                    }));
+                    c.propertyDamaged = buildPropertyItemsFromTransferRecords(c);
                 } else {
                     c.propertyDamaged = [{
                         id: 'dmg_' + Date.now() + '_0',
                         itemNo: 1,
-                        description: 'เงินสด (ความเสียหายในคดีหลอกลวงออนไลน์)',
+                        description: c._isQuickStandalone ? '' : 'เงินสด (ความเสียหายในคดีหลอกลวงออนไลน์)',
                         quantity: '๑ รายการ',
                         amount: Number(c.damage) || 0,
-                        owner: vFullName,
+                        owner: c._isQuickStandalone ? '' : vFullName,
                         date: c.date || '',
                         note: '-'
                     }];
@@ -21110,6 +21268,7 @@ ${viewport.innerHTML}
             const items = getPropertyItemsForCase(c, currentPropertyTab);
             const it = items.find(x => x.id === itemId);
             if (it) {
+                delete it._fromTransferSync;
                 if (field === 'amount') {
                     it.amount = Number(value) || 0;
                 } else {
