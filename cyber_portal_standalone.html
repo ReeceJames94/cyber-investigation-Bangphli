@@ -1328,7 +1328,7 @@
                         <h1 class="font-bold text-sm tracking-wide text-white leading-tight truncate">CYBER PORTAL</h1>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <p class="text-[11px] theme-accent-text font-medium truncate">สภ.บางพลี • งานสืบสวน</p>
-                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.7.9</button>
+                            <button type="button" onclick="openPortalVersionModal()" id="sidebarVersionBadge" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shrink-0" title="คลิกเพื่อดูรายละเอียดเวอร์ชันและตรวจสอบการอัปเดต">v2.8.0</button>
                         </div>
                     </div>
                 </div>
@@ -1378,6 +1378,10 @@
                 
                 <button onclick="switchTab('cases')" id="nav-cases" class="nav-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shadow-md">
                     <span>📁</span> <span>คดีออนไลน์</span>
+                </button>
+                <button onclick="openQuickInterrogationModal()" id="nav-quick-interrogation" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition" title="เปิดโหมดสอบปากคำและทำบัญชีทรัพย์ด่วนทันที โดยไม่ต้องสร้างเลข Case ID">
+                    <span class="flex items-center gap-2.5"><span>⚡</span> <span>สอบปากคำด่วน / บัญชีทรัพย์</span></span>
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">ไม่อิงเคส</span>
                 </button>
                 <button onclick="switchTab('warrants')" id="nav-warrants" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5">
                     <span>📜</span> <span>ลิสต์หมายจับ</span>
@@ -1505,6 +1509,12 @@
                             <p class="text-xs text-slate-300 mt-1">บันทึกและจัดการข้อมูลเคส แจ้งความออนไลน์ บัญชีคนร้าย และสถานะการติดตาม</p>
                         </div>
                         <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <button type="button" onclick="openQuickInterrogationModal()" class="bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/40 px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="สอบปากคำและพิมพ์คำให้การด่วนทันที โดยไม่ต้องสร้างเลข Case ID">
+                                <span>⚡</span> <span>สอบปากคำด่วน</span>
+                            </button>
+                            <button type="button" onclick="openQuickInterrogationModal({ openPropertyImmediately: true })" class="bg-purple-500/20 hover:bg-purple-500 text-purple-300 hover:text-slate-950 border border-purple-500/40 px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="ทำบัญชีทรัพย์ถูกประทุษร้าย / ได้คืน / ไม่ได้คืน ด่วนทันที โดยไม่ต้องมี Case ID">
+                                <span>📦</span> <span>บัญชีทรัพย์ด่วน</span>
+                            </button>
                             <button onclick="exportCasesPrint()" class="bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex items-center gap-1.5 shadow-sm" title="พิมพ์หรือบันทึก PDF รายงานข้อมูลคดีตามตัวกรองที่เลือก">
                                 <span>🖨️</span> <span>ส่งออก / พิมพ์รายงาน</span>
                             </button>
@@ -3075,7 +3085,7 @@
                             <p class="text-xs text-amber-400 font-semibold">สถานีตำรวจภูธรบางพลี ภ.จว.สมุทรปราการ ภ.๑</p>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold mt-1">
                                 <span>🔒</span> <span>ฐานข้อมูลเข้ารหัสลับ AES-256-GCM | มาตรฐาน PDPA</span>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.7.9</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold" id="loginVersionPill">v2.8.0</span>
                             </div>
                         </div>
 
@@ -3130,7 +3140,7 @@
                                 <div>
                                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                                         <span>ข้อมูลเวอร์ชันระบบ (System Version)</span>
-                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.7.9</span>
+                                        <span id="modalCurrentVersionBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v2.8.0</span>
                                     </h2>
                                     <p class="text-[11px] text-slate-400">Cyber Investigation Portal • สถานีตำรวจภูธรบางพลี</p>
                                 </div>
@@ -3141,7 +3151,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
                                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">เวอร์ชันบนหน้าจอปัจจุบัน</div>
-                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.7.9</div>
+                                <div id="versionLocalDisplay" class="text-sm font-bold text-emerald-400">v2.8.0</div>
                                 <div id="versionBuildDateDisplay" class="text-[11px] text-slate-400">อัปเดตล่าสุด: 21 พ.ย. 2569</div>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
@@ -3153,7 +3163,7 @@
 
                         <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
                             <div class="font-bold text-amber-400 text-xs flex items-center gap-1.5">
-                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.7.9</span>
+                                <span>✨</span> <span>สรุปการอัปเดตเวอร์ชัน v2.8.0</span>
                             </div>
                             <ul id="versionChangelogList" class="space-y-1.5 text-[11px] text-slate-300 list-disc pl-4 leading-relaxed">
                                 <li>เพิ่มช่องติ๊ก "ตัดเลขแล้ว" กรอก "เลขคดี" ต่อท้าย และสถานะ "ส่งสำนวนอัยการแล้ว / ยังไม่ส่งสำนวน" พร้อมตัวกรองแยกขั้นตอนและรายงานส่งออก</li>
@@ -3974,6 +3984,38 @@
                             </div>
                         </div>
 
+                        <!-- Quick Standalone Mode Bar (แสดงเฉพาะเมื่อเปิดสอบปากคำด่วน / บัญชีทรัพย์ แบบไม่อ้างอิง Case ID) -->
+                        <div id="intQuickStandaloneBar" class="hidden px-5 py-2.5 bg-emerald-50 dark:bg-slate-900/95 border-b border-emerald-200 dark:border-emerald-500/30 flex flex-wrap items-center justify-between gap-2.5 text-xs shrink-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-600/15 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-600/30 dark:border-emerald-500/40 text-[10px] font-bold">⚡ โหมดสอบปากคำด่วน (ไม่อิง Case ID)</span>
+                                <div class="flex items-center gap-1.5">
+                                    <label for="intQuickRoleSelect" class="text-[11px] font-bold text-slate-700 dark:text-slate-300">ฐานะ:</label>
+                                    <select id="intQuickRoleSelect" onchange="onQuickInterrogationRoleChange(this.value)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-amber-300 font-bold focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                        <option value="ผู้กล่าวหา">ผู้กล่าวหา</option>
+                                        <option value="ผู้ร้องทุกข์">ผู้ร้องทุกข์</option>
+                                        <option value="พยาน">พยาน</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <label for="intQuickTemplateSelect" class="text-[11px] font-bold text-slate-700 dark:text-slate-300">ชุดคำถาม:</label>
+                                    <select id="intQuickTemplateSelect" onchange="applyQuickInterrogationTemplate(this.value)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white max-w-[230px] focus:outline-none focus:ring-1 focus:ring-sky-500">
+                                        <option value="__GENERAL__">คำให้การทั่วไป (คดีอาญาทั่วไป / พยาน)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <select id="intQuickDraftSelect" onchange="selectQuickInterrogationDraft(this.value)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 max-w-[210px] focus:outline-none focus:ring-1 focus:ring-emerald-500" title="เลือกแบบร่างด่วนที่เคยบันทึกไว้ในเครื่อง">
+                                    <option value="">📂 แบบร่างด่วนปัจจุบัน</option>
+                                </select>
+                                <button type="button" onclick="startNewQuickInterrogationDraft()" class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold transition shadow-sm" title="สร้างฉบับใหม่ว่างๆ">
+                                    🆕 ฉบับใหม่
+                                </button>
+                                <button type="button" onclick="deleteCurrentQuickInterrogationDraft()" class="px-2.5 py-1 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/40 text-[11px] font-bold transition" title="ลบแบบร่างด่วนฉบับนี้">
+                                    🗑️ ลบแบบร่าง
+                                </button>
+                            </div>
+                        </div>
+
                         <!-- Metadata & Quick Controls Bar -->
                         <div class="px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                             <div id="intStatsSummary" class="text-[11px] text-slate-400 flex items-center gap-3 flex-wrap">
@@ -3983,7 +4025,7 @@
                                 <button type="button" onclick="openStatementFormPreviewModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-md" title="เปิดดูตัวอย่างแบบฟอร์มคำให้การจริง (หน้าแรก + หน้าหลัง + ใบต่อคำให้การ แผ่นที่ ๑...)">
                                     <span>👁️</span> <span>ดูตัวอย่างฟอร์มคำให้การ (ตามภาพ สตช.)</span>
                                 </button>
-                                <button type="button" onclick="regenerateInterrogationQA(true)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1" title="สร้างชุดคำถาม-คำตอบใหม่จากข้อมูลล่าสุดที่ผู้เสียหายกรอกเข้ามา">
+                                <button type="button" id="intRefreshVictimBtn" onclick="regenerateInterrogationQA(true)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1" title="สร้างชุดคำถาม-คำตอบใหม่จากข้อมูลล่าสุดที่ผู้เสียหายกรอกเข้ามา">
                                     <span>🔄</span> <span>รีเฟรชคำตอบจากผู้เสียหาย</span>
                                 </button>
                                 <button type="button" onclick="openPropertyAccountsModal()" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500 text-purple-300 hover:text-slate-950 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="จัดการบัญชีทรัพย์ถูกประทุษร้าย / ได้คืน / ไม่ได้คืน (แบบ ส ๕๖ - ๘)">
@@ -9967,7 +10009,7 @@ ${currentDocPrintHtml}
 
             const data = {
                 app: 'CyberInvestigationPortal_BangPhli',
-                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.7.9'}-pdpa-secure`,
+                version: `${typeof PORTAL_APP_VERSION !== 'undefined' ? PORTAL_APP_VERSION : '2.8.0'}-pdpa-secure`,
                 exportedAt: new Date().toISOString(),
                 exportedDateThai: typeof getTodayThaiFormatted === 'function' ? getTodayThaiFormatted() : '',
                 exportedBy: currentAuthUser ? `${currentAuthUser.rank_name} (${currentAuthUser.badge_no})` : 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล (Admin)',
@@ -14445,7 +14487,7 @@ ${currentDocPrintHtml}
             if (typeof refreshNewPoliceRequestsData === 'function') refreshNewPoliceRequestsData(false);
         }
 
-        const PORTAL_APP_VERSION = '2.7.9';
+        const PORTAL_APP_VERSION = '2.8.0';
         const PORTAL_BUILD_DATE_TH = '21 พ.ย. 2569';
 
         function compareSemver(a, b) {
@@ -17579,6 +17621,7 @@ ${currentDocPrintHtml}
 
         function populateInterrogationFormVariables(c) {
             if (!c) return;
+            const isQuick = Boolean(c._isQuickStandalone);
             const sv = c.statementVariables || {};
             const vp = c.victimProfile || c.victim_profile || {};
             const now = new Date();
@@ -17603,13 +17646,17 @@ ${currentDocPrintHtml}
             if (spEl) spEl.value = sv.stationProvince || 'สมุทรปราการ';
 
             // ผู้ต้องหา พงส. และตำแหน่ง (ไม่ใช้ค่า default เก่าทับชื่อจาก transferRecords หรือฐานข้อมูลล่าสุด)
-            const extractedSuspect = extractSuspectDisplayName(c);
+            const extractedSuspect = isQuick ? '' : extractSuspectDisplayName(c);
             const isGenericSuspect = !sv.suspectFullName || sv.suspectFullName.includes('คนร้ายไม่ทราบชื่อ');
             const susEl = document.getElementById('intSuspectNameInput');
-            if (susEl) susEl.value = (!isGenericSuspect ? sv.suspectFullName : '') || extractedSuspect;
+            if (susEl) susEl.value = isQuick ? (sv.suspectFullName || '') : ((!isGenericSuspect ? sv.suspectFullName : '') || extractedSuspect);
 
             const offEl = document.getElementById('intOfficerNameInput');
-            if (offEl) offEl.value = getActualInvestigator(c.caseNo, c.investigator || sv.officerFullName);
+            if (offEl) {
+                offEl.value = isQuick
+                    ? (sv.officerFullName || c.investigator || currentAuthUser?.rank_name || 'พ.ต.ต.ธีรเดช สุขเกษม')
+                    : getActualInvestigator(c.caseNo, c.investigator || sv.officerFullName);
+            }
 
             const posEl = document.getElementById('intOfficerPositionInput');
             if (posEl) posEl.value = sv.officerPosition || 'รอง สว.(สอบสวน) สภ.บางพลี';
@@ -17618,14 +17665,14 @@ ${currentDocPrintHtml}
             if (crimEl) crimEl.value = sv.crimCaseNo || c.criminalCaseNo || c.caseNo || '';
 
             const chgEl = document.getElementById('intChargeInput');
-            if (chgEl) chgEl.value = sv.charge || c.charge || c.type || 'ฉ้อโกงประชาชน และนำเข้าสู่ระบบคอมพิวเตอร์ฯ';
+            if (chgEl) chgEl.value = sv.charge || c.charge || (isQuick ? '' : (c.type || 'ฉ้อโกงประชาชน และนำเข้าสู่ระบบคอมพิวเตอร์ฯ'));
 
-            // 2 & 3. ข้อมูลผู้เสียหาย
-            const rawVictimFullName = extractVictimDisplayName(c);
+            // 2 & 3. ข้อมูลผู้เสียหาย / ผู้ให้การ
+            const rawVictimFullName = isQuick ? (sv.victimName || '') : extractVictimDisplayName(c);
             const vParsed = parseThaiFullName(rawVictimFullName);
 
-            const vpPrefix = sv.victimPrefix || vp.prefix || vParsed.prefix || 'นาย';
-            const vpName = sv.victimName || [vParsed.firstName, vParsed.lastName].filter(Boolean).join(' ') || rawVictimFullName;
+            const vpPrefix = sv.victimPrefix !== undefined ? sv.victimPrefix : (vp.prefix || vParsed.prefix || (isQuick ? '' : 'นาย'));
+            const vpName = sv.victimName !== undefined ? sv.victimName : ([vParsed.firstName, vParsed.lastName].filter(Boolean).join(' ') || rawVictimFullName);
 
             const pfxEl = document.getElementById('intVictimPrefixInput');
             if (pfxEl) pfxEl.value = vpPrefix;
@@ -17633,14 +17680,14 @@ ${currentDocPrintHtml}
             const vNameEl = document.getElementById('intVictimNameInput');
             if (vNameEl) vNameEl.value = vpName;
 
-            const rawId = sv.victimIdCard || vp.idCard || c.idCard || '';
+            const rawId = sv.victimIdCard !== undefined ? sv.victimIdCard : (vp.idCard || c.idCard || '');
             const idEl = document.getElementById('intVictimIdCardInput');
-            if (idEl) idEl.value = formatThaiIdCard(rawId);
+            if (idEl) idEl.value = rawId ? formatThaiIdCard(rawId) : '';
 
             const ageEl = document.getElementById('intVictimAgeInput');
-            if (ageEl) ageEl.value = sv.victimAge || vp.age || c.age || '30';
+            if (ageEl) ageEl.value = sv.victimAge !== undefined ? sv.victimAge : (vp.age || c.age || (isQuick ? '' : '30'));
 
-            const rawPhone = sv.victimPhone || vp.phone || ((c.victim || '').match(/\b0\d{8,9}\b/) || [''])[0];
+            const rawPhone = sv.victimPhone !== undefined ? sv.victimPhone : (vp.phone || ((c.victim || '').match(/\b0\d{8,9}\b/) || [''])[0]);
             const phEl = document.getElementById('intVictimPhoneInput');
             if (phEl) phEl.value = rawPhone;
 
@@ -17654,7 +17701,7 @@ ${currentDocPrintHtml}
             if (relEl) relEl.value = sv.victimReligion || 'พุทธ';
 
             const carEl = document.getElementById('intVictimCareerInput');
-            if (carEl) carEl.value = sv.victimCareer || vp.career || vp.occupation || c.career || 'รับจ้าง';
+            if (carEl) carEl.value = sv.victimCareer !== undefined ? sv.victimCareer : (vp.career || vp.occupation || c.career || (isQuick ? '' : 'รับจ้าง'));
 
             const idIssEl = document.getElementById('intVictimIdIssueInput');
             if (idIssEl) idIssEl.value = sv.idIssueDate || vp.idIssueDate || '';
@@ -17671,19 +17718,19 @@ ${currentDocPrintHtml}
             const provMatch = rawAddr.match(/(?:จ\.|จังหวัด)\s*([^\s]+)/);
 
             const hEl = document.getElementById('intAddrHouseNoInput');
-            if (hEl) hEl.value = sv.houseNo || vp.houseNo || (houseNoMatch ? houseNoMatch[1].replace(/หมู่.*/, '').trim() : '99/12');
+            if (hEl) hEl.value = sv.houseNo !== undefined ? sv.houseNo : (vp.houseNo || (houseNoMatch ? houseNoMatch[1].replace(/หมู่.*/, '').trim() : (isQuick ? '' : '99/12')));
 
             const mooEl = document.getElementById('intAddrMooInput');
-            if (mooEl) mooEl.value = sv.moo || vp.moo || (mooMatch ? mooMatch[1] : '5');
+            if (mooEl) mooEl.value = sv.moo !== undefined ? sv.moo : (vp.moo || (mooMatch ? mooMatch[1] : (isQuick ? '' : '5')));
 
             const tamEl = document.getElementById('intAddrTambonInput');
-            if (tamEl) tamEl.value = sv.tambon || vp.tambon || (tambonMatch ? tambonMatch[1] : 'บางพลีใหญ่');
+            if (tamEl) tamEl.value = sv.tambon !== undefined ? sv.tambon : (vp.tambon || (tambonMatch ? tambonMatch[1] : (isQuick ? '' : 'บางพลีใหญ่')));
 
             const ampEl = document.getElementById('intAddrAmphoeInput');
-            if (ampEl) ampEl.value = sv.amphoe || vp.amphoe || (amphoeMatch ? amphoeMatch[1] : 'บางพลี');
+            if (ampEl) ampEl.value = sv.amphoe !== undefined ? sv.amphoe : (vp.amphoe || (amphoeMatch ? amphoeMatch[1] : (isQuick ? '' : 'บางพลี')));
 
             const prvEl = document.getElementById('intAddrProvinceInput');
-            if (prvEl) prvEl.value = sv.province || vp.province || (provMatch ? provMatch[1] : 'สมุทรปราการ');
+            if (prvEl) prvEl.value = sv.province !== undefined ? sv.province : (vp.province || (provMatch ? provMatch[1] : (isQuick ? '' : 'สมุทรปราการ')));
 
             const headEl = document.getElementById('intAddrHeadmanInput');
             if (headEl) headEl.value = sv.headman || '-';
@@ -17692,7 +17739,7 @@ ${currentDocPrintHtml}
             if (kamEl) kamEl.value = sv.kamnan || '-';
 
             // 5. บิดา มารดา & ความเกี่ยวข้อง (ตัดคำนำหน้าซ้ำ "ชื่อบิดา"/"ชื่อมารดา" ออกเสมอ)
-            const defLastName = vParsed.lastName ? `- ${vParsed.lastName}` : '-';
+            const defLastName = (!isQuick && vParsed.lastName) ? `- ${vParsed.lastName}` : '-';
             const faEl = document.getElementById('intFatherNameInput');
             if (faEl) faEl.value = sanitizeParentNameLabel(sv.fatherName || vp.fatherName || defLastName, 'ชื่อบิดา') || defLastName;
 
@@ -17702,20 +17749,25 @@ ${currentDocPrintHtml}
             const relCaseEl = document.getElementById('intRelationInput');
             if (relCaseEl) relCaseEl.value = sv.relation || 'ไม่เกี่ยวข้อง, สาบานตนแล้ว';
 
+            const roleEl = document.getElementById('intQuickRoleSelect');
+            if (roleEl) roleEl.value = sv.victimRoleLabel || c.victimRoleLabel || 'ผู้กล่าวหา';
+
             // 6. ตัวแปรรายการโอนเงินอัตโนมัติ (transferRecords)
             renderTransferVariablesPanel(c);
         }
 
         function getInterrogationFormVariables() {
-            const stmtDay = document.getElementById('intStmtDateDay')?.value.trim() || '8';
-            const stmtMonth = document.getElementById('intStmtDateMonth')?.value.trim() || 'พฤศจิกายน';
-            const stmtYear = document.getElementById('intStmtDateYear')?.value.trim() || '2569';
+            const isQuick = Boolean(currentInterrogationCase && currentInterrogationCase._isQuickStandalone);
+            const now = new Date();
+            const stmtDay = document.getElementById('intStmtDateDay')?.value.trim() || String(now.getDate());
+            const stmtMonth = document.getElementById('intStmtDateMonth')?.value.trim() || THAI_MONTHS[now.getMonth()];
+            const stmtYear = document.getElementById('intStmtDateYear')?.value.trim() || String(now.getFullYear() + 543);
 
             const station = document.getElementById('intStationInput')?.value.trim() || 'ภูธรบางพลี';
             const stationAmphoe = document.getElementById('intStationAmphoeInput')?.value.trim() || 'บางพลี';
             const stationProvince = document.getElementById('intStationProvinceInput')?.value.trim() || 'สมุทรปราการ';
 
-            const suspectFullName = document.getElementById('intSuspectNameInput')?.value.trim() || 'ผู้ต้องหา';
+            const suspectFullName = document.getElementById('intSuspectNameInput')?.value.trim() || (isQuick ? '' : 'ผู้ต้องหา');
             const sParsed = parseThaiFullName(suspectFullName);
 
             const officerFullName = document.getElementById('intOfficerNameInput')?.value.trim() || 'ร.ต.ต. ธนกฤต ไทยกมล';
@@ -17723,30 +17775,34 @@ ${currentDocPrintHtml}
             const oParsed = parseThaiFullName(officerFullName);
 
             const crimCaseNo = document.getElementById('intCrimCaseNoInput')?.value.trim() || '';
-            const charge = document.getElementById('intChargeInput')?.value.trim() || 'ฉ้อโกงประชาชน และนำเข้าสู่ระบบคอมพิวเตอร์ฯ';
+            const charge = document.getElementById('intChargeInput')?.value.trim() || (isQuick ? '' : 'ฉ้อโกงประชาชน และนำเข้าสู่ระบบคอมพิวเตอร์ฯ');
 
-            const victimPrefix = document.getElementById('intVictimPrefixInput')?.value.trim() || 'นาย';
-            const victimNameOnly = document.getElementById('intVictimNameInput')?.value.trim() || 'ผู้กล่าวหา';
+            const victimRoleLabel = isQuick
+                ? (document.getElementById('intQuickRoleSelect')?.value || currentInterrogationCase?.victimRoleLabel || 'ผู้กล่าวหา')
+                : 'ผู้กล่าวหา';
+
+            const victimPrefix = document.getElementById('intVictimPrefixInput')?.value.trim() || (isQuick ? '' : 'นาย');
+            const victimNameOnly = document.getElementById('intVictimNameInput')?.value.trim() || (isQuick ? '' : 'ผู้กล่าวหา');
             const vParsed = parseThaiFullName(victimNameOnly);
             const victimFirstName = vParsed.firstName || victimNameOnly;
             const victimLastName = vParsed.lastName || '';
             const victimFullName = [victimPrefix, victimFirstName, victimLastName].filter(Boolean).join(' ');
 
-            const victimIdCard = document.getElementById('intVictimIdCardInput')?.value.trim() || '1-1103-00451-23-4';
+            const victimIdCard = document.getElementById('intVictimIdCardInput')?.value.trim() || (isQuick ? '' : '1-1103-00451-23-4');
             const idIssueDate = document.getElementById('intVictimIdIssueInput')?.value.trim() || '';
             const idExpiryDate = document.getElementById('intVictimIdExpiryInput')?.value.trim() || '';
-            const victimAge = document.getElementById('intVictimAgeInput')?.value.trim() || '30';
-            const victimPhone = document.getElementById('intVictimPhoneInput')?.value.trim() || '0918955919';
+            const victimAge = document.getElementById('intVictimAgeInput')?.value.trim() || (isQuick ? '' : '30');
+            const victimPhone = document.getElementById('intVictimPhoneInput')?.value.trim() || (isQuick ? '' : '0918955919');
             const victimRace = document.getElementById('intVictimRaceInput')?.value.trim() || 'ไทย';
             const victimNationality = document.getElementById('intVictimNationalityInput')?.value.trim() || 'ไทย';
             const victimReligion = document.getElementById('intVictimReligionInput')?.value.trim() || 'พุทธ';
-            const victimCareer = document.getElementById('intVictimCareerInput')?.value.trim() || 'รับจ้าง';
+            const victimCareer = document.getElementById('intVictimCareerInput')?.value.trim() || (isQuick ? '' : 'รับจ้าง');
 
-            const houseNo = document.getElementById('intAddrHouseNoInput')?.value.trim() || '99/12';
-            const moo = document.getElementById('intAddrMooInput')?.value.trim() || '5';
-            const tambon = document.getElementById('intAddrTambonInput')?.value.trim() || 'บางพลีใหญ่';
-            const amphoe = document.getElementById('intAddrAmphoeInput')?.value.trim() || 'บางพลี';
-            const province = document.getElementById('intAddrProvinceInput')?.value.trim() || 'สมุทรปราการ';
+            const houseNo = document.getElementById('intAddrHouseNoInput')?.value.trim() || (isQuick ? '' : '99/12');
+            const moo = document.getElementById('intAddrMooInput')?.value.trim() || (isQuick ? '' : '5');
+            const tambon = document.getElementById('intAddrTambonInput')?.value.trim() || (isQuick ? '' : 'บางพลีใหญ่');
+            const amphoe = document.getElementById('intAddrAmphoeInput')?.value.trim() || (isQuick ? '' : 'บางพลี');
+            const province = document.getElementById('intAddrProvinceInput')?.value.trim() || (isQuick ? '' : 'สมุทรปราการ');
             const headman = document.getElementById('intAddrHeadmanInput')?.value.trim() || '-';
             const kamnan = document.getElementById('intAddrKamnanInput')?.value.trim() || '-';
 
@@ -17759,10 +17815,10 @@ ${currentDocPrintHtml}
             return {
                 stmtDay, stmtMonth, stmtYear,
                 station, stationAmphoe, stationProvince,
-                crimCaseNo, charge,
+                crimCaseNo, charge, victimRoleLabel,
                 suspectFullName, suspectFirstName: sParsed.firstName, suspectLastName: sParsed.lastName,
                 officerFullName, officerPosition, officerPrefix: oParsed.prefix, officerFirstName: oParsed.firstName, officerLastName: oParsed.lastName,
-                victimPrefix, victimFirstName, victimLastName, victimFullName,
+                victimPrefix, victimName: victimNameOnly, victimFirstName, victimLastName, victimFullName,
                 victimIdCard, idIssueDate, idExpiryDate, victimAge, victimPhone, victimRace, victimNationality, victimReligion, victimCareer,
                 houseNo, moo, tambon, amphoe, province, headman, kamnan,
                 fatherName, motherName, relation,
@@ -18057,7 +18113,17 @@ ${currentDocPrintHtml}
 
             currentInterrogationCase = c;
 
-            document.getElementById('intModalCaseNoBadge').textContent = c.caseNo || c.id;
+            // ซ่อนแถบโหมดด่วนเมื่อเปิดจาก Case ID ปกติ
+            const quickBar = document.getElementById('intQuickStandaloneBar');
+            if (quickBar) quickBar.classList.add('hidden');
+            const refreshBtn = document.getElementById('intRefreshVictimBtn');
+            if (refreshBtn) refreshBtn.classList.remove('hidden');
+
+            const caseBadge = document.getElementById('intModalCaseNoBadge');
+            if (caseBadge) {
+                caseBadge.className = 'px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 text-[10px] font-mono font-bold';
+                caseBadge.textContent = c.caseNo || c.id;
+            }
             const tv = buildTransferVariablesForCase(c);
             const displayAmt = tv.totalAmount > 0 ? tv.totalAmount : Number(c.amount || 0);
             document.getElementById('intModalSubtitle').textContent = `ประเภทกลโกง: ${c.type || '-'} | ความเสียหาย: ${displayAmt.toLocaleString()} บาท (${tv.count} รายการโอน)`;
@@ -18075,6 +18141,319 @@ ${currentDocPrintHtml}
             const m = document.getElementById('interrogationModal');
             m.classList.remove('hidden');
             m.classList.add('flex');
+        }
+
+        // =========================================================================
+        // QUICK STANDALONE INTERROGATION & PROPERTY ACCOUNTS (NO CASE ID REQUIRED)
+        // โหมดสอบปากคำด่วน & บัญชีทรัพย์ โดยไม่ต้องสร้างหรืออ้างอิงเลข Case ID
+        // =========================================================================
+        const QUICK_INTERROGATION_STORAGE_KEY = 'cyber_quick_interrogations_v1';
+
+        function loadQuickInterrogationDrafts() {
+            try {
+                const raw = localStorage.getItem(QUICK_INTERROGATION_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveQuickInterrogationDrafts(list) {
+            try {
+                const capped = (Array.isArray(list) ? list : []).slice(0, 30);
+                localStorage.setItem(QUICK_INTERROGATION_STORAGE_KEY, JSON.stringify(capped));
+            } catch (_) {}
+        }
+
+        function buildQuickStarterQA(templateValue = '__GENERAL__', roleLabel = 'ผู้กล่าวหา') {
+            const role = roleLabel || 'ผู้กล่าวหา';
+            const qa = [
+                {
+                    id: 'qa_q1_' + Date.now(),
+                    type: 'mandatory_open_1',
+                    status: 'standard',
+                    question: 'ท่านมีภูมิลำเนาและปัจจุบันพักอาศัยอยู่ที่ใด ประกอบอาชีพใด',
+                    answer: 'ข้าฯ มีภูมิลำเนาตามที่อยู่ที่ข้าฯ ได้แจ้งให้พนักงานสอบสวนทราบแล้วข้างต้น ปัจจุบันพักอาศัยอยู่บ้านเลขที่ - หมู่ที่ - ต.- อ.- จ.- หากข้าฯ ย้ายที่อยู่เมื่อใด ข้าฯ จะแจ้งให้พนักงานสอบสวนทราบทันที ปัจจุบันประกอบอาชีพ -'
+                },
+                {
+                    id: 'qa_q2_' + Date.now(),
+                    type: 'mandatory_open_2',
+                    status: 'standard',
+                    question: 'ท่านมาพบพนักงานสอบสวนด้วยประสงค์ใด',
+                    answer: role === 'พยาน'
+                        ? 'มาให้การเป็นพยานเพื่อยืนยันข้อเท็จจริงต่อพนักงานสอบสวนในคดีนี้'
+                        : 'มาแจ้งความร้องทุกข์มอบคดีต่อพนักงานสอบสวนเพื่อให้ดำเนินคดีกับผู้กระทำความผิดตามกฎหมาย'
+                }
+            ];
+
+            if (templateValue && templateValue !== '__GENERAL__') {
+                const templates = Array.isArray(mockInquiry) ? mockInquiry : [];
+                const matched = templates.find(t => String(t.id) === String(templateValue) || String(t.title) === String(templateValue));
+                if (matched && Array.isArray(matched.points)) {
+                    matched.points.forEach((pt, idx) => {
+                        qa.push({
+                            id: 'qa_quick_tpl_' + idx + '_' + Date.now(),
+                            type: 'inquiry_14',
+                            status: 'pending',
+                            question: pt,
+                            answer: ''
+                        });
+                    });
+                }
+                qa.push({
+                    id: 'qa_quick_transfer_' + Date.now(),
+                    type: 'transfer_summary',
+                    status: 'transfer',
+                    question: `${role}ได้โอนเงินไปยังบัญชีใดของคนร้ายบ้าง วันเวลาใด เป็นจำนวนเงินเท่าใด`,
+                    answer: ''
+                });
+            } else {
+                qa.push({
+                    id: 'qa_quick_detail_' + Date.now(),
+                    type: 'custom',
+                    status: 'standard',
+                    question: 'เหตุเกิดที่ใด เมื่อใด และมีพฤติการณ์แห่งคดีเป็นอย่างไร ขอให้เล่ารายละเอียด',
+                    answer: ''
+                });
+            }
+
+            qa.push(
+                {
+                    id: 'qa_close_1_' + Date.now(),
+                    type: 'mandatory_close_1',
+                    status: 'standard',
+                    question: 'มีพยานหลักฐานหรือพยานบุคคลใดนำมามอบให้พนักงานสอบสวนหรือไม่',
+                    answer: 'ข้าฯ ขออ้างตนเองเป็นพยาน และพร้อมส่งมอบพยานหลักฐานที่เกี่ยวข้องให้พนักงานสอบสวนไว้ประกอบสำนวน'
+                },
+                {
+                    id: 'qa_close_2_' + Date.now(),
+                    type: 'mandatory_close_2',
+                    status: 'standard',
+                    question: 'เคยมีสาเหตุโกรธเคืองกับคู่กรณีมาก่อนหรือไม่ และมีความประสงค์อย่างไร',
+                    answer: role === 'พยาน'
+                        ? 'ไม่เคยรู้จักและไม่เคยมีสาเหตุโกรธเคืองกับคู่กรณีมาก่อนแต่อย่างใด ข้าฯ ให้การตามความจริงทุกประการ'
+                        : 'ไม่เคยรู้จักและไม่เคยมีสาเหตุโกรธเคืองกับผู้ต้องหามาก่อนแต่อย่างใด ข้าฯ ประสงค์ให้ดำเนินคดีตามกฎหมายจนกว่าคดีจะถึงที่สุด'
+                }
+            );
+
+            return qa;
+        }
+
+        function createBlankQuickInterrogationDraft() {
+            const now = new Date();
+            const todayIso = now.toISOString().split('T')[0];
+            const defaultOfficer = (typeof currentAuthUser !== 'undefined' && currentAuthUser?.rank_name)
+                ? currentAuthUser.rank_name
+                : 'พ.ต.ต.ธีรเดช สุขเกษม';
+            return {
+                id: 'QUICK-' + Date.now(),
+                _isQuickStandalone: true,
+                caseNo: '',
+                date: todayIso,
+                type: 'คำให้การทั่วไป (ไม่อ้างอิง Case ID)',
+                quickTemplateId: '__GENERAL__',
+                victimRoleLabel: 'ผู้กล่าวหา',
+                investigator: defaultOfficer,
+                victim: '',
+                amount: 0,
+                damage: 0,
+                transferRecords: [],
+                inquiryAnswers: [],
+                statementVariables: {
+                    stmtDay: String(now.getDate()),
+                    stmtMonth: THAI_MONTHS[now.getMonth()],
+                    stmtYear: String(now.getFullYear() + 543),
+                    station: 'ภูธรบางพลี',
+                    stationAmphoe: 'บางพลี',
+                    stationProvince: 'สมุทรปราการ',
+                    officerFullName: defaultOfficer,
+                    officerPosition: 'รอง สว.(สอบสวน) สภ.บางพลี',
+                    victimRoleLabel: 'ผู้กล่าวหา',
+                    victimRace: 'ไทย',
+                    victimNationality: 'ไทย',
+                    victimReligion: 'พุทธ',
+                    headman: '-',
+                    kamnan: '-',
+                    fatherName: '-',
+                    motherName: '-',
+                    relation: 'ไม่เกี่ยวข้อง, สาบานตนแล้ว'
+                },
+                interrogationStatements: buildQuickStarterQA('__GENERAL__', 'ผู้กล่าวหา'),
+                propertyDamaged: [{
+                    id: 'prop_dmg_quick_' + Date.now(),
+                    itemNo: 1,
+                    description: '',
+                    quantity: '๑ รายการ',
+                    amount: 0,
+                    owner: '',
+                    date: todayIso,
+                    note: '-'
+                }],
+                propertyRecovered: [],
+                propertyUnrecovered: [],
+                createdAt: now.toISOString(),
+                updatedAt: now.toISOString()
+            };
+        }
+
+        function populateQuickInterrogationControls(activeDraft) {
+            const tplSelect = document.getElementById('intQuickTemplateSelect');
+            if (tplSelect) {
+                const templates = Array.isArray(mockInquiry) ? mockInquiry : [];
+                tplSelect.innerHTML = `<option value="__GENERAL__">คำให้การทั่วไป (คดีอาญาทั่วไป / พยาน)</option>` +
+                    templates.map(t => `<option value="${escapeHtml(String(t.id))}">${escapeHtml(t.title || '')}</option>`).join('');
+                tplSelect.value = activeDraft?.quickTemplateId || '__GENERAL__';
+            }
+
+            const roleSelect = document.getElementById('intQuickRoleSelect');
+            if (roleSelect) {
+                roleSelect.value = activeDraft?.victimRoleLabel || activeDraft?.statementVariables?.victimRoleLabel || 'ผู้กล่าวหา';
+            }
+
+            renderQuickDraftSelector(activeDraft);
+        }
+
+        function renderQuickDraftSelector(activeDraft) {
+            const sel = document.getElementById('intQuickDraftSelect');
+            if (!sel) return;
+            const drafts = loadQuickInterrogationDrafts();
+            const currentId = activeDraft?.id || currentInterrogationCase?.id || '';
+            const hasCurrentInSaved = drafts.some(d => d.id === currentId);
+
+            const opts = [];
+            if (activeDraft && !hasCurrentInSaved) {
+                const label = activeDraft.statementVariables?.victimFullName?.trim() || 'แบบร่างใหม่ (ยังไม่บันทึก)';
+                opts.push(`<option value="${escapeHtml(activeDraft.id)}">📝 ${escapeHtml(label)}</option>`);
+            }
+            drafts.forEach((d, i) => {
+                const vName = d.statementVariables?.victimFullName?.trim() || d.statementVariables?.victimName?.trim() || 'ไม่ระบุชื่อ';
+                const role = d.victimRoleLabel || d.statementVariables?.victimRoleLabel || 'ผู้กล่าวหา';
+                const dt = d.updatedAt ? new Date(d.updatedAt).toLocaleDateString('th-TH', { day: '2-digit', month: 'short' }) : '';
+                opts.push(`<option value="${escapeHtml(d.id)}">📂 ${i + 1}. ${escapeHtml(vName)} (${escapeHtml(role)}) ${dt ? '• ' + escapeHtml(dt) : ''}</option>`);
+            });
+            if (opts.length === 0) {
+                opts.push(`<option value="">📂 แบบร่างด่วนปัจจุบัน</option>`);
+            }
+            sel.innerHTML = opts.join('');
+            if (currentId) sel.value = currentId;
+        }
+
+        async function openQuickInterrogationModal(options = {}) {
+            try {
+                if (typeof loadInquiryTemplatesFromBackend === 'function') {
+                    await loadInquiryTemplatesFromBackend();
+                }
+            } catch (_) {}
+
+            const drafts = loadQuickInterrogationDrafts();
+            let draft = null;
+            if (!options.forceNew && options.draftId) {
+                draft = drafts.find(d => d.id === options.draftId) || null;
+            } else if (!options.forceNew && drafts.length > 0) {
+                draft = drafts[0];
+            }
+            if (!draft) {
+                draft = createBlankQuickInterrogationDraft();
+            } else {
+                draft = JSON.parse(JSON.stringify(draft));
+                draft._isQuickStandalone = true;
+            }
+
+            currentInterrogationCase = draft;
+
+            const quickBar = document.getElementById('intQuickStandaloneBar');
+            if (quickBar) quickBar.classList.remove('hidden');
+            const refreshBtn = document.getElementById('intRefreshVictimBtn');
+            if (refreshBtn) refreshBtn.classList.add('hidden');
+
+            const caseBadge = document.getElementById('intModalCaseNoBadge');
+            if (caseBadge) {
+                caseBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold';
+                caseBadge.textContent = '⚡ โหมดด่วน • ไม่อิง Case ID';
+            }
+
+            const role = draft.victimRoleLabel || draft.statementVariables?.victimRoleLabel || 'ผู้กล่าวหา';
+            const subEl = document.getElementById('intModalSubtitle');
+            if (subEl) {
+                subEl.textContent = `โหมดสอบปากคำด่วนและบัญชีทรัพย์ (ไม่ต้องมี Case ID) | ฐานะ: ${role} | บันทึกแบบร่างแยกไว้ในเครื่องอัตโนมัติ`;
+            }
+
+            populateQuickInterrogationControls(draft);
+            populateInterrogationFormVariables(draft);
+
+            interrogationQAList = (Array.isArray(draft.interrogationStatements) && draft.interrogationStatements.length > 0)
+                ? JSON.parse(JSON.stringify(draft.interrogationStatements))
+                : buildQuickStarterQA(draft.quickTemplateId || '__GENERAL__', role);
+
+            renderInterrogationBlocks();
+
+            const m = document.getElementById('interrogationModal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            if (options.openPropertyImmediately) {
+                openPropertyAccountsModal(options.initialPropertyTab || 'damaged');
+            }
+        }
+
+        function onQuickInterrogationRoleChange(newRole) {
+            if (!currentInterrogationCase || !currentInterrogationCase._isQuickStandalone) return;
+            currentInterrogationCase.victimRoleLabel = newRole || 'ผู้กล่าวหา';
+            if (!currentInterrogationCase.statementVariables) currentInterrogationCase.statementVariables = {};
+            currentInterrogationCase.statementVariables.victimRoleLabel = currentInterrogationCase.victimRoleLabel;
+            const subEl = document.getElementById('intModalSubtitle');
+            if (subEl) {
+                subEl.textContent = `โหมดสอบปากคำด่วนและบัญชีทรัพย์ (ไม่ต้องมี Case ID) | ฐานะ: ${currentInterrogationCase.victimRoleLabel} | บันทึกแบบร่างแยกไว้ในเครื่องอัตโนมัติ`;
+            }
+            toast(`✅ เปลี่ยนฐานะผู้ให้การเป็น "${currentInterrogationCase.victimRoleLabel}" แล้ว`);
+        }
+
+        function applyQuickInterrogationTemplate(templateValue) {
+            if (!currentInterrogationCase || !currentInterrogationCase._isQuickStandalone) return;
+            const hasTyped = (interrogationQAList || []).some((q, idx) => idx >= 2 && (q.answer || '').trim().length > 0);
+            if (hasTyped && !confirm('เปลี่ยนชุดคำถามใหม่จะแทนที่รายการคำถาม-คำตอบปัจจุบัน ต้องการดำเนินการต่อหรือไม่?')) {
+                const tplSelect = document.getElementById('intQuickTemplateSelect');
+                if (tplSelect) tplSelect.value = currentInterrogationCase.quickTemplateId || '__GENERAL__';
+                return;
+            }
+            const role = document.getElementById('intQuickRoleSelect')?.value || currentInterrogationCase.victimRoleLabel || 'ผู้กล่าวหา';
+            currentInterrogationCase.quickTemplateId = templateValue || '__GENERAL__';
+            if (templateValue && templateValue !== '__GENERAL__') {
+                const matched = (Array.isArray(mockInquiry) ? mockInquiry : []).find(t => String(t.id) === String(templateValue));
+                currentInterrogationCase.type = matched?.title || 'คดีอาชญากรรมทางเทคโนโลยี';
+            } else {
+                currentInterrogationCase.type = 'คำให้การทั่วไป (ไม่อ้างอิง Case ID)';
+            }
+            interrogationQAList = buildQuickStarterQA(templateValue, role);
+            renderInterrogationBlocks();
+            toast(`📋 โหลดชุดคำถาม "${currentInterrogationCase.type}" เรียบร้อยแล้ว`);
+        }
+
+        function selectQuickInterrogationDraft(draftId) {
+            if (!draftId) return;
+            if (currentInterrogationCase && currentInterrogationCase.id === draftId) return;
+            openQuickInterrogationModal({ draftId });
+        }
+
+        function startNewQuickInterrogationDraft() {
+            openQuickInterrogationModal({ forceNew: true });
+            toast('🆕 สร้างแบบร่างสอบปากคำด่วน / บัญชีทรัพย์ฉบับใหม่เรียบร้อยแล้ว');
+        }
+
+        function deleteCurrentQuickInterrogationDraft() {
+            if (!currentInterrogationCase || !currentInterrogationCase._isQuickStandalone) return;
+            if (!confirm('ยืนยันลบแบบร่างสอบปากคำด่วนฉบับนี้ออกจากเครื่องใช่หรือไม่?')) return;
+            const drafts = loadQuickInterrogationDrafts().filter(d => d.id !== currentInterrogationCase.id);
+            saveQuickInterrogationDrafts(drafts);
+            toast('🗑️ ลบแบบร่างด่วนเรียบร้อยแล้ว');
+            if (drafts.length > 0) {
+                openQuickInterrogationModal({ draftId: drafts[0].id });
+            } else {
+                openQuickInterrogationModal({ forceNew: true });
+            }
         }
 
         function closeInterrogationModal() {
@@ -18374,6 +18753,20 @@ ${currentDocPrintHtml}
 
             const currentVars = getInterrogationFormVariables();
             c.statementVariables = currentVars;
+
+            // โหมดสอบปากคำด่วน & บัญชีทรัพย์ (ไม่อ้างอิง Case ID): บันทึกแยกในเครื่อง ไม่ปนกับตารางคดีหลัก
+            if (c._isQuickStandalone) {
+                c.victimRoleLabel = currentVars.victimRoleLabel || c.victimRoleLabel || 'ผู้กล่าวหา';
+                c.updatedAt = nowIso;
+                const drafts = loadQuickInterrogationDrafts().filter(d => d.id !== c.id);
+                drafts.unshift(JSON.parse(JSON.stringify(c)));
+                saveQuickInterrogationDrafts(drafts);
+                renderQuickDraftSelector(c);
+                if (!silent) {
+                    toast('💾 บันทึกแบบร่างสอบปากคำด่วน / บัญชีทรัพย์ไว้ในเครื่องเรียบร้อยแล้ว');
+                }
+                return;
+            }
 
             try { localStorage.setItem('cyber_cases', JSON.stringify(mockCases)); } catch(e) {}
 
@@ -18710,7 +19103,7 @@ ${currentDocPrintHtml}
                 victimLine1,
                 victimLine2,
                 victimFullName: victimFull,
-                victimRoleLabel: 'ผู้กล่าวหา',
+                victimRoleLabel: v.victimRoleLabel || 'ผู้กล่าวหา',
                 idCard: isBlank ? '' : toThaiNumerals(v.victimIdCard || ''),
                 idIssueDate: isBlank ? '' : toThaiNumerals(v.idIssueDate || '-'),
                 idExpiryDate: isBlank ? '' : toThaiNumerals(v.idExpiryDate || '-'),
@@ -19023,7 +19416,7 @@ ${currentDocPrintHtml}
                                 <div class="flex-1 flex flex-col justify-between">
                                     <div class="flex items-baseline h-[27px] leading-[26px]">
                                         <div class="flex-1 border-b border-dotted border-black px-2 truncate">${escapeHtml(m.victimFullName)}</div>
-                                        <span class="shrink-0 ml-1.5 w-[64px]">ผู้กล่าวหา</span>
+                                        <span class="shrink-0 ml-1.5 w-[64px]">${escapeHtml(m.victimRoleLabel || 'ผู้กล่าวหา')}</span>
                                     </div>
                                     <div class="h-[22px]"></div>
                                     <div class="flex items-baseline h-[27px] leading-[26px]">
@@ -19163,7 +19556,7 @@ ${currentDocPrintHtml}
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px] flex items-baseline">
                             <span style="width: 24%;" class="text-right pr-2">ลงชื่อ</span>
                             <span style="width: 44%;"></span>
-                            <span>ผู้กล่าวหา</span>
+                            <span>${escapeHtml(m.victimRoleLabel || 'ผู้กล่าวหา')}</span>
                         </div>
                         <div class="border-b border-dotted border-black h-[26px] leading-[25px] flex items-baseline">
                             <span style="width: 24%;" class="text-right pr-2">ลงชื่อ</span>
@@ -19185,7 +19578,7 @@ ${currentDocPrintHtml}
                             <div class="flex-1 border-l-[1.8px] border-b-[1.8px] border-black leading-[27px] px-2 flex items-baseline font-bold text-[16.5px]">
                                 <span class="shrink-0">ใบต่อคำให้การของ</span>
                                 <span class="flex-1 text-center font-semibold px-2 truncate">${escapeHtml(m.victimFullName)}</span>
-                                <span class="shrink-0 mr-10">ผู้กล่าวหา</span>
+                                <span class="shrink-0 mr-10">${escapeHtml(m.victimRoleLabel || 'ผู้กล่าวหา')}</span>
                                 <span class="shrink-0 pr-2">แผ่นที่ ${cp.sheetNoThai}</span>
                             </div>
                         </div>
@@ -19208,7 +19601,7 @@ ${currentDocPrintHtml}
                             <div class="flex-1 border-l-[1.8px] border-b border-b-dotted border-black leading-[25px] flex items-baseline">
                                 <span style="width: 24%;" class="text-right pr-2">ลงชื่อ</span>
                                 <span style="width: 44%;"></span>
-                                <span>ผู้กล่าวหา</span>
+                                <span>${escapeHtml(m.victimRoleLabel || 'ผู้กล่าวหา')}</span>
                             </div>
                         </div>
                         <div class="flex items-stretch h-[26px]">
@@ -19503,7 +19896,7 @@ ${viewport.innerHTML}
                         { w: 1120, runsXml: leftBraceXml ? `<w:r><w:rPr><w:noProof/></w:rPr>${leftBraceXml}</w:r>` : '' },
                         { w: 330, vMerge: 'restart', text: '' },
                         { w: 5800, dotted: true, text: '  ' + (m.victimFullName || '') },
-                        { w: 1100, text: '  ผู้กล่าวหา' }
+                        { w: 1100, text: '  ' + (m.victimRoleLabel || 'ผู้กล่าวหา') }
                     ]
                 },
                 // Row 6: (blank) | คดีระหว่าง
@@ -19718,12 +20111,12 @@ ${viewport.innerHTML}
 
             // Helper: Build a borderless, transparent, freely movable Floating Text Box for the 3-line signature block
             // (Users can drag this box UP/DOWN to any dotted line in Microsoft Word without disturbing the background dotted grid!)
-            function makeMovableSignatureTextBoxXml({ id, xDxa, yDxa, wDxa, hDxa, officerShortRank }) {
+            function makeMovableSignatureTextBoxXml({ id, xDxa, yDxa, wDxa, hDxa, officerShortRank, roleLabel }) {
                 const tabSignRight = Math.round(wDxa * 0.28);
                 const tabRankLeft = Math.round(wDxa * 0.305);
                 const tabRoleLeft = Math.round(wDxa * 0.67);
                 const p1 = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/><w:jc w:val="center"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr>${runTxt('อ่านให้ฟังและอ่านเองแล้วรับว่าเป็นความจริงถูกต้อง จึงให้ลงลายมือชื่อไว้เป็นหลักฐาน', 32, false)}</w:p>`;
-                const p2 = `<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${tabSignRight}"/><w:tab w:val="left" w:pos="${tabRoleLeft}"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/><w:jc w:val="left"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr><w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>${runTxt('ลงชื่อ', 32, false)}<w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>${runTxt('ผู้กล่าวหา', 32, false)}</w:p>`;
+                const p2 = `<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${tabSignRight}"/><w:tab w:val="left" w:pos="${tabRoleLeft}"/></w:tabs><w:spacing w:before="0" w:after="0" w:line="${H_LINE}" w:lineRule="exact"/><w:jc w:val="left"/><w:rPr>${makeRPr(32, false)}</w:rPr></w:pPr><w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>${runTxt('ลงชื่อ', 32, false)}<w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>${runTxt(roleLabel || 'ผู้กล่าวหา', 32, false)}</w:p>`;
                 const rankRun = officerShortRank
                     ? `<w:r><w:rPr>${makeRPr(32, false)}</w:rPr><w:tab/></w:r>${runTxt(officerShortRank, 32, false)}`
                     : '';
@@ -19794,7 +20187,8 @@ ${viewport.innerHTML}
                     yDxa: TOP_MAR + 25 * H_LINE,
                     wDxa: 10800,
                     hDxa: 3 * H_LINE + 160,
-                    officerShortRank: m.officerShortRank || ''
+                    officerShortRank: m.officerShortRank || '',
+                    roleLabel: m.victimRoleLabel || 'ผู้กล่าวหา'
                 })
             }</w:p>${FTR_CLOSE}`;
 
@@ -19824,7 +20218,7 @@ ${viewport.innerHTML}
                         { w: CONT_LEFT_W, text: '' },
                         { w: 1920, leftSolid: true, bottomSolid: true, bold: true, text: 'ใบต่อคำให้การของ' },
                         { w: 4700, bottomSolid: true, align: 'center', bold: true, text: m.victimFullName || '' },
-                        { w: 1700, bottomSolid: true, align: 'center', bold: true, text: 'ผู้กล่าวหา' },
+                        { w: 1700, bottomSolid: true, align: 'center', bold: true, text: m.victimRoleLabel || 'ผู้กล่าวหา' },
                         { w: 1700, bottomSolid: true, align: 'right', bold: true, runsXml: dynamicSheetRunsXml }
                     ]
                 }
@@ -19863,7 +20257,8 @@ ${viewport.innerHTML}
                     yDxa: TOP_MAR + 23 * H_LINE,
                     wDxa: CONT_RIGHT_W,
                     hDxa: 3 * H_LINE,
-                    officerShortRank: m.officerShortRank || ''
+                    officerShortRank: m.officerShortRank || '',
+                    roleLabel: m.victimRoleLabel || 'ผู้กล่าวหา'
                 })
             }</w:p>${FTR_CLOSE}`;
 
@@ -20046,17 +20441,25 @@ ${viewport.innerHTML}
 
         function openPropertyAccountsModal(initialTab = 'damaged') {
             if (!currentInterrogationCase) {
-                toast('⚠️ กรุณาเลือกคดีสำหรับสอบปากคำก่อน');
+                openQuickInterrogationModal({ openPropertyImmediately: true, initialPropertyTab: initialTab });
                 return;
             }
             const c = currentInterrogationCase;
+            const isQuick = Boolean(c._isQuickStandalone);
             const badge = document.getElementById('propModalCaseNoBadge');
-            if (badge) badge.textContent = c.caseNo || c.id || '-';
+            if (badge) {
+                badge.textContent = isQuick ? '⚡ โหมดด่วน • ไม่อิง Case ID' : (c.caseNo || c.id || '-');
+            }
 
             const sub = document.getElementById('propModalSubtitle');
-            const vFullName = (document.getElementById('intVictimNameInput')?.value.trim()) || extractVictimDisplayName(c);
-            const sFullName = (document.getElementById('intSuspectNameInput')?.value.trim()) || extractSuspectDisplayName(c);
-            if (sub) sub.textContent = `เลขคดี: ${c.caseNo || '-'} | ผู้กล่าวหา: ${vFullName} | ผู้ต้องหา: ${sFullName}`;
+            const vFullName = (document.getElementById('intVictimNameInput')?.value.trim()) || (isQuick ? '' : extractVictimDisplayName(c));
+            const sFullName = (document.getElementById('intSuspectNameInput')?.value.trim()) || (isQuick ? '' : extractSuspectDisplayName(c));
+            const crimNo = (document.getElementById('intCrimCaseNoInput')?.value.trim()) || c.caseNo || '';
+            if (sub) {
+                sub.textContent = isQuick
+                    ? `บัญชีทรัพย์ด่วน (ไม่อิง Case ID)${crimNo ? ' • คดีที่ ' + crimNo : ''} | ผู้กล่าวหา: ${vFullName || '-'} | ผู้ต้องหา: ${sFullName || '-'}`
+                    : `เลขคดี: ${c.caseNo || '-'} | ผู้กล่าวหา: ${vFullName} | ผู้ต้องหา: ${sFullName}`;
+            }
 
             // Ensure items exist
             getPropertyItemsForCase(c, 'damaged');
@@ -20298,8 +20701,9 @@ ${viewport.innerHTML}
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                const safeVictimName = ((document.getElementById('intVictimNameInput')?.value.trim()) || extractVictimDisplayName(c)).replace(/\s+/g, '_');
-                a.download = `${c.caseNo || 'CASE'}_${label}_${safeVictimName}.docx`;
+                const safeVictimName = ((document.getElementById('intVictimNameInput')?.value.trim()) || (c._isQuickStandalone ? '' : extractVictimDisplayName(c)) || 'ไม่ระบุชื่อ').replace(/\s+/g, '_');
+                const filePrefix = (document.getElementById('intCrimCaseNoInput')?.value.trim() || c.caseNo || '').replace(/[\\/:*?"<>|\s]+/g, '_');
+                a.download = filePrefix ? `${filePrefix}_${label}_${safeVictimName}.docx` : `${label}_${safeVictimName}.docx`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -20361,7 +20765,8 @@ ${viewport.innerHTML}
             const fullStationStr = stationStr.startsWith('สถานีตำรวจ') ? stationStr : ('สถานีตำรวจ' + stationStr);
             docXml = docXml.replace(/สถานีตำรวจภูธรบางพลี/g, xmlEscape(fullStationStr));
 
-            const caseNoThai = toThaiNumerals(v?.crimCaseNo || c.caseNo || '-');
+            const rawCaseRef = (v?.crimCaseNo || c.caseNo || '').trim();
+            const caseNoThai = rawCaseRef ? toThaiNumerals(rawCaseRef) : '          ';
             const idxCase = docXml.indexOf('คดีที่');
             if (idxCase !== -1) {
                 const nextTc = docXml.indexOf('</w:tc>', idxCase);
@@ -20532,8 +20937,10 @@ ${viewport.innerHTML}
                 toast('⏳ กำลังสร้างไฟล์ Word (.docx) ตามแบบฟอร์ม สตช. ที่กำหนด...');
 
                 const c = currentInterrogationCase;
-                const victimFullName = (document.getElementById('intVictimNameInput')?.value.trim()) || extractVictimDisplayName(c);
+                const victimFullName = (document.getElementById('intVictimNameInput')?.value.trim()) || (c._isQuickStandalone ? '' : extractVictimDisplayName(c)) || 'ไม่ระบุชื่อ';
                 const safeVictimName = victimFullName.replace(/\s+/g, '_');
+                const roleLabel = (document.getElementById('intQuickRoleSelect')?.value && c._isQuickStandalone) ? document.getElementById('intQuickRoleSelect').value : 'ผู้กล่าวหา';
+                const filePrefix = (document.getElementById('intCrimCaseNoInput')?.value.trim() || c.caseNo || '').replace(/[\\/:*?"<>|\s]+/g, '_');
                 const qas = (interrogationQAList && interrogationQAList.length > 0) ? interrogationQAList : (c.interrogationStatements || []);
 
                 if (mode === 'statement' || mode === 'both') {
@@ -20541,7 +20948,9 @@ ${viewport.innerHTML}
                     const stmtUrl = URL.createObjectURL(stmtBlob);
                     const aStmt = document.createElement('a');
                     aStmt.href = stmtUrl;
-                    aStmt.download = `${c.caseNo || 'CASE'}_คำให้การผู้กล่าวหา_${safeVictimName}.docx`;
+                    aStmt.download = filePrefix
+                        ? `${filePrefix}_คำให้การ${roleLabel}_${safeVictimName}.docx`
+                        : `คำให้การ${roleLabel}_${safeVictimName}.docx`;
                     document.body.appendChild(aStmt);
                     aStmt.click();
                     document.body.removeChild(aStmt);
@@ -20556,7 +20965,9 @@ ${viewport.innerHTML}
                     const propUrl = URL.createObjectURL(propBlob);
                     const aProp = document.createElement('a');
                     aProp.href = propUrl;
-                    aProp.download = `${c.caseNo || 'CASE'}_บัญชีทรัพย์ถูกประทุษร้าย_${safeVictimName}.docx`;
+                    aProp.download = filePrefix
+                        ? `${filePrefix}_บัญชีทรัพย์ถูกประทุษร้าย_${safeVictimName}.docx`
+                        : `บัญชีทรัพย์ถูกประทุษร้าย_${safeVictimName}.docx`;
                     document.body.appendChild(aProp);
                     aProp.click();
                     document.body.removeChild(aProp);
