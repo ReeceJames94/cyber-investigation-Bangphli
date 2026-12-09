@@ -2622,7 +2622,8 @@ const server = http.createServer(async (req, res) => {
             /\.sql$/i.test(cleanCheckPath) ||
             /\.db(-wal|-shm)?$/i.test(cleanCheckPath) ||
             /\.env/i.test(cleanCheckPath) ||
-            /^\/?(data|scratch|scripts|\.git|node_modules)(\/|$)/i.test(cleanCheckPath) ||
+            /\.bat$/i.test(cleanCheckPath) ||
+            /^\/?(data|scratch|scripts|smartcard-bridge|\.git|node_modules)(\/|$)/i.test(cleanCheckPath) ||
             /^\/?(server\.js|package(-lock)?\.json|\.htaccess|vercel\.json|_redirects)$/i.test(cleanCheckPath);
 
         if (isSensitiveStaticPath) {

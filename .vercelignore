@@ -10,7 +10,9 @@ server.js
 data/
 scratch/
 scripts/
+smartcard-bridge/
 statement-docx-kit/
+*.bat
 node_modules/
 .git/
 .gitignore
