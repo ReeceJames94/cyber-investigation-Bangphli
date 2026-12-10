@@ -1472,6 +1472,29 @@ const server = http.createServer(async (req, res) => {
                     };
                     const nextUrgencyJson = Array.isArray(body.urgency) ? JSON.stringify(body.urgency) : null;
 
+                    const vpIn = body.victimProfile && typeof body.victimProfile === 'object' ? body.victimProfile : null;
+                    let securedVpJson = null;
+                    let victimIdCardVal = null;
+                    let victimAddrVal = null;
+                    if (vpIn) {
+                        const vpCopy = { ...vpIn };
+                        if (vpCopy.idCard) {
+                            const encId = encryptAES256(String(vpCopy.idCard));
+                            vpCopy.idCardEnc = `zk:v1:${encId.iv}:${encId.ciphertext}:${encId.tag}`;
+                            victimIdCardVal = vpCopy.idCardEnc;
+                            delete vpCopy.idCard;
+                        }
+                        if (vpCopy.victimAccountNo) {
+                            const encAcc = encryptAES256(String(vpCopy.victimAccountNo));
+                            vpCopy.accountNoEnc = `zk:v1:${encAcc.iv}:${encAcc.ciphertext}:${encAcc.tag}`;
+                            delete vpCopy.victimAccountNo;
+                        }
+                        if (vpCopy.address) victimAddrVal = String(vpCopy.address);
+                        securedVpJson = JSON.stringify(vpCopy);
+                    }
+                    const freezeJson = body.freezeInfo && typeof body.freezeInfo === 'object' ? JSON.stringify(body.freezeInfo) : null;
+                    const transferJson = Array.isArray(body.transferRecords) && body.transferRecords.length > 0 ? JSON.stringify(body.transferRecords) : null;
+
                     if (existing) {
                         db.prepare(`
                             UPDATE cyber_details
@@ -1484,8 +1507,13 @@ const server = http.createServer(async (req, res) => {
                                 fraud_category = COALESCE(?, fraud_category),
                                 victim_name = COALESCE(?, victim_name),
                                 victim_phone = COALESCE(?, victim_phone),
+                                victim_id_card = COALESCE(?, victim_id_card),
+                                victim_address = COALESCE(?, victim_address),
                                 incident_date = COALESCE(?, incident_date),
                                 mule_accounts = COALESCE(?, mule_accounts),
+                                victim_profile = COALESCE(?, victim_profile),
+                                freeze_info = COALESCE(?, freeze_info),
+                                transfer_records = COALESCE(?, transfer_records),
                                 updated_at = ?
                             WHERE UPPER(case_no) = ?;
                         `).run(
@@ -1498,29 +1526,42 @@ const server = http.createServer(async (req, res) => {
                             body.type || body.fraud_category || null,
                             victimCleanName,
                             victimPhone || null,
+                            victimIdCardVal,
+                            victimAddrVal,
                             body.date || body.incident_date || null,
                             Array.isArray(body.accounts) ? JSON.stringify(body.accounts) : null,
+                            securedVpJson,
+                            freezeJson,
+                            transferJson,
                             nowIso,
                             cleanCaseNo
                         );
                     } else {
                         db.prepare(`
                             INSERT INTO cyber_details (
-                                case_no, incident_date, victim_name, victim_phone, fraud_category,
-                                damage_amount, status, urgency, legal_actions, mule_accounts, investigator_name, detective_name,
+                                id, case_no, incident_date, victim_name, victim_phone, victim_id_card, victim_address, fraud_category,
+                                damage_amount, status, urgency, legal_actions, mule_accounts,
+                                victim_profile, freeze_info, transfer_records,
+                                investigator_name, detective_name,
                                 station_code, created_at, updated_at
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'POLICE-STN-BANGPHLI-001', ?, ?);
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'POLICE-STN-BANGPHLI-001', ?, ?);
                         `).run(
+                            body.id || ('cd-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
                             cleanCaseNo,
                             body.date || '',
                             victimCleanName,
                             victimPhone,
+                            victimIdCardVal || '',
+                            victimAddrVal || '',
                             body.type || '1. หลอกลวงซื้อขายสินค้าออนไลน์',
                             Number(body.amount || 0),
                             body.status || 'พบพงส.',
                             nextUrgencyJson || '[]',
                             JSON.stringify(nextLegalActions),
                             JSON.stringify(Array.isArray(body.accounts) ? body.accounts : []),
+                            securedVpJson,
+                            freezeJson,
+                            transferJson,
                             body.investigator || 'พ.ต.ต.ธีรเดช สุขเกษม',
                             body.detective || 'ร.ต.ต.ธนกฤต ไทยกมล',
                             nowIso,

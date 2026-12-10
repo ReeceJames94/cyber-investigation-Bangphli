@@ -25,6 +25,7 @@
     </script>
     <script src="assets/docx.umd.js"></script>
     <script src="assets/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <script src="assets/qrcode.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';"></script>
     <script src="assets/docx-templates-data.js"></script>
     <script src="assets/supabase.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';"></script>
@@ -490,6 +491,116 @@
 
     <!-- Toast Notification Container -->
     <div id="toast-box" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODAL: IMPORT CASES FROM EXCEL / CSV (นำเข้าคดีจากไฟล์ Excel/CSV ระบบรับแจ้งความออนไลน์ TPO/AOC) -->
+    <div id="importCasesExcelModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 my-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="text-emerald-500">📥</span> <span>นำเข้าคดีจากไฟล์ Excel / CSV (รายละเอียดคดี TPO / AOC 1441)</span>
+                    </h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        รองรับไฟล์ <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code> ที่มีคอลัมน์ เลขที่รับแจ้ง, ผู้เสียหาย, เลขบัตรประชาชน, ความเสียหาย, รายละเอียดโดยย่อ, รายการความเสียหาย และช่องทางติดต่อคนร้าย
+                    </p>
+                </div>
+                <button type="button" onclick="closeModal('importCasesExcelModal')" class="text-slate-400 hover:text-rose-500 text-lg p-1 transition">✕</button>
+            </div>
+
+            <!-- Upload Zone -->
+            <div id="excelDropZone"
+                 ondragover="event.preventDefault(); this.classList.add('border-emerald-400','bg-emerald-500/10');"
+                 ondragleave="this.classList.remove('border-emerald-400','bg-emerald-500/10');"
+                 ondrop="handleCasesExcelDrop(event)"
+                 onclick="document.getElementById('casesExcelFileInput').click()"
+                 class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/70 dark:bg-slate-950/60 space-y-2">
+                <input type="file" id="casesExcelFileInput" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" onchange="handleCasesExcelFileSelect(event)">
+                <div class="text-3xl">📑</div>
+                <div class="text-sm font-bold text-slate-800 dark:text-white">คลิกเพื่อเลือกไฟล์ Excel (.xlsx / .xls) หรือ CSV หรือลากไฟล์มาวางที่นี่</div>
+                <div id="excelImportFileName" class="text-xs text-slate-500 dark:text-slate-400">ระบบจะแยกข้อมูลผู้เสียหาย บัตรประชาชน ที่อยู่ บัญชีต้นทาง Bank Case ID บัญชีมิจฉาชีพ และรายละเอียดคดีให้อัตโนมัติ</div>
+            </div>
+
+            <!-- Default Assignment & Options -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-slate-50 dark:bg-slate-950 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div>
+                    <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">พงส. ผู้รับผิดชอบ (ค่าเริ่มต้น)</label>
+                    <select id="impDefaultInvestigator" class="w-full p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">สืบสวนผู้รับผิดชอบ (ค่าเริ่มต้น)</label>
+                    <select id="impDefaultDetective" class="w-full p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">สถานะคดีเริ่มต้น</label>
+                    <select id="impDefaultStatus" class="w-full p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="พบพงส.">พบพงส.</option>
+                        <option value="นัดหมาย">นัดหมาย</option>
+                        <option value="warroom">🚨 warroom</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">กรณีเลขรับแจ้งซ้ำในระบบ</label>
+                    <select id="impDuplicateMode" class="w-full p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="merge">อัปเดต / ผสานรายละเอียดเข้าเคสเดิม</option>
+                        <option value="skip">ข้ามเคสที่มีเลขรับแจ้งอยู่แล้ว</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Summary Stats Bar -->
+            <div id="excelImportStatsBar" class="hidden flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">✅ อ่านข้อมูลสำเร็จ: <span id="impStatTotal">0</span> คดี</span>
+                    <span class="text-slate-600 dark:text-slate-300">คดีใหม่: <strong id="impStatNew" class="text-sky-500">0</strong></span>
+                    <span class="text-slate-600 dark:text-slate-300">ซ้ำกับที่มีอยู่: <strong id="impStatDup" class="text-amber-500">0</strong></span>
+                    <span class="text-slate-600 dark:text-slate-300">ยอดความเสียหายรวม: <strong id="impStatDamage" class="text-rose-500">0</strong> บาท</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleAllExcelImportRows(true)" class="text-[11px] text-emerald-500 hover:underline font-semibold">เลือกทั้งหมด</button>
+                    <span class="text-slate-400">|</span>
+                    <button type="button" onclick="toggleAllExcelImportRows(false)" class="text-[11px] text-slate-400 hover:underline font-semibold">ยกเลิกทั้งหมด</button>
+                </div>
+            </div>
+
+            <!-- Preview Table -->
+            <div id="excelImportPreviewWrap" class="hidden max-h-[340px] overflow-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 sticky top-0 z-10">
+                        <tr>
+                            <th class="p-2.5 w-10 text-center">เลือก</th>
+                            <th class="p-2.5">เลขรับแจ้ง / วันที่เกิดเหตุ</th>
+                            <th class="p-2.5">ผู้เสียหาย &amp; เลขบัตร ปชช.</th>
+                            <th class="p-2.5">ประเภทกลโกง &amp; พฤติการณ์</th>
+                            <th class="p-2.5 text-right">ความเสียหาย</th>
+                            <th class="p-2.5">บัญชีมิจฉาชีพ / Bank Case ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="excelImportPreviewBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+            </div>
+
+            <!-- Detail Drawer for Selected Preview Row -->
+            <div id="excelImportRowDetailBox" class="hidden p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+                <div class="flex justify-between items-center">
+                    <span id="excelImportRowDetailTitle" class="font-bold text-amber-500">รายละเอียดคดี</span>
+                    <button type="button" onclick="document.getElementById('excelImportRowDetailBox').classList.add('hidden')" class="text-slate-400 hover:text-rose-500">✕</button>
+                </div>
+                <pre id="excelImportRowDetailText" class="whitespace-pre-wrap font-sans text-[11px] text-slate-700 dark:text-slate-300 max-h-48 overflow-y-auto leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="downloadSampleCasesCsvTemplate()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition flex items-center gap-1.5">
+                    <span>📄</span> <span>ดาวน์โหลดไฟล์ตัวอย่าง (.csv)</span>
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('importCasesExcelModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">ยกเลิก</button>
+                    <button type="button" id="btnConfirmExcelImport" onclick="confirmImportCasesFromExcel()" disabled class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
+                        <span>✅</span> <span>ยืนยันนำเข้าคดีที่เลือก</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL: ADD CASE (บันทึกคดีใหม่) -->
     <div id="addCaseModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
@@ -1522,6 +1633,9 @@
                             </button>
                             <button onclick="exportCasesPrint()" class="bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex items-center gap-1.5 shadow-sm" title="พิมพ์หรือบันทึก PDF รายงานข้อมูลคดีตามตัวกรองที่เลือก">
                                 <span>🖨️</span> <span>ส่งออก / พิมพ์รายงาน</span>
+                            </button>
+                            <button type="button" onclick="openImportCasesExcelModal()" class="bg-sky-600/30 hover:bg-sky-600 text-sky-300 hover:text-white border border-sky-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex items-center gap-1.5 shadow-sm" title="นำเข้าข้อมูลคดีจากไฟล์ Excel (.xlsx/.xls) หรือ CSV (รูปแบบ ThaiPoliceOnline / AOC 1441)">
+                                <span>📥</span> <span>นำเข้า Excel / CSV</span>
                             </button>
                             <button type="button" onclick="exportFilteredCasesCsv()" class="bg-teal-600/30 hover:bg-teal-600 text-teal-300 hover:text-white border border-teal-500/40 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex items-center gap-1.5 shadow-sm" title="ส่งออกข้อมูลคดีตามตัวกรองเป็นไฟล์ Excel / CSV">
                                 <span>📊</span> <span>ส่งออก Excel / CSV</span>
@@ -5688,6 +5802,803 @@
             try { localStorage.setItem('cyber_cases', JSON.stringify(mockCases)); } catch(err) {}
             closeModal('addCaseModal');
             renderCases();
+        }
+
+        // =========================================================================
+        // EXCEL / CSV CASE IMPORTER (ThaiPoliceOnline / AOC 1441 Format)
+        // รองรับไฟล์ .xlsx, .xls, .csv พร้อมแยกข้อมูลรายละเอียดโดยย่อ, บัญชีม้า, Bank Case ID
+        // =========================================================================
+        let _excelImportParsedCases = [];
+
+        function openImportCasesExcelModal() {
+            _excelImportParsedCases = [];
+            const fileInput = document.getElementById('casesExcelFileInput');
+            if (fileInput) fileInput.value = '';
+            const fnEl = document.getElementById('excelImportFileName');
+            if (fnEl) fnEl.textContent = 'ระบบจะแยกข้อมูลผู้เสียหาย บัตรประชาชน ที่อยู่ บัญชีต้นทาง Bank Case ID บัญชีมิจฉาชีพ และรายละเอียดคดีให้อัตโนมัติ';
+            document.getElementById('excelImportStatsBar')?.classList.add('hidden');
+            document.getElementById('excelImportPreviewWrap')?.classList.add('hidden');
+            document.getElementById('excelImportRowDetailBox')?.classList.add('hidden');
+            const tbody = document.getElementById('excelImportPreviewBody');
+            if (tbody) tbody.innerHTML = '';
+            const btn = document.getElementById('btnConfirmExcelImport');
+            if (btn) btn.disabled = true;
+
+            if (typeof populateOfficerDropdowns === 'function') populateOfficerDropdowns();
+            const invSel = document.getElementById('impDefaultInvestigator');
+            const detSel = document.getElementById('impDefaultDetective');
+            const srcInv = document.getElementById('mCaseInvestigator');
+            const srcDet = document.getElementById('mCaseDetective');
+            const currentName = currentAuthUser?.rank_name || currentAuthUser?.name || '';
+
+            if (invSel && srcInv) {
+                invSel.innerHTML = srcInv.innerHTML;
+                if (currentName) {
+                    const cleanCurr = typeof cleanRankPrefix === 'function' ? cleanRankPrefix(currentName) : currentName;
+                    for (const opt of invSel.options) {
+                        const cleanOpt = typeof cleanRankPrefix === 'function' ? cleanRankPrefix(opt.value) : opt.value;
+                        if (opt.value && cleanCurr && (cleanOpt.includes(cleanCurr) || cleanCurr.includes(cleanOpt))) {
+                            invSel.value = opt.value;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (detSel && srcDet) {
+                detSel.innerHTML = srcDet.innerHTML;
+                if (currentName) {
+                    const cleanCurr = typeof cleanRankPrefix === 'function' ? cleanRankPrefix(currentName) : currentName;
+                    for (const opt of detSel.options) {
+                        const cleanOpt = typeof cleanRankPrefix === 'function' ? cleanRankPrefix(opt.value) : opt.value;
+                        if (opt.value && cleanCurr && (cleanOpt.includes(cleanCurr) || cleanCurr.includes(cleanOpt))) {
+                            detSel.value = opt.value;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            openModal('importCasesExcelModal');
+        }
+
+        function handleCasesExcelDrop(e) {
+            e.preventDefault();
+            const zone = document.getElementById('excelDropZone');
+            if (zone) zone.classList.remove('border-emerald-400', 'bg-emerald-500/10');
+            const file = e.dataTransfer?.files?.[0];
+            if (file) processCasesExcelFile(file);
+        }
+
+        function handleCasesExcelFileSelect(e) {
+            const file = e.target?.files?.[0];
+            if (file) processCasesExcelFile(file);
+        }
+
+        function parseRfc4180Csv(text) {
+            const cleaned = String(text || '').replace(/^\uFEFF/, '');
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < cleaned.length; i++) {
+                const ch = cleaned[i];
+                const next = cleaned[i + 1];
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(field);
+                        field = '';
+                    } else if (ch === '\r' && next === '\n') {
+                        row.push(field);
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                        i++;
+                    } else if (ch === '\n' || ch === '\r') {
+                        row.push(field);
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += ch;
+                    }
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field);
+                rows.push(row);
+            }
+            return rows.filter(r => r.some(cell => String(cell || '').trim() !== ''));
+        }
+
+        async function parseXlsxViaJSZip(arrayBuffer) {
+            if (typeof JSZip === 'undefined') {
+                throw new Error('ไม่พบไลบรารีอ่านไฟล์ Excel (XLSX/JSZip)');
+            }
+            const zip = await JSZip.loadAsync(arrayBuffer);
+            const sharedStrings = [];
+            const ssFile = zip.file('xl/sharedStrings.xml');
+            if (ssFile) {
+                const ssXml = await ssFile.async('string');
+                const doc = new DOMParser().parseFromString(ssXml, 'application/xml');
+                doc.querySelectorAll('si').forEach(si => {
+                    const texts = [];
+                    si.querySelectorAll('t').forEach(t => texts.push(t.textContent || ''));
+                    sharedStrings.push(texts.join(''));
+                });
+            }
+
+            let sheetFile = zip.file('xl/worksheets/sheet1.xml');
+            if (!sheetFile) {
+                const sheetName = Object.keys(zip.files).find(n => /^xl\/worksheets\/sheet\d+\.xml$/i.test(n));
+                if (sheetName) sheetFile = zip.file(sheetName);
+            }
+            if (!sheetFile) throw new Error('ไม่พบแผ่นงาน (Worksheet) ในไฟล์ .xlsx');
+
+            const sheetXml = await sheetFile.async('string');
+            const sDoc = new DOMParser().parseFromString(sheetXml, 'application/xml');
+            const colRefToIndex = (ref) => {
+                const letters = String(ref || '').replace(/[^A-Z]/gi, '').toUpperCase();
+                let idx = 0;
+                for (let i = 0; i < letters.length; i++) {
+                    idx = idx * 26 + (letters.charCodeAt(i) - 64);
+                }
+                return Math.max(0, idx - 1);
+            };
+
+            const rows = [];
+            sDoc.querySelectorAll('sheetData > row').forEach(rEl => {
+                const rowArr = [];
+                rEl.querySelectorAll('c').forEach(cEl => {
+                    const colIdx = colRefToIndex(cEl.getAttribute('r'));
+                    const type = cEl.getAttribute('t');
+                    let val = '';
+                    if (type === 's') {
+                        const vNode = cEl.querySelector('v');
+                        const sIdx = vNode ? parseInt(vNode.textContent, 10) : -1;
+                        val = sharedStrings[sIdx] ?? '';
+                    } else if (type === 'inlineStr') {
+                        const texts = [];
+                        cEl.querySelectorAll('is t').forEach(t => texts.push(t.textContent || ''));
+                        val = texts.join('');
+                    } else {
+                        const vNode = cEl.querySelector('v');
+                        val = vNode ? (vNode.textContent || '') : '';
+                    }
+                    while (rowArr.length <= colIdx) rowArr.push('');
+                    rowArr[colIdx] = val;
+                });
+                if (rowArr.some(v => String(v || '').trim() !== '')) rows.push(rowArr);
+            });
+            return rows;
+        }
+
+        function mapTpoFraudTypeToPortalCategory(rawType, rawSummary) {
+            const hay = `${rawType || ''} ${rawSummary || ''}`.toLowerCase();
+            if (/สินค้า|บริการ|ซื้อขาย|สั่งซื้อ|เคลมสินค้า|โฮมโปร|จองที่พัก|ตั๋ว/.test(hay)) {
+                return '1. หลอกลวงซื้อขายสินค้าออนไลน์';
+            }
+            if (/ทำงาน|หารายได้|ภารกิจ|กดไลก์|กดถูกใจ|คอมมิชชั่น/.test(hay)) {
+                return '2. หลอกให้โอนเงินเพื่อทำงาน';
+            }
+            if (/กู้เงิน|สินเชื่อ|เงินกู้/.test(hay)) {
+                return '3. หลอกให้กู้เงินออนไลน์';
+            }
+            if (/ข่มขู่|คอลเซ็นเตอร์|call\s*center|แอบอ้างเป็นเจ้าหน้าที่ตำรวจ|ดีเอสไอ|ปปง|ศาล/.test(hay)) {
+                return '4. ข่มขู่ทางโทรศัพท์ (Call Center)';
+            }
+            if (/ลงทุน|คริปโต|crypto|หุ้น|เทรด|ทองคำ|forex/.test(hay)) {
+                return '5. หลอกให้ลงทุนผ่านระบบคอมพิวเตอร์';
+            }
+            if (/หลอกให้รัก|romance|hyb|คนรัก/.test(hay)) {
+                return '6. หลอกให้รักแล้วโอนเงิน (Romance Scam)';
+            }
+            if (/ติดตั้ง|รีโมท|ดูดเงิน|\.apk|ควบคุมระบบ/.test(hay)) {
+                return '8. หลอกให้ติดตั้งแอปดูดเงิน';
+            }
+            return rawType ? rawType.trim() : '1. หลอกลวงซื้อขายสินค้าออนไลน์';
+        }
+
+        function parseThaiAddressComponents(addrText) {
+            const txt = String(addrText || '').replace(/\s+/g, ' ').trim();
+            const zipMatch = txt.match(/\b(\d{5})\b/);
+            const zip = zipMatch ? zipMatch[1] : '';
+            const mooMatch = txt.match(/(?:หมู่ที่|หมู่|ม\.)\s*(\d+)/);
+            const moo = mooMatch ? mooMatch[1] : '';
+            const tamMatch = txt.match(/(?:ต\.|ตำบล|แขวง)\s*([^\s,]+)/);
+            const ampMatch = txt.match(/(?:อ\.|อำเภอ|เขต)\s*([^\s,]+)/);
+            const provMatch = txt.match(/(?:จ\.|จังหวัด)\s*([^\s,0-9]+)/);
+            const houseMatch = txt.match(/^([0-9]+(?:\/[0-9]+)?)/);
+
+            let tambon = tamMatch ? tamMatch[1].trim() : '';
+            let amphoe = ampMatch ? ampMatch[1].trim() : '';
+            let province = provMatch ? provMatch[1].trim() : '';
+
+            if (!province && !amphoe && !tambon) {
+                const stripped = txt
+                    .replace(/^[0-9]+(?:\/[0-9]+)?\s*/, '')
+                    .replace(/(?:หมู่ที่|หมู่|ม\.)\s*\d+\s*/, '')
+                    .replace(/\b\d{5}\b/, '')
+                    .trim();
+                const tokens = stripped.split(/\s+/).filter(Boolean);
+                if (tokens.length >= 3) {
+                    province = tokens[0];
+                    amphoe = tokens[1];
+                    tambon = tokens[2];
+                }
+            }
+
+            return {
+                full: txt,
+                houseNo: houseMatch ? houseMatch[1] : '',
+                moo,
+                tambon,
+                amphoe,
+                province,
+                zip
+            };
+        }
+
+        function normalizeTpoIncidentDate(summaryText, fallbackDobOrDate) {
+            const m = String(summaryText || '').match(/เมื่อวันที่\s*(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+            if (m) {
+                const dd = m[1].padStart(2, '0');
+                const mm = m[2].padStart(2, '0');
+                let yy = parseInt(m[3], 10);
+                if (yy < 100) yy += 2500;
+                else if (yy < 2400) yy += 543;
+                return `${dd}/${mm}/${yy}`;
+            }
+            if (fallbackDobOrDate) return fallbackDobOrDate;
+            const now = new Date();
+            return `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear() + 543}`;
+        }
+
+        function parseTpoDobToIsoAndAge(dobStr, summaryText) {
+            let age = '';
+            const ageInSummary = String(summaryText || '').match(/อายุ\s*[:：]?\s*(\d{1,3})\s*ปี/);
+            if (ageInSummary) age = ageInSummary[1];
+
+            let isoDob = '';
+            const clean = String(dobStr || '').trim();
+            const m = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+            if (m) {
+                const d = parseInt(m[1], 10);
+                const mo = parseInt(m[2], 10);
+                let y = parseInt(m[3], 10);
+                if (y > 2400) y -= 543;
+                isoDob = `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                if (!age) {
+                    const today = new Date();
+                    let calc = today.getFullYear() - y;
+                    if ((today.getMonth() + 1) < mo || ((today.getMonth() + 1) === mo && today.getDate() < d)) calc--;
+                    if (calc >= 0 && calc < 150) age = String(calc);
+                }
+            } else if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+                isoDob = clean;
+            }
+            return { isoDob, age };
+        }
+
+        function parseTpoExcelRowToCase(rowObj) {
+            const getCol = (...names) => {
+                for (const key of Object.keys(rowObj)) {
+                    const kNorm = key.replace(/\s+/g, ' ').trim();
+                    for (const target of names) {
+                        if (kNorm === target || kNorm.includes(target)) {
+                            const val = rowObj[key];
+                            if (val !== undefined && val !== null && String(val).trim() !== '') {
+                                return String(val).trim();
+                            }
+                        }
+                    }
+                }
+                return '';
+            };
+
+            const caseNo = getCol('เลขที่รับแจ้ง', 'Case ID', 'caseNo', 'เลขรับแจ้ง').toUpperCase();
+            if (!caseNo) return null;
+
+            const prefix = getCol('คำนำหน้า');
+            const firstName = getCol('ชื่อผู้เสียหาย');
+            const lastName = getCol('นามสกุล');
+            const idCard = getCol('เลขบัตรประชาชน/หนังสือเดินทาง', 'เลขบัตรประชาชน').replace(/\s+/g, '');
+            const rawOccupation = getCol('อาชีพ');
+            const gender = getCol('เพศ');
+            const email = getCol('อีเมล');
+            const phone = getCol('เบอร์โทรศัพท์', 'เบอร์โทร').replace(/[^\d]/g, '');
+            const dobRaw = getCol('วันเกิด');
+            const ageCol = getCol('อายุ').replace(/\D/g, '');
+            const addressCol = getCol('ที่อยู่');
+            const facebook = getCol('Facebook ติดต่อ', 'Facebook');
+            const lineId = getCol('Line ติดต่อ', 'Line');
+            const fatherName = getCol('ชื่อบิดา');
+            const motherName = getCol('ชื่อมารดา');
+            const damageCol = getCol('ความเสียหาย', 'มูลค่าความเสียหาย');
+            const nationality = getCol('สัญชาติ') || (getCol('ประเภทผู้แจ้ง') === 'คนไทย' ? 'ไทย' : '');
+            const reporterType = getCol('ประเภทผู้แจ้ง');
+            const summary = getCol('รายละเอียดโดยย่อ');
+
+            const suspectFirstName = getCol('ชื่อผู้ต้องหา');
+            const suspectLastName = getCol('นามสกุลผู้ต้องหา');
+            const suspectAlias = getCol('ชื่อแผงผู้ต้องหา');
+            const suspectIdCard = getCol('เลขบัตรประชาชนผู้ต้องหา');
+            const suspectDetail = getCol('รายละเอียดผู้ต้องหา');
+            const damageItemsRaw = getCol('รายการความเสียหาย');
+            const suspectContactsRaw = getCol('รายการช่องทางที่ติดต่อผู้ต้องหา');
+
+            const occMatch = summary.match(/อาชีพ\s*[:：]\s*([^\r\n]+)/);
+            const occupation = rawOccupation || (occMatch ? occMatch[1].trim() : '');
+
+            const { isoDob, age: parsedAge } = parseTpoDobToIsoAndAge(dobRaw, summary);
+            const age = ageCol || parsedAge;
+
+            const addrInSummaryMatch = summary.match(/ที่อยู่ที่ติดต่อได้\s*[:：]\s*([^\r\n]+)/);
+            const bestAddrText = addrInSummaryMatch ? addrInSummaryMatch[1].trim() : addressCol;
+            const addrParsed = parseThaiAddressComponents(bestAddrText || addressCol);
+
+            const incidentDate = normalizeTpoIncidentDate(summary);
+            const timeMatch = summary.match(/เวลา\s*([0-9]{1,2}[.:][0-9]{2})\s*น\.?/);
+            const incidentTime = timeMatch ? timeMatch[1].replace('.', ':') : '';
+
+            const sceneMatch = summary.match(/สถานที่\s*ที่เกิดเหตุ\s*[:：]?\s*([^\r\n]+)/);
+            const incidentLocation = sceneMatch ? sceneMatch[1].trim() : '';
+
+            const scamTypeMatch = summary.match(/ลักษณะการหลอกลวง\s*[:：]\s*([^\r\n(]+)/);
+            const rawScamType = scamTypeMatch ? scamTypeMatch[1].trim() : '';
+            const scamBehaviorMatch = summary.match(/\(ผู้แจ้งถูกหลอกลวงอย่างไร\)\s*([^\r\n]+)/);
+            const scamBehavior = scamBehaviorMatch ? scamBehaviorMatch[1].trim() : '';
+            const mappedCaseType = mapTpoFraudTypeToPortalCategory(rawScamType, scamBehavior || summary);
+
+            const bankCaseIdMatches = [...summary.matchAll(/Bank\s*Case\s*ID\s*[:：]\s*([A-Za-z0-9\-_]+)/gi)].map(m => m[1].trim());
+            const bankCaseId = bankCaseIdMatches[0] || '';
+            const bankVerifiedMatch = summary.match(/การยืนยันจากธนาคาร\s*[:：]\s*([^\r\n]+)/);
+            const bankVerified = bankVerifiedMatch ? bankVerifiedMatch[1].trim() : '';
+
+            let victimBank = '';
+            let victimAccountNo = '';
+            let victimAccountName = '';
+            let victimBankBranch = '';
+
+            const sec5Match = summary.match(/5\.1\s+ธนาคาร\s*([^\r\n]+?)\s+เลขที่บัญชี\s*([0-9\-]+)\s+ชื่อบัญชี\s*([^\r\n]+?)(?:\s+สาขาที่เปิดบัญชี\s*([^\r\n]+))?(?:\r?\n|$)/);
+            if (sec5Match) {
+                victimBank = sec5Match[1].trim();
+                victimAccountNo = sec5Match[2].replace(/\D/g, '');
+                victimAccountName = sec5Match[3].trim();
+                victimBankBranch = (sec5Match[4] || '').trim();
+            }
+
+            const suspectAccMap = new Map();
+            const upsertSuspectAcc = (bank, accNo, accName, amt) => {
+                const cleanNo = String(accNo || '').replace(/[^\dA-Za-z]/g, '');
+                const key = cleanNo || `${bank}_${accName}`;
+                if (!key) return;
+                const existing = suspectAccMap.get(key);
+                if (existing) {
+                    if (bank && bank.length > (existing.bank || '').length) existing.bank = bank;
+                    if (accName && accName.length > (existing.name || '').length) existing.name = accName;
+                    if (amt && !existing.amount) existing.amount = amt;
+                } else {
+                    suspectAccMap.set(key, {
+                        bank: (bank || '').trim(),
+                        no: cleanNo || String(accNo || '').trim(),
+                        name: (accName || '').trim(),
+                        amount: amt || 0
+                    });
+                }
+            };
+
+            const sec6Regex = /6\.\d+\s+บัญชีธนาคาร\s*([^\r\n]+?)\s+เลขที่บัญชี\s*([0-9A-Za-z\-]+)\s+ชื่อบัญชี\s*([^\r\n(]+?)(?:\(\s*จำนวนเงิน\s*([0-9,.\s]+)\s*(?:บาท)?\s*\))?(?:\r?\n|$)/g;
+            for (const m of summary.matchAll(sec6Regex)) {
+                const amtNum = m[4] ? parseFloat(m[4].replace(/,/g, '').trim()) || 0 : 0;
+                upsertSuspectAcc(`ธนาคาร${m[1].trim().replace(/^ธนาคาร/, '')}`, m[2].trim(), m[3].trim(), amtNum);
+            }
+
+            if (damageItemsRaw) {
+                const victimPairs = damageItemsRaw.matchAll(/\(ธนาคาร\s*ผู้เสียหาย\)\s*([^:()|]+?)\s*:\s*([0-9\-]+)\s*([^|()]+)/g);
+                for (const vm of victimPairs) {
+                    if (!victimBank || vm[1].trim().length > victimBank.length) victimBank = vm[1].trim();
+                    if (!victimAccountNo) victimAccountNo = vm[2].replace(/\D/g, '');
+                    if (!victimAccountName) victimAccountName = vm[3].trim();
+                }
+
+                const suspectPairs = damageItemsRaw.matchAll(/\(ธนาคาร\s*คนร้าย\)\s*([^:()|]+?)\s*:\s*([0-9A-Za-z\-]+)\s*([^|()]+)/g);
+                for (const sm of suspectPairs) {
+                    upsertSuspectAcc(sm[1].trim(), sm[2].trim(), sm[3].trim(), 0);
+                }
+            }
+
+            let totalDamage = parseFloat(String(damageCol || '').replace(/,/g, '')) || 0;
+            if (!totalDamage) {
+                const dmgInSum = summary.match(/มูลค่าความเสียหายรวมโดยประมาณ\s*[:：]\s*([0-9,.]+)/);
+                if (dmgInSum) totalDamage = parseFloat(dmgInSum[1].replace(/,/g, '')) || 0;
+            }
+
+            const suspectAccountsList = Array.from(suspectAccMap.values());
+            const formattedAccounts = suspectAccountsList.length > 0
+                ? suspectAccountsList.map(a => `${a.bank || 'ธนาคาร'}: ${a.no} (${a.name || 'ไม่ระบุชื่อ'})`)
+                : ['ไม่มีข้อมูลบัญชี'];
+
+            const transferRecords = suspectAccountsList.map((a, idx) => ({
+                transferDate: incidentDate,
+                transferTime: incidentTime,
+                fromBank: victimBank,
+                fromAccountNo: victimAccountNo,
+                fromAccountName: victimAccountName || `${firstName} ${lastName}`.trim(),
+                toBank: a.bank,
+                toAccountNo: a.no,
+                toAccountName: a.name,
+                amount: a.amount || (suspectAccountsList.length === 1 ? totalDamage : 0),
+                bankCaseId: bankCaseIdMatches[idx] || bankCaseId
+            }));
+
+            const suspectContacts = [];
+            if (suspectContactsRaw) {
+                for (const cm of suspectContactsRaw.matchAll(/\(([^)]+)\)/g)) {
+                    const item = cm[1].trim();
+                    if (item) suspectContacts.push(item);
+                }
+                if (suspectContacts.length === 0 && suspectContactsRaw.trim()) {
+                    suspectContacts.push(suspectContactsRaw.trim());
+                }
+            }
+
+            const fullVictimName = `${prefix}${firstName} ${lastName}`.replace(/\s+/g, ' ').trim();
+            const victimDisplay = [fullVictimName, phone].filter(Boolean).join(' ');
+
+            return {
+                caseNo,
+                date: incidentDate,
+                incidentTime,
+                incidentLocation,
+                victim: victimDisplay || 'ไม่ระบุชื่อผู้เสียหาย',
+                type: mappedCaseType,
+                rawScamType,
+                scamBehavior,
+                amount: totalDamage,
+                accounts: formattedAccounts,
+                suspectAccountsParsed: suspectAccountsList,
+                suspectContacts,
+                suspectInfo: {
+                    firstName: suspectFirstName,
+                    lastName: suspectLastName,
+                    alias: suspectAlias,
+                    idCard: suspectIdCard,
+                    detail: suspectDetail
+                },
+                victimProfile: {
+                    prefix,
+                    firstName,
+                    lastName,
+                    idCard,
+                    birthDate: isoDob,
+                    birthDateRaw: dobRaw,
+                    age,
+                    gender,
+                    occupation,
+                    address: addrParsed.full,
+                    houseNo: addrParsed.houseNo,
+                    moo: addrParsed.moo,
+                    tambon: addrParsed.tambon,
+                    amphoe: addrParsed.amphoe,
+                    province: addrParsed.province,
+                    zip: addrParsed.zip,
+                    phone,
+                    email,
+                    nationality: nationality || 'ไทย',
+                    reporterType: reporterType || 'คนไทย',
+                    facebook,
+                    lineId,
+                    fatherName,
+                    motherName,
+                    victimBank,
+                    victimAccountNo,
+                    victimAccountName,
+                    victimBankBranch
+                },
+                freezeInfo: {
+                    isReported1441: Boolean(bankCaseId || summary.includes('Bank Case ID')),
+                    bankCaseId,
+                    bankCaseIds: bankCaseIdMatches,
+                    bankVerified,
+                    reportDateTime: ''
+                },
+                transferRecords,
+                caseSummary: summary,
+                narrative: summary,
+                importedFromExcel: true,
+                importedAt: new Date().toISOString()
+            };
+        }
+
+        async function processCasesExcelFile(file) {
+            const fnEl = document.getElementById('excelImportFileName');
+            if (fnEl) fnEl.textContent = `⏳ กำลังอ่านไฟล์: ${file.name} (${(file.size / 1024).toFixed(1)} KB)...`;
+
+            try {
+                const ext = (file.name.split('.').pop() || '').toLowerCase();
+                let matrix = [];
+
+                if (ext === 'csv' || ext === 'txt') {
+                    const buf = await file.arrayBuffer();
+                    let text = new TextDecoder('utf-8').decode(buf);
+                    if ((text.match(/\uFFFD/g) || []).length > 3) {
+                        try {
+                            text = new TextDecoder('windows-874').decode(buf);
+                        } catch (_) {}
+                    }
+                    matrix = parseRfc4180Csv(text);
+                } else {
+                    const buf = await file.arrayBuffer();
+                    if (typeof XLSX !== 'undefined') {
+                        const wb = XLSX.read(buf, { type: 'array', cellDates: false });
+                        const firstSheetName = wb.SheetNames[0];
+                        const ws = wb.Sheets[firstSheetName];
+                        matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
+                    } else if (ext === 'xlsx') {
+                        matrix = await parseXlsxViaJSZip(buf);
+                    } else {
+                        throw new Error('กรุณาเชื่อมต่ออินเทอร์เน็ตเพื่ออ่านไฟล์ .xls หรือบันทึกไฟล์เป็น .xlsx / .csv');
+                    }
+                }
+
+                if (!Array.isArray(matrix) || matrix.length < 2) {
+                    throw new Error('ไม่พบแถวข้อมูลคดีในไฟล์ (ต้องมีหัวตารางอย่างน้อย 1 แถว และข้อมูลอย่างน้อย 1 แถว)');
+                }
+
+                let headerIdx = 0;
+                for (let i = 0; i < Math.min(matrix.length, 10); i++) {
+                    const joined = matrix[i].map(c => String(c || '')).join(' ');
+                    if (joined.includes('เลขที่รับแจ้ง') || joined.includes('Case ID') || joined.includes('ชื่อผู้เสียหาย')) {
+                        headerIdx = i;
+                        break;
+                    }
+                }
+
+                const headers = matrix[headerIdx].map(h => String(h || '').trim());
+                const parsed = [];
+                for (let r = headerIdx + 1; r < matrix.length; r++) {
+                    const cells = matrix[r];
+                    if (!cells || !cells.some(c => String(c || '').trim() !== '')) continue;
+                    const rowObj = {};
+                    headers.forEach((h, idx) => {
+                        if (h) rowObj[h] = cells[idx] !== undefined ? String(cells[idx]) : '';
+                    });
+                    const c = parseTpoExcelRowToCase(rowObj);
+                    if (c) parsed.push(c);
+                }
+
+                if (parsed.length === 0) {
+                    throw new Error('ไม่พบคอลัมน์ "เลขที่รับแจ้ง" หรือข้อมูลคดีที่ถูกต้องในไฟล์นี้');
+                }
+
+                _excelImportParsedCases = parsed;
+                if (fnEl) fnEl.innerHTML = `✅ โหลดไฟล์สำเร็จ: <strong class="text-emerald-500">${escapeHtml(file.name)}</strong> (พบ ${parsed.length} คดี)`;
+                renderExcelImportPreviewTable();
+                toast(`📑 อ่านข้อมูลจากไฟล์ ${file.name} สำเร็จ (${parsed.length} คดี)`);
+            } catch (err) {
+                console.error('[EXCEL IMPORT ERROR]', err);
+                if (fnEl) fnEl.innerHTML = `<span class="text-rose-500 font-bold">❌ อ่านไฟล์ไม่สำเร็จ: ${escapeHtml(err.message)}</span>`;
+                toast('❌ ไม่สามารถอ่านไฟล์ได้: ' + err.message);
+            }
+        }
+
+        function renderExcelImportPreviewTable() {
+            const existingSet = new Set((mockCases || []).map(c => String(c.caseNo || '').trim().toUpperCase()));
+            let newCount = 0;
+            let dupCount = 0;
+            let totalDamage = 0;
+
+            const tbody = document.getElementById('excelImportPreviewBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = _excelImportParsedCases.map((item, idx) => {
+                const isDup = existingSet.has(item.caseNo);
+                if (isDup) dupCount++; else newCount++;
+                totalDamage += Number(item.amount) || 0;
+
+                const vp = item.victimProfile || {};
+                const bankIdBadge = item.freezeInfo?.bankCaseId
+                    ? `<div class="text-[10px] font-mono text-sky-500 mt-0.5">Bank Case: ${escapeHtml(item.freezeInfo.bankCaseId)}</div>`
+                    : '';
+                const contactsBadge = (item.suspectContacts || []).length
+                    ? `<div class="text-[10px] text-amber-500 mt-0.5 truncate max-w-[220px]" title="${escapeHtml(item.suspectContacts.join(', '))}">📞 ${escapeHtml(item.suspectContacts.join(', '))}</div>`
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                        <td class="p-2.5 text-center align-top">
+                            <input type="checkbox" class="imp-case-chk w-4 h-4 rounded text-emerald-600" data-idx="${idx}" checked>
+                        </td>
+                        <td class="p-2.5 align-top">
+                            <div class="font-mono font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                                <span>${escapeHtml(item.caseNo)}</span>
+                                ${isDup ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[9px] font-sans">ซ้ำ</span>' : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 text-[9px] font-sans">ใหม่</span>'}
+                            </div>
+                            <div class="text-[11px] text-slate-500">${escapeHtml(item.date)} ${item.incidentTime ? escapeHtml(item.incidentTime) + ' น.' : ''}</div>
+                            ${item.caseSummary ? `<button type="button" onclick="showExcelImportRowDetail(${idx})" class="mt-1 text-[10px] text-sky-500 hover:underline font-semibold">🔎 ดูรายละเอียดโดยย่อ</button>` : ''}
+                        </td>
+                        <td class="p-2.5 align-top">
+                            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(item.victim)}</div>
+                            ${vp.idCard ? `<div class="text-[10px] font-mono text-slate-500">บัตร ปชช.: ${escapeHtml(vp.idCard)} ${vp.age ? `(อายุ ${escapeHtml(vp.age)} ปี)` : ''}</div>` : ''}
+                            ${vp.occupation ? `<div class="text-[10px] text-slate-500">อาชีพ: ${escapeHtml(vp.occupation)}</div>` : ''}
+                        </td>
+                        <td class="p-2.5 align-top max-w-[230px]">
+                            <div class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(item.type)}</div>
+                            ${item.scamBehavior ? `<div class="text-[10px] text-slate-500 line-clamp-2 mt-0.5" title="${escapeHtml(item.scamBehavior)}">${escapeHtml(item.scamBehavior)}</div>` : ''}
+                            ${contactsBadge}
+                        </td>
+                        <td class="p-2.5 align-top text-right font-mono font-bold text-rose-500 whitespace-nowrap">
+                            ${(Number(item.amount) || 0).toLocaleString()} ฿
+                        </td>
+                        <td class="p-2.5 align-top">
+                            ${(item.accounts || []).map(a => `<div class="text-[11px] text-slate-700 dark:text-slate-300">${escapeHtml(a)}</div>`).join('')}
+                            ${bankIdBadge}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('impStatTotal').textContent = _excelImportParsedCases.length;
+            document.getElementById('impStatNew').textContent = newCount;
+            document.getElementById('impStatDup').textContent = dupCount;
+            document.getElementById('impStatDamage').textContent = totalDamage.toLocaleString();
+            document.getElementById('excelImportStatsBar')?.classList.remove('hidden');
+            document.getElementById('excelImportPreviewWrap')?.classList.remove('hidden');
+            const btn = document.getElementById('btnConfirmExcelImport');
+            if (btn) btn.disabled = _excelImportParsedCases.length === 0;
+        }
+
+        function showExcelImportRowDetail(idx) {
+            const item = _excelImportParsedCases[idx];
+            if (!item) return;
+            const box = document.getElementById('excelImportRowDetailBox');
+            const title = document.getElementById('excelImportRowDetailTitle');
+            const text = document.getElementById('excelImportRowDetailText');
+            if (title) title.textContent = `รายละเอียดคดี ${item.caseNo} — ${item.victim}`;
+            if (text) text.textContent = item.caseSummary || '(ไม่มีรายละเอียดโดยย่อ)';
+            if (box) box.classList.remove('hidden');
+        }
+
+        function toggleAllExcelImportRows(checked) {
+            document.querySelectorAll('.imp-case-chk').forEach(chk => { chk.checked = !!checked; });
+        }
+
+        async function confirmImportCasesFromExcel() {
+            const selectedIndices = [];
+            document.querySelectorAll('.imp-case-chk:checked').forEach(chk => {
+                selectedIndices.push(parseInt(chk.getAttribute('data-idx'), 10));
+            });
+            if (selectedIndices.length === 0) {
+                toast('⚠️ กรุณาเลือกอย่างน้อย 1 คดีก่อนกดนำเข้า');
+                return;
+            }
+
+            const defInv = document.getElementById('impDefaultInvestigator')?.value || (currentAuthUser?.rank_name || '');
+            const defDet = document.getElementById('impDefaultDetective')?.value || (currentAuthUser?.rank_name || '');
+            const defStatus = document.getElementById('impDefaultStatus')?.value || 'พบพงส.';
+            const dupMode = document.getElementById('impDuplicateMode')?.value || 'merge';
+
+            const btn = document.getElementById('btnConfirmExcelImport');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳</span> <span>กำลังนำเข้าและซิงก์ข้อมูล...</span>';
+            }
+
+            let added = 0;
+            let updated = 0;
+            let skipped = 0;
+            const toSync = [];
+
+            for (const idx of selectedIndices) {
+                const parsed = _excelImportParsedCases[idx];
+                if (!parsed) continue;
+                const existingIdx = mockCases.findIndex(c => String(c.caseNo || '').trim().toUpperCase() === parsed.caseNo);
+
+                if (existingIdx !== -1) {
+                    if (dupMode === 'skip') {
+                        skipped++;
+                        continue;
+                    }
+                    const prev = mockCases[existingIdx];
+                    const merged = {
+                        ...prev,
+                        date: parsed.date || prev.date,
+                        victim: parsed.victim || prev.victim,
+                        type: parsed.type || prev.type,
+                        amount: parsed.amount || prev.amount,
+                        accounts: (parsed.accounts && parsed.accounts[0] !== 'ไม่มีข้อมูลบัญชี') ? parsed.accounts : prev.accounts,
+                        victimProfile: { ...(prev.victimProfile || {}), ...(parsed.victimProfile || {}) },
+                        freezeInfo: { ...(prev.freezeInfo || {}), ...(parsed.freezeInfo || {}) },
+                        transferRecords: (parsed.transferRecords && parsed.transferRecords.length > 0) ? parsed.transferRecords : (prev.transferRecords || []),
+                        suspectContacts: (parsed.suspectContacts && parsed.suspectContacts.length > 0) ? parsed.suspectContacts : (prev.suspectContacts || []),
+                        suspectInfo: parsed.suspectInfo || prev.suspectInfo,
+                        caseSummary: parsed.caseSummary || prev.caseSummary,
+                        narrative: parsed.narrative || prev.narrative,
+                        incidentTime: parsed.incidentTime || prev.incidentTime,
+                        incidentLocation: parsed.incidentLocation || prev.incidentLocation,
+                        investigator: prev.investigator || defInv,
+                        detective: prev.detective || defDet
+                    };
+                    mockCases[existingIdx] = merged;
+                    toSync.push(merged);
+                    updated++;
+                } else {
+                    const newCase = {
+                        ...parsed,
+                        id: 'imp_' + Date.now() + '_' + idx,
+                        status: defStatus,
+                        urgency: [],
+                        investigator: defInv,
+                        detective: defDet,
+                        summons1: false,
+                        summons1Date: '',
+                        summons1Pdf: '',
+                        summons2: false,
+                        summons2Date: '',
+                        summons2Pdf: '',
+                        warrant: false,
+                        warrantPdf: '',
+                        caseNumberAssigned: false,
+                        criminalCaseNo: '',
+                        prosecutorSubmitted: false
+                    };
+                    if (typeof unmarkCaseAsDeleted === 'function') unmarkCaseAsDeleted(newCase.caseNo, newCase.id);
+                    mockCases.unshift(newCase);
+                    toSync.push(newCase);
+                    added++;
+                }
+            }
+
+            try { localStorage.setItem('cyber_cases', JSON.stringify(mockCases)); } catch (_) {}
+
+            if (typeof syncCaseToSupabaseZeroKnowledge === 'function') {
+                for (const item of toSync) {
+                    try { await syncCaseToSupabaseZeroKnowledge(item); } catch (_) {}
+                }
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>✅</span> <span>ยืนยันนำเข้าคดีที่เลือก</span>';
+            }
+
+            closeModal('importCasesExcelModal');
+            if (typeof populateCaseInvestigatorFilter === 'function') populateCaseInvestigatorFilter(true);
+            renderCases();
+            toast(`✅ นำเข้าคดีสำเร็จ: เพิ่มใหม่ ${added} คดี${updated ? `, อัปเดต ${updated} คดี` : ''}${skipped ? `, ข้ามซ้ำ ${skipped} คดี` : ''}`);
+        }
+
+        function downloadSampleCasesCsvTemplate() {
+            const headers = [
+                'เลขที่รับแจ้ง','คำนำหน้า','ชื่อผู้เสียหาย','นามสกุล','เลขบัตรประชาชน/หนังสือเดินทาง','อาชีพ','เพศ','อีเมล','เบอร์โทรศัพท์','วันเกิด','อายุ','ที่อยู่','Facebook ติดต่อ','Line ติดต่อ','ชื่อบิดา','ชื่อมารดา','ความเสียหาย','สัญชาติ','ประเภทผู้แจ้ง','รายละเอียดโดยย่อ','ชื่อผู้ต้องหา','นามสกุลผู้ต้องหา','ชื่อแผงผู้ต้องหา','เลขบัตรประชาชนผู้ต้องหา','รายละเอียดผู้ต้องหา','รายการความเสียหาย','รายการช่องทางที่ติดต่อผู้ต้องหา'
+            ];
+            const sampleSummary = 'รายละเอียดทางคดี\n1. ข้อมูลผู้แจ้ง\n- อาชีพ: พนักงานเอกชน\n2. รายละเอียดเหตุการณ์\n- เมื่อวันที่ 06/12/69 เวลา 11.24 น.\n- ลักษณะการหลอกลวง : คดีหลอกลวงด้านสินค้าและบริการ (ผู้แจ้งถูกหลอกลวงอย่างไร) หลอกขายสินค้าออนไลน์\n5.1 ธนาคาร กรุงเทพ เลขที่บัญชี 0877494518 ชื่อบัญชี ตัวอย่าง ผู้เสียหาย\n- Bank Case ID : 25691206BBL00039\n6.1 บัญชีธนาคาร เพื่อการเกษตรและสหกรณ์ เลขที่บัญชี 015562957789 ชื่อบัญชี ตัวอย่าง บัญชีม้า (จำนวนเงิน 7,998 )';
+            const row = [
+                'T6912060001','นางสาว','ตัวอย่าง','ผู้เสียหาย','1100400123456','พนักงานเอกชน','หญิง','','0812345678','01/12/1990','36','20 ม.11 ต.บางพลีใหญ่ อ.บางพลี จ.สมุทรปราการ 10540','','','','','7998','ไทย','คนไทย',sampleSummary,'','','','','','((ธนาคาร ผู้เสียหาย)ธนาคารกรุงเทพ จำกัด (มหาชน): 0877494518 ตัวอย่าง ผู้เสียหาย|(ธนาคาร คนร้าย)ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร: 015562957789 ตัวอย่าง บัญชีม้า )','(โทรศัพท์ : 0864887440),(Line : scammer_id)'
+            ];
+            const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const csvContent = '\uFEFF' + headers.map(escCsv).join(',') + '\r\n' + row.map(escCsv).join(',') + '\r\n';
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ตัวอย่างไฟล์นำเข้าคดี_TPO_สภ_บางพลี.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
         }
 
         function updateModalProsecutorLabel() {
