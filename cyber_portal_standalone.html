@@ -3217,7 +3217,7 @@
                                 <label class="block font-bold text-slate-300 mb-1">อีเมลผู้ใช้งาน (ที่สมัครใน Supabase Authentication)</label>
                                 <div class="relative">
                                     <span class="absolute left-3 top-3 text-slate-500">👮</span>
-                                    <input type="text" id="loginUsernameInput" required placeholder="กรอกอีเมล เช่น th.thaikamol@police.go.th" class="w-full pl-9 pr-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <input type="text" id="loginUsernameInput" required placeholder="กรอกอีเมลที่ลงทะเบียน เช่น officer@police.go.th" class="w-full pl-9 pr-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 </div>
                             </div>
 
@@ -3505,17 +3505,17 @@
                             
                             <div>
                                 <label class="block font-bold text-amber-300 mb-1">ยศ - ชื่อ - นามสกุลจริง <span class="text-rose-400">* (กรอกชื่อจริงที่จะแสดงในระบบ)</span></label>
-                                <input type="text" id="editRankName" required placeholder="เช่น ว่าที่ ร.ต.ต. ธนกฤต ไทยกมล หรือ ร.ต.อ. สมชาย ใจดี" class="w-full p-2.5 bg-slate-950 border-2 border-amber-500/60 rounded-xl text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <input type="text" id="editRankName" required placeholder="เช่น ร.ต.อ. สมชาย ใจดี" class="w-full p-2.5 bg-slate-950 border-2 border-amber-500/60 rounded-xl text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block font-bold text-slate-300 mb-1">รหัสประจำตัวตำรวจ (ถ้ามี)</label>
-                                    <input type="text" id="editBadgeNo" placeholder="เช่น 10000 (เว้นว่างได้)" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <input type="text" id="editBadgeNo" placeholder="เช่น 20001 (เว้นว่างได้)" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 </div>
                                 <div>
                                     <label class="block font-bold text-slate-300 mb-1">ชื่อผู้ใช้งาน (Username)</label>
-                                    <input type="text" id="editUsername" placeholder="เช่น th.thaikamol" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <input type="text" id="editUsername" placeholder="เช่น somchai.j" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 </div>
                             </div>
 
@@ -3636,12 +3636,12 @@
                                     <input type="password" id="zkMasterKeyInput" value="" oninput="updateZkFingerprintDisplay()" autocomplete="off" placeholder="ตั้งหรือกรอก Station Master Key ของสถานี (อย่างน้อย 12 ตัวอักษร ไม่ส่งขึ้น Cloud)" class="flex-1 p-2 bg-slate-900 border border-slate-700 rounded-xl text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
                                     <button type="button" onclick="toggleZkMasterKeyVisibility()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">👁️ แสดง/ซ่อน</button>
                                 </div>
-                                <label class="inline-flex items-center gap-2 text-[10px] text-slate-400 cursor-pointer pt-0.5">
-                                    <input type="checkbox" id="zkRememberMasterKeyChk" class="rounded text-amber-500">
-                                    <span>จำ Master Key บนเบราว์เซอร์เครื่องนี้ (หากไม่ติ๊ก จะเก็บเฉพาะใน Session ปัจจุบันและล้างเมื่อปิดแท็บ — แนะนำสำหรับเครื่องที่ใช้ร่วมกัน)</span>
-                                </label>
+                                <div class="inline-flex items-center gap-2 text-[10px] text-emerald-400/90 pt-0.5">
+                                    <span>🛡️</span>
+                                    <span>โหมดความปลอดภัยสูงสุด (RAM-Only): Master Key จะเก็บเฉพาะในหน่วยความจำของแท็บปัจจุบัน ไม่บันทึกลง <code>localStorage</code>/<code>sessionStorage</code> และล้างอัตโนมัติเมื่อออกจากระบบหรือปิดแท็บ</span>
+                                </div>
                                 <div class="text-[10px] text-slate-500">
-                                    กุญแจนี้ใช้แปลงผ่าน PBKDF2-SHA256 (100,000 รอบ) ในเบราว์เซอร์ด้วย <code>window.crypto.subtle</code> และจะไม่ถูกส่งไปยัง Supabase เด็ดขาด
+                                    กุญแจนี้ใช้แปลงผ่าน PBKDF2-SHA256 (100,000 รอบ) + HKDF-SHA256 สุ่ม Salt 128-bit ใหม่ทุกรายการด้วย <code>window.crypto.subtle</code> และจะไม่ถูกส่งไปยัง Supabase เด็ดขาด
                                 </div>
                             </div>
 
@@ -9147,9 +9147,7 @@
             if (u.isAdmin === true) return true;
             const role = String(u.role || '').toLowerCase();
             const pos = String(u.position || '');
-            const uname = String(u.username || '').toLowerCase();
             if (role === 'admin' || role.includes('admin') || pos.includes('ผกก')) return true;
-            if (uname === 'thanakrit') return true;
             return false;
         }
 
@@ -15144,79 +15142,8 @@ ${currentDocPrintHtml}
         let currentAuthUser = null;
         let loadedAuditLogs = [];
 
-        // รายชื่อบัญชีตั้งต้นภายในระบบ (ไม่เก็บรหัสผ่าน Plaintext ใน Client Source Code)
-        const DEFAULT_CLIENT_POLICE_USERS = [
-            {
-                id: 1,
-                username: 'thanakrit',
-                badge_no: '10000',
-                rank_name: 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล',
-                position: 'รอง สว.(สส.) สภ.บางพลี (Admin)',
-                department: 'ฝ่ายสืบสวน',
-                role: 'admin',
-                status: 'active'
-            },
-            {
-                id: 2,
-                username: 'admin_bangphli',
-                badge_no: '10001',
-                rank_name: 'พ.ต.อ.ไพโรจน์ เพ็ชรพลอย',
-                position: 'ผกก.สภ.บางพลี',
-                department: 'ฝ่ายบริหารและอำนวยการ',
-                role: 'admin',
-                status: 'active'
-            },
-            {
-                id: 3,
-                username: 'investigator1',
-                badge_no: '20001',
-                rank_name: 'พ.ต.ท.ชิดชนก นพเจริญพงษ์',
-                position: 'รอง ผกก.สส.สภ.บางพลี',
-                department: 'ฝ่ายสืบสวน',
-                role: 'detective',
-                status: 'active'
-            },
-            {
-                id: 4,
-                username: 'investigator2',
-                badge_no: '20002',
-                rank_name: 'ร.ต.อ.วิโรจน์ แสงสว่าง',
-                position: 'รอง สว.สส.สภ.บางพลี',
-                department: 'ฝ่ายสืบสวน (ชุดปฏิบัติการ 1)',
-                role: 'detective',
-                status: 'active'
-            },
-            {
-                id: 5,
-                username: 'inquiry1',
-                badge_no: '30001',
-                rank_name: 'พ.ต.ท.ประเสริฐ กุลบุตร',
-                position: 'รอง ผกก.(สอบสวน) สภ.บางพลี',
-                department: 'งานสอบสวน',
-                role: 'inquiry',
-                status: 'active'
-            },
-            {
-                id: 6,
-                username: 'clerk1',
-                badge_no: '40001',
-                rank_name: 'ส.ต.อ.สมชาย มั่นคง',
-                position: 'ผบ.หมู่ (ป.) สภ.บางพลี',
-                department: 'งานสารบรรณ / ส่งหมาย',
-                role: 'clerk',
-                status: 'active'
-            },
-            {
-                id: 7,
-                username: 'theeradej',
-                badge_no: '30002',
-                rank_name: 'พ.ต.ต.ธีรเดช สุขเกษม',
-                position: 'สารวัตร (สอบสวน) สภ.บางพลี',
-                department: 'งานสอบสวน',
-                role: 'inquiry',
-                status: 'active'
-            }
-        ];
+        // ไม่ฝังรายชื่อบัญชีผู้ใช้งานหรือรหัสผ่านเริ่มต้นใน Client Source Code (ดึงข้อมูลจริงจาก Supabase Auth / public.users เท่านั้น)
+        const DEFAULT_CLIENT_POLICE_USERS = [];
 
         // =========================================================================
         // PBKDF2-SHA512 (100,000 ROUNDS) PASSWORD HASHING (WEB CRYPTO API)
@@ -15255,112 +15182,19 @@ ${currentDocPrintHtml}
             return { hash: hashHex, salt: saltHex };
         }
 
-        // =========================================================================
-        // AUTO-SYNC LOCAL USERS TO SUPABASE public.users TABLE
-        // =========================================================================
-        let isSyncingUsersToSupabase = false;
-        async function autoSyncLocalUsersToSupabase() {
-            if (isSyncingUsersToSupabase) return { synced: 0 };
-            isSyncingUsersToSupabase = true;
-            try {
-                const supabase = getActiveSupabaseClient();
-                if (!supabase) return { synced: 0 };
-
-                // 1. ดึงรายชื่อผู้ใช้งานทั้งหมดจาก Supabase users
-                const { data: remoteUsers, error } = await supabase
-                    .from('users')
-                    .select('username, badge_no');
-
-                if (error) {
-                    console.warn('[SUPABASE USERS SYNC] Unable to fetch remote users:', error);
-                    return { synced: 0, error: error.message };
-                }
-
-                const remoteUsernames = new Set((remoteUsers || []).map(u => (u.username || '').toLowerCase().trim()));
-                const remoteBadges = new Set((remoteUsers || []).map(u => String(u.badge_no || '').trim()));
-
-                // 2. รวบรวมผู้ใช้งานจาก LocalStorage
-                const localUsers = getLocalUsersStore();
-                let syncedCount = 0;
-
-                for (const u of localUsers) {
-                    const uName = (u.username || '').toLowerCase().trim();
-                    const badge = String(u.badge_no || '').trim();
-                    if (remoteUsernames.has(uName) || (badge && remoteBadges.has(badge))) {
-                        continue; // มีใน Supabase อยู่แล้ว ข้าม
-                    }
-
-                    // สร้างรหัสผ่านเฉพาะเมื่อผู้ใช้กำหนดมาชัดเจนเท่านั้น (ห้ามใช้ Hardcoded Default Password)
-                    if (!u.pass || String(u.pass).trim().length < 6) {
-                        continue;
-                    }
-                    const { hash, salt } = await hashPasswordPBKDF2_SHA512(String(u.pass).trim());
-
-                    let rank = u.rank || '';
-                    let fullName = u.full_name || u.rank_name || u.username;
-                    if (!rank && u.rank_name) {
-                        const rankPrefixes = ['ว่าที่ ร.ต.ต.', 'ร.ต.ต.', 'ร.ต.ท.', 'ร.ต.อ.', 'พ.ต.ต.', 'พ.ต.ท.', 'พ.ต.อ.', 'พล.ต.ต.', 'ส.ต.ต.', 'ส.ต.ท.', 'ส.ต.อ.', 'จ.ส.ต.', 'ด.ต.'];
-                        for (const r of rankPrefixes) {
-                            if (u.rank_name.startsWith(r)) {
-                                rank = r;
-                                break;
-                            }
-                        }
-                    }
-
-                    const payload = {
-                        username: u.username,
-                        password_hash: hash,
-                        salt: salt,
-                        full_name: fullName,
-                        rank: rank || 'ร.ต.ต.',
-                        badge_no: badge || String(u.id || Date.now()),
-                        role: u.role || 'detective'
-                    };
-
-                    const { error: insErr } = await supabase.from('users').insert([payload]);
-                    if (!insErr) {
-                        syncedCount++;
-                        remoteUsernames.add(uName);
-                        if (badge) remoteBadges.add(badge);
-                    } else {
-                        console.warn('[SUPABASE USERS SYNC] Failed inserting user ' + u.username, insErr);
-                    }
-                }
-
-                if (syncedCount > 0) {
-                    console.log(`[SUPABASE USERS SYNC] Auto-synced ${syncedCount} users to Supabase public.users`);
-                    if (typeof appendLocalAuditLog === 'function' && currentAuthUser) {
-                        appendLocalAuditLog(currentAuthUser, 'SYNC_USERS_SUPABASE', 'AUTH', 'ALL', `Auto-sync บัญชีผู้ใช้งานขึ้น Supabase สำเร็จ ${syncedCount} นาย`);
-                    }
-                }
-                return { synced: syncedCount };
-            } catch (e) {
-                console.error('[SUPABASE USERS SYNC ERROR]', e);
-                return { error: e.message };
-            } finally {
-                isSyncingUsersToSupabase = false;
-            }
-        }
+        // ตัดฟังก์ชัน Client-side auto-sync ที่เคยเขียนลง public.users ออกทั้งหมด (การสร้างบัญชีให้ทำผ่าน Supabase Authentication -> Users เท่านั้น)
 
         function getLocalUsersStore() {
             try {
                 const raw = localStorage.getItem('cyber_police_users_store_v2');
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        if (!parsed.some(u => u.username === 'thanakrit')) {
-                            parsed.unshift(DEFAULT_CLIENT_POLICE_USERS[0]);
-                            localStorage.setItem('cyber_police_users_store_v2', JSON.stringify(parsed));
-                        }
+                    if (Array.isArray(parsed)) {
                         return parsed;
                     }
                 }
             } catch (_) {}
-            try {
-                localStorage.setItem('cyber_police_users_store_v2', JSON.stringify(DEFAULT_CLIENT_POLICE_USERS));
-            } catch (_) {}
-            return [...DEFAULT_CLIENT_POLICE_USERS];
+            return [];
         }
 
         function saveLocalUsersStore(users) {
@@ -15398,9 +15232,9 @@ ${currentDocPrintHtml}
             logs.unshift({
                 id: Date.now(),
                 timestamp: new Date().toISOString(),
-                user_badge: user?.badge_no || '10000',
+                user_badge: user?.badge_no || 'OFFICER',
                 user_name: user?.rank_name || 'เจ้าหน้าที่ สภ.บางพลี',
-                user_role: user?.role || 'admin',
+                user_role: user?.role || 'officer',
                 action: action || 'CLIENT_ACTION',
                 target_type: targetType || 'GENERAL',
                 target_id: String(targetId || '-'),
@@ -15830,12 +15664,21 @@ ${currentDocPrintHtml}
                 }
             };
 
-            const warnWeakDefaultPasswordIfUsed = () => {
-                if (password === 'Police@2569') {
-                    setTimeout(() => {
-                        toast('⚠️ คำแนะนำความปลอดภัย: กรุณาเปลี่ยนรหัสผ่านเริ่มต้นของคุณในเมนู "จัดการบัญชีผู้ใช้" ทันที');
-                    }, 1200);
-                }
+            const warnWeakDefaultPasswordIfUsed = async () => {
+                try {
+                    const cryptoObj = (typeof window !== 'undefined' && window.crypto && window.crypto.subtle) ? window.crypto.subtle : null;
+                    let isWeakLegacyPwd = false;
+                    if (cryptoObj) {
+                        const buf = await cryptoObj.digest('SHA-256', new TextEncoder().encode(`PWD-BLOCKLIST-V1:${password}`));
+                        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                        isWeakLegacyPwd = (hex === '65cd1fae7f3831826c3d7a4efbe8203e0e1a84ebba3dcd9ed492d47894d97406');
+                    }
+                    if (isWeakLegacyPwd || password.length < 10) {
+                        setTimeout(() => {
+                            toast('⚠️ คำแนะนำความปลอดภัย: กรุณาเปลี่ยนรหัสผ่านให้มีความยาวอย่างน้อย 10 ตัวอักษรและไม่ใช้รหัสผ่านเริ่มต้น');
+                        }, 1200);
+                    }
+                } catch (_) {}
             };
 
             try {
@@ -15847,9 +15690,6 @@ ${currentDocPrintHtml}
                         const emailCandidates = username.includes('@')
                             ? [username]
                             : [`${username}@police.go.th`, `${username}@bangphli.police.local`];
-                        if (username.toLowerCase() === 'thanakrit' || username === '10000') {
-                            emailCandidates.unshift('th.thaikamol@police.go.th');
-                        }
                         let lastAuthError = null;
                         for (const emailCand of emailCandidates) {
                             const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
@@ -15933,8 +15773,8 @@ ${currentDocPrintHtml}
                 }
             } catch (_) {}
             if (typeof ZeroKnowledgeCrypto !== 'undefined' && typeof ZeroKnowledgeCrypto.clearSavedMasterKey === 'function') {
-                // ล้าง key ใน memory/sessionStorage เมื่อออกจากระบบ (ยกเว้นกรณีผู้ใช้บันทึกไว้บนเครื่องสถานีอย่างชัดเจน)
-                try { if (!localStorage.getItem('cyber_zk_station_master_key')) ZeroKnowledgeCrypto.clearSavedMasterKey(); } catch (_) {}
+                // ล้าง Station Master Key ออกจาก RAM เสมอเมื่อออกจากระบบ (ไม่เก็บลง localStorage/sessionStorage)
+                ZeroKnowledgeCrypto.clearSavedMasterKey();
             }
             // PDPA Security: Purge cached plaintext PII / case records from browser storage on logout (shared station PC protection)
             const sensitiveCacheKeys = [
@@ -15999,8 +15839,8 @@ ${currentDocPrintHtml}
             const pwdInput = document.getElementById('lockScreenPasswordInput');
             const errEl = document.getElementById('lockScreenErrorMsg');
 
-            if (nameEl) nameEl.textContent = currentAuthUser?.rank_name || 'ว่าที่ ร.ต.ต.ธนกฤต ไทยกมล';
-            if (roleEl) roleEl.textContent = currentAuthUser?.position || 'รอง สว.(สส.) สภ.บางพลี (Admin)';
+            if (nameEl) nameEl.textContent = currentAuthUser?.rank_name || 'เจ้าหน้าที่ตำรวจ สภ.บางพลี';
+            if (roleEl) roleEl.textContent = currentAuthUser?.position || 'ผู้ใช้งานระบบ สภ.บางพลี';
             if (pwdInput) pwdInput.value = '';
             if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
 
@@ -16072,20 +15912,6 @@ ${currentDocPrintHtml}
                         emailSet.add(`${uname.toLowerCase()}@police.go.th`);
                         emailSet.add(`${uname.toLowerCase()}@bangphli.police.local`);
                     }
-                    // แมปชื่อ/รหัสเจ้าหน้าที่หลักในระบบเผื่อ currentAuthUser เก็บ username เดิมไว้
-                    if (uname.toLowerCase() === 'thanakrit' || uname === '10000' || uRankName.includes('ธนกฤต')) {
-                        emailSet.add('th.thaikamol@police.go.th');
-                        emailSet.add('thanakrit@police.go.th');
-                        emailSet.add('thanakrit@bangphli.police.local');
-                    }
-                    if (uname.toLowerCase() === 'pakong40' || uname === '4001' || uRankName.includes('จิรศักดิ์')) {
-                        emailSet.add('pakong40@police.go.th');
-                        emailSet.add('pakong40@bangphli.police.local');
-                    }
-                    if (uname.toLowerCase() === 'kandit' || uname === '99199' || uRankName.includes('กานดิศ')) {
-                        emailSet.add('kandit@police.go.th');
-                        emailSet.add('kandit@bangphli.police.local');
-                    }
 
                     for (const emailCand of emailSet) {
                         if (!emailCand) continue;
@@ -16124,7 +15950,7 @@ ${currentDocPrintHtml}
                 }
             }
 
-            // 3. Fallback ตรวจสอบกับ RPC Challenge / public.users (PBKDF2-SHA512 100,000 รอบ)
+            // 3. Fallback ตรวจสอบผ่าน Server-Side SECURITY DEFINER RPC เท่านั้น (ห้ามดึง password_hash / salt จากตาราง public.users ลงเบราว์เซอร์เด็ดขาด)
             if (!isPasswordCorrect && uname) {
                 try {
                     const supabase = getActiveSupabaseClient();
@@ -16134,20 +15960,6 @@ ${currentDocPrintHtml}
                             const { hash: computedHash } = await hashPasswordPBKDF2_SHA512(password, ch.salt);
                             const { data: vRes } = await supabase.rpc('verify_officer_login', { p_identifier: uname, p_password_hash: computedHash }).catch(() => ({ data: null }));
                             if (vRes && vRes.success) isPasswordCorrect = true;
-                        }
-                        if (!isPasswordCorrect) {
-                            const { data: supaUsers } = await supabase
-                                .from('users')
-                                .select('password_hash, salt')
-                                .eq('username', uname)
-                                .limit(1);
-
-                            if (supaUsers && supaUsers.length > 0 && supaUsers[0].salt && supaUsers[0].password_hash) {
-                                const { hash: computedHash } = await hashPasswordPBKDF2_SHA512(password, supaUsers[0].salt);
-                                if (computedHash === supaUsers[0].password_hash) {
-                                    isPasswordCorrect = true;
-                                }
-                            }
                         }
                     }
                 } catch (_) {}
@@ -16587,7 +16399,7 @@ ${currentDocPrintHtml}
                 if (supabase) {
                     const supaRes = await supabase
                         .from('users')
-                        .select('id, username, password_hash, salt, full_name, rank, badge_no, role, created_at')
+                        .select('id, username, full_name, rank, badge_no, role, created_at')
                         .order('created_at', { ascending: true });
 
                     const { data: supaUsers, error: sErr } = supaRes;
@@ -17026,7 +16838,7 @@ ${currentDocPrintHtml}
                                 coreUpdate.salt = salt;
                             }
 
-                            const updRes = await supabase.from('users').update(coreUpdate).eq('id', existingRow.id).select();
+                            const updRes = await supabase.from('users').update(coreUpdate).eq('id', existingRow.id).select('id, username, full_name, rank, badge_no, role, created_at');
                             if (updRes.error) {
                                 console.warn('[SUPABASE UPDATE WARN]', updRes.error);
                             }
@@ -17052,7 +16864,7 @@ ${currentDocPrintHtml}
                             if (candidateUuid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(candidateUuid))) {
                                 coreInsert.id = String(candidateUuid);
                             }
-                            const insRes = await supabase.from('users').insert([coreInsert]).select();
+                            const insRes = await supabase.from('users').insert([coreInsert]).select('id, username, full_name, rank, badge_no, role, created_at');
                             if (!insRes.error && Array.isArray(insRes.data) && insRes.data[0]?.id) {
                                 resolvedPublicUserId = insRes.data[0].id;
                             } else if (insRes.error) {
@@ -17200,15 +17012,11 @@ ${currentDocPrintHtml}
             const keyEl = document.getElementById('zkSupabaseAnonKey');
             const stnEl = document.getElementById('zkStationCode');
             const mkEl = document.getElementById('zkMasterKeyInput');
-            const remEl = document.getElementById('zkRememberMasterKeyChk');
 
             if (urlEl) urlEl.value = savedUrl;
             if (keyEl) keyEl.value = savedKey;
             if (stnEl) stnEl.value = savedStation;
             if (mkEl) mkEl.value = savedMasterKey;
-            if (remEl) {
-                try { remEl.checked = Boolean(localStorage.getItem('cyber_zk_station_master_key')); } catch (_) {}
-            }
 
             await updateZkFingerprintDisplay();
         }
@@ -17229,7 +17037,10 @@ ${currentDocPrintHtml}
             }
             try {
                 const fp = await ZeroKnowledgeCrypto.getKeyFingerprint(pass, stn);
-                if (typeof ZeroKnowledgeCrypto.isLegacyDefaultKey === 'function' && ZeroKnowledgeCrypto.isLegacyDefaultKey(pass)) {
+                const isLegacy = typeof ZeroKnowledgeCrypto.isLegacyDefaultKey === 'function'
+                    ? await ZeroKnowledgeCrypto.isLegacyDefaultKey(pass)
+                    : false;
+                if (isLegacy) {
                     badge.textContent = `⚠️ ใช้รหัสผ่านเก่า (${fp}) กรุณาเปลี่ยนใหม่`;
                     badge.className = 'text-rose-400 font-mono font-bold text-[10px] bg-rose-500/15 px-2 py-0.5 rounded border border-rose-500/40';
                 } else {
@@ -17270,7 +17081,6 @@ ${currentDocPrintHtml}
             const anonKey = (document.getElementById('zkSupabaseAnonKey')?.value || DEFAULT_SUPABASE_ANON_KEY).trim();
             const stationCode = (document.getElementById('zkStationCode')?.value || DEFAULT_STATION_CODE).trim();
             const masterKey = (document.getElementById('zkMasterKeyInput')?.value || (typeof ZeroKnowledgeCrypto !== 'undefined' ? ZeroKnowledgeCrypto.getSavedMasterKey() : '') || '').trim();
-            const persistLocal = Boolean(document.getElementById('zkRememberMasterKeyChk')?.checked);
 
             const resEl = document.getElementById('zkTestResult');
             if (!resEl) return;
@@ -17279,6 +17089,12 @@ ${currentDocPrintHtml}
                 resEl.classList.remove('hidden');
                 resEl.className = 'p-3.5 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs';
                 resEl.textContent = '⚠️ กรุณากรอก Station Master Key อย่างน้อย 8 ตัวอักษร (ห้ามเว้นว่างหรือใช้ค่าเริ่มต้น) ก่อนทดสอบ Zero-Knowledge Handshake';
+                return;
+            }
+            if (typeof ZeroKnowledgeCrypto !== 'undefined' && typeof ZeroKnowledgeCrypto.isLegacyDefaultKey === 'function' && await ZeroKnowledgeCrypto.isLegacyDefaultKey(masterKey)) {
+                resEl.classList.remove('hidden');
+                resEl.className = 'p-3.5 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs';
+                resEl.textContent = '⚠️ ห้ามใช้รหัสผ่าน Master Key ค่าเริ่มต้นเดิม กรุณาตั้งรหัสผ่านใหม่เฉพาะสถานี';
                 return;
             }
 
@@ -17291,11 +17107,11 @@ ${currentDocPrintHtml}
             `;
 
             try {
-                // 1. ทดสอบเข้ารหัสและถอดรหัสจริงด้วย Web Crypto API (AES-256-GCM) ในเบราว์เซอร์
+                // 1. ทดสอบเข้ารหัสและถอดรหัสจริงด้วย Web Crypto API (AES-256-GCM + HKDF Random Salt) ในเบราว์เซอร์
                 if (typeof ZeroKnowledgeCrypto === 'undefined') {
                     throw new Error('ไม่พบโมดูล ZeroKnowledgeCrypto (js/zk-crypto.js)');
                 }
-                ZeroKnowledgeCrypto.setSavedMasterKey(masterKey, persistLocal);
+                ZeroKnowledgeCrypto.setSavedMasterKey(masterKey);
 
                 const sampleSubject = await ZeroKnowledgeCrypto.encryptSubjectForSupabase({
                     caseId: 'CASE-ZK-TEST',
@@ -17343,9 +17159,9 @@ ${currentDocPrintHtml}
                 if (allTablesExist) {
                     await sb.from('audit_logs').insert([{
                         station_code: stationCode,
-                        actor_badge: currentAuthUser?.badge_no || '10001',
-                        actor_name: currentAuthUser?.rank_name || 'พ.ต.อ.ไพโรจน์ เพ็ชรพลอย',
-                        actor_role: currentAuthUser?.role || 'admin',
+                        actor_badge: currentAuthUser?.badge_no || 'OFFICER',
+                        actor_name: currentAuthUser?.rank_name || 'เจ้าหน้าที่ตำรวจ สภ.บางพลี',
+                        actor_role: currentAuthUser?.role || 'officer',
                         action: 'ZK_HANDSHAKE_VERIFIED',
                         target_type: 'SYSTEM',
                         target_id: stationCode,
@@ -17385,18 +17201,17 @@ ${currentDocPrintHtml}
             }
         }
 
-        function saveZkCloudSettings() {
+        async function saveZkCloudSettings() {
             const url = (document.getElementById('zkEndpointUrl')?.value || DEFAULT_SUPABASE_URL).trim();
             const anonKey = (document.getElementById('zkSupabaseAnonKey')?.value || DEFAULT_SUPABASE_ANON_KEY).trim();
             const stationCode = (document.getElementById('zkStationCode')?.value || DEFAULT_STATION_CODE).trim();
             const masterKey = (document.getElementById('zkMasterKeyInput')?.value || '').trim();
-            const persistLocal = Boolean(document.getElementById('zkRememberMasterKeyChk')?.checked);
 
             if (masterKey && masterKey.length < 8) {
                 toast('⚠️ Station Master Key ต้องมีความยาวอย่างน้อย 8 ตัวอักษร');
                 return;
             }
-            if (typeof ZeroKnowledgeCrypto !== 'undefined' && typeof ZeroKnowledgeCrypto.isLegacyDefaultKey === 'function' && ZeroKnowledgeCrypto.isLegacyDefaultKey(masterKey)) {
+            if (masterKey && typeof ZeroKnowledgeCrypto !== 'undefined' && typeof ZeroKnowledgeCrypto.isLegacyDefaultKey === 'function' && await ZeroKnowledgeCrypto.isLegacyDefaultKey(masterKey)) {
                 toast('⚠️ ห้ามใช้รหัสผ่าน Master Key ค่าเริ่มต้นเดิม กรุณาตั้งรหัสผ่านใหม่เฉพาะสถานี');
                 return;
             }
@@ -17407,14 +17222,14 @@ ${currentDocPrintHtml}
                 localStorage.setItem('cyber_zk_station_code', stationCode);
                 if (typeof ZeroKnowledgeCrypto !== 'undefined') {
                     if (masterKey) {
-                        ZeroKnowledgeCrypto.setSavedMasterKey(masterKey, persistLocal);
-                    } else if (!persistLocal && typeof ZeroKnowledgeCrypto.clearSavedMasterKey === 'function') {
+                        ZeroKnowledgeCrypto.setSavedMasterKey(masterKey);
+                    } else if (typeof ZeroKnowledgeCrypto.clearSavedMasterKey === 'function') {
                         ZeroKnowledgeCrypto.clearSavedMasterKey();
                     }
                 }
             } catch (_) {}
             closeModal('zkCloudModal');
-            toast('💾 บันทึกค่าเชื่อมต่อ Supabase & กุญแจ Station Master Key สำเร็จแล้ว');
+            toast('💾 บันทึกค่าเชื่อมต่อ Supabase และเก็บ Station Master Key ในหน่วยความจำ (RAM-Only) สำเร็จแล้ว');
         }
 
         /**
@@ -17710,7 +17525,7 @@ ${currentDocPrintHtml}
 
                 await sb.from('audit_logs').insert([{
                     station_code: stationCode,
-                    actor_badge: currentAuthUser?.badge_no || '10001',
+                    actor_badge: currentAuthUser?.badge_no || 'OFFICER',
                     actor_name: currentAuthUser?.rank_name || 'เจ้าหน้าที่ตำรวจ สภ.บางพลี',
                     actor_role: currentAuthUser?.role || 'officer',
                     action: action || 'CLIENT_EVENT',

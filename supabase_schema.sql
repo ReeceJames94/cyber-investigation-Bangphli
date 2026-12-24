@@ -36,31 +36,41 @@ CREATE INDEX IF NOT EXISTS idx_users_badge_no ON public.users(badge_no);
 
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 
+REVOKE ALL PRIVILEGES ON TABLE public.users FROM anon;
+REVOKE ALL PRIVILEGES ON TABLE public.users FROM authenticated;
+GRANT SELECT (id, username, full_name, rank, badge_no, position, department, role, status, created_at) ON TABLE public.users TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.users TO authenticated;
+
 DROP POLICY IF EXISTS "users_select_all" ON public.users;
 DROP POLICY IF EXISTS "users_insert_all" ON public.users;
 DROP POLICY IF EXISTS "users_update_all" ON public.users;
 DROP POLICY IF EXISTS "users_delete_all" ON public.users;
+DROP POLICY IF EXISTS "users_auth_select" ON public.users;
+DROP POLICY IF EXISTS "users_auth_insert" ON public.users;
+DROP POLICY IF EXISTS "users_auth_update" ON public.users;
+DROP POLICY IF EXISTS "users_auth_delete" ON public.users;
 
-CREATE POLICY "users_select_all"
+-- สำหรับ Production แนะนำให้รัน supabase_security_hardening.sql ต่อท้ายเสมอเพื่อติดตั้ง is_station_admin() และ Trigger ป้องกันเลื่อนสิทธิ์
+CREATE POLICY "users_auth_select"
 ON public.users FOR SELECT
-TO anon, authenticated
-USING (true);
+TO authenticated
+USING (auth.uid() IS NOT NULL);
 
-CREATE POLICY "users_insert_all"
+CREATE POLICY "users_auth_insert"
 ON public.users FOR INSERT
-TO anon, authenticated
-WITH CHECK (length(trim(username)) > 0 AND length(trim(password_hash)) > 0);
+TO authenticated
+WITH CHECK (auth.uid() IS NOT NULL AND length(trim(username)) > 0 AND role <> 'admin');
 
-CREATE POLICY "users_update_all"
+CREATE POLICY "users_auth_update"
 ON public.users FOR UPDATE
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
+TO authenticated
+USING (auth.uid() IS NOT NULL AND id = auth.uid())
+WITH CHECK (auth.uid() IS NOT NULL AND id = auth.uid() AND role <> 'admin');
 
-CREATE POLICY "users_delete_all"
+CREATE POLICY "users_auth_delete"
 ON public.users FOR DELETE
-TO anon, authenticated
-USING (true);
+TO authenticated
+USING (false);
 
 -- =========================================================================================
 -- 1. ตาราง cases: เก็บข้อมูลคดี, เลขคดี, รหัสสถานีตำรวจ และสถานะคดี
@@ -115,10 +125,10 @@ CREATE TABLE IF NOT EXISTS public.subjects (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     -- Zero-Knowledge Database Constraint: ป้องกันการส่งข้อมูล Plaintext ที่ไม่ได้เข้ารหัสขึ้น Cloud
     CONSTRAINT chk_subjects_station CHECK (station_code = 'POLICE-STN-BANGPHLI-001'),
-    CONSTRAINT chk_zk_national_id CHECK (national_id_enc IS NULL OR national_id_enc = '' OR national_id_enc LIKE 'zk:v1:%'),
-    CONSTRAINT chk_zk_address CHECK (address_enc IS NULL OR address_enc = '' OR address_enc LIKE 'zk:v1:%'),
-    CONSTRAINT chk_zk_phone CHECK (phone_enc IS NULL OR phone_enc = '' OR phone_enc LIKE 'zk:v1:%'),
-    CONSTRAINT chk_zk_bank_account CHECK (bank_account_enc IS NULL OR bank_account_enc = '' OR bank_account_enc LIKE 'zk:v1:%')
+    CONSTRAINT chk_zk_national_id CHECK (national_id_enc IS NULL OR national_id_enc = '' OR national_id_enc LIKE 'zk:v1:%' OR national_id_enc LIKE 'zk:v2:%'),
+    CONSTRAINT chk_zk_address CHECK (address_enc IS NULL OR address_enc = '' OR address_enc LIKE 'zk:v1:%' OR address_enc LIKE 'zk:v2:%'),
+    CONSTRAINT chk_zk_phone CHECK (phone_enc IS NULL OR phone_enc = '' OR phone_enc LIKE 'zk:v1:%' OR phone_enc LIKE 'zk:v2:%'),
+    CONSTRAINT chk_zk_bank_account CHECK (bank_account_enc IS NULL OR bank_account_enc = '' OR bank_account_enc LIKE 'zk:v1:%' OR bank_account_enc LIKE 'zk:v2:%')
 );
 
 CREATE INDEX IF NOT EXISTS idx_subjects_case_id ON public.subjects(case_id);

@@ -23,7 +23,13 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.cases TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.subjects TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.cyber_details TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.users TO authenticated;
+-- ล็อกระดับคอลัมน์สำหรับ public.users: ห้ามแม้แต่ authenticated อ่าน password_hash และ salt ผ่าน PostgREST โดยตรง
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS position TEXT;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS department TEXT DEFAULT 'ฝ่ายสืบสวน';
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active';
+REVOKE ALL PRIVILEGES ON TABLE public.users FROM authenticated;
+GRANT SELECT (id, username, full_name, rank, badge_no, position, department, role, status, created_at) ON TABLE public.users TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.users TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.inquiry_templates TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.newpolice_user_requests TO authenticated;
 GRANT SELECT, INSERT ON TABLE public.audit_logs TO authenticated;
@@ -168,19 +174,29 @@ DROP POLICY IF EXISTS "subjects_auth_insert_zk" ON public.subjects;
 DROP POLICY IF EXISTS "subjects_auth_update_zk" ON public.subjects;
 DROP POLICY IF EXISTS "subjects_auth_delete" ON public.subjects;
 
+-- อัปเดต CHECK constraints ของตาราง subjects ให้รองรับทั้ง zk:v1:% (รวม zk:v1:s: แบบ Random Salt) และ zk:v2:%
+ALTER TABLE public.subjects DROP CONSTRAINT IF EXISTS chk_zk_national_id;
+ALTER TABLE public.subjects DROP CONSTRAINT IF EXISTS chk_zk_address;
+ALTER TABLE public.subjects DROP CONSTRAINT IF EXISTS chk_zk_phone;
+ALTER TABLE public.subjects DROP CONSTRAINT IF EXISTS chk_zk_bank_account;
+ALTER TABLE public.subjects ADD CONSTRAINT chk_zk_national_id CHECK (national_id_enc IS NULL OR national_id_enc = '' OR national_id_enc LIKE 'zk:v1:%' OR national_id_enc LIKE 'zk:v2:%');
+ALTER TABLE public.subjects ADD CONSTRAINT chk_zk_address CHECK (address_enc IS NULL OR address_enc = '' OR address_enc LIKE 'zk:v1:%' OR address_enc LIKE 'zk:v2:%');
+ALTER TABLE public.subjects ADD CONSTRAINT chk_zk_phone CHECK (phone_enc IS NULL OR phone_enc = '' OR phone_enc LIKE 'zk:v1:%' OR phone_enc LIKE 'zk:v2:%');
+ALTER TABLE public.subjects ADD CONSTRAINT chk_zk_bank_account CHECK (bank_account_enc IS NULL OR bank_account_enc = '' OR bank_account_enc LIKE 'zk:v1:%' OR bank_account_enc LIKE 'zk:v2:%');
+
 CREATE POLICY "subjects_auth_select" ON public.subjects FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
 CREATE POLICY "subjects_auth_insert_zk" ON public.subjects FOR INSERT TO authenticated WITH CHECK (
     auth.uid() IS NOT NULL
     AND station_code = 'POLICE-STN-BANGPHLI-001'
-    AND full_name_enc LIKE 'zk:v1:%'
-    AND (national_id_enc IS NULL OR national_id_enc = '' OR national_id_enc LIKE 'zk:v1:%')
-    AND (address_enc IS NULL OR address_enc = '' OR address_enc LIKE 'zk:v1:%')
-    AND (phone_enc IS NULL OR phone_enc = '' OR phone_enc LIKE 'zk:v1:%')
-    AND (bank_account_enc IS NULL OR bank_account_enc = '' OR bank_account_enc LIKE 'zk:v1:%')
+    AND (full_name_enc LIKE 'zk:v1:%' OR full_name_enc LIKE 'zk:v2:%')
+    AND (national_id_enc IS NULL OR national_id_enc = '' OR national_id_enc LIKE 'zk:v1:%' OR national_id_enc LIKE 'zk:v2:%')
+    AND (address_enc IS NULL OR address_enc = '' OR address_enc LIKE 'zk:v1:%' OR address_enc LIKE 'zk:v2:%')
+    AND (phone_enc IS NULL OR phone_enc = '' OR phone_enc LIKE 'zk:v1:%' OR phone_enc LIKE 'zk:v2:%')
+    AND (bank_account_enc IS NULL OR bank_account_enc = '' OR bank_account_enc LIKE 'zk:v1:%' OR bank_account_enc LIKE 'zk:v2:%')
 );
 CREATE POLICY "subjects_auth_update_zk" ON public.subjects FOR UPDATE TO authenticated USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001') WITH CHECK (
     station_code = 'POLICE-STN-BANGPHLI-001'
-    AND full_name_enc LIKE 'zk:v1:%'
+    AND (full_name_enc LIKE 'zk:v1:%' OR full_name_enc LIKE 'zk:v2:%')
 );
 CREATE POLICY "subjects_auth_delete" ON public.subjects FOR DELETE TO authenticated USING (auth.uid() IS NOT NULL AND station_code = 'POLICE-STN-BANGPHLI-001');
 

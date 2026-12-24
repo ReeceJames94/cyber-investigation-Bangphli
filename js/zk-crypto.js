@@ -1,6 +1,6 @@
 /**
  * =========================================================================================
- * 🛡️ ZERO-KNOWLEDGE CLIENT-SIDE ENCRYPTION ENGINE (Web Crypto API - AES-256-GCM)
+ * 🛡️ ZERO-KNOWLEDGE CLIENT-SIDE ENCRYPTION ENGINE (Web Crypto API - AES-256-GCM + HKDF)
  * สถานีตำรวจภูธรบางพลี (POLICE-STN-BANGPHLI-001)
  * =========================================================================================
  * ใช้ Web Crypto API (crypto.subtle) เข้ารหัสข้อมูลส่วนบุคคลสำคัญ:
@@ -9,7 +9,10 @@
  *  - เบอร์โทรศัพท์ (phone_enc)
  *  - เลขบัญชีธนาคาร (bank_account_enc)
  *  - ชื่อ-นามสกุล และรายละเอียดสำนวน (full_name_enc, summary_enc)
- * ด้วยกุญแจหลักของสถานี (Station Master Key) ภายในเครื่องผู้ใช้ก่อนส่งขึ้น Supabase Cloud ทุกครั้ง
+ * ด้วยกุญแจหลักของสถานี (Station Master Key) ภายในหน่วยความจำของเบราว์เซอร์เท่านั้น (RAM-only)
+ * - ไม่ฝังรหัสผ่านเก่า (Legacy Key) เป็น Plaintext ในซอร์สโค้ด (ตรวจสอบผ่าน One-Way SHA-256 Hash)
+ * - ไม่เก็บ Master Key ลง localStorage / sessionStorage (ล้างอัตโนมัติเมื่อปิดแท็บหรือออกจากระบบ)
+ * - สุ่ม Salt 128-bit และ IV 96-bit ใหม่ทุกรายการผ่าน PBKDF2-SHA256 + HKDF-SHA256 (รองรับถอดรหัสข้อมูลเดิม zk:v1:)
  */
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
@@ -21,10 +24,29 @@
     'use strict';
 
     const DEFAULT_STATION_CODE = 'POLICE-STN-BANGPHLI-001';
-    const LEGACY_INSECURE_DEFAULTS = ['BANGPHLI-ZK-MASTER-KEY-2569'];
+    // One-way SHA-256 hashes of disallowed legacy/weak master keys (plaintext is never stored in source)
+    const LEGACY_KEY_HASH_BLOCKLIST = new Set([
+        'cb9e17a3e1e2bd1a4127542388a3514d121325e6baabc196fb74271a9490e0ff'
+    ]);
     const PBKDF2_ITERATIONS = 100000;
     const ZK_PREFIX = 'zk:v1:';
+    const ZK_SALTED_PREFIX = 'zk:v1:s:';
+    const ZK_V2_PREFIX = 'zk:v2:';
+    const LEGACY_STORAGE_KEY = 'cyber_zk_station_master_key';
+
+    // เก็บเฉพาะใน Closure RAM เท่านั้น (ไม่บันทึกลง localStorage / sessionStorage)
     let _inMemoryMasterKey = '';
+
+    // ล้าง Master Key เก่าที่อาจเคยถูกบันทึกไว้ใน Browser Storage จากเวอร์ชันก่อนหน้าทันที
+    function purgeLegacyBrowserStorageKeys() {
+        try {
+            if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch (_) {}
+        try {
+            if (typeof localStorage !== 'undefined') localStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch (_) {}
+    }
+    purgeLegacyBrowserStorageKeys();
 
     // รองรับทั้ง Browser (window.crypto) และ Node.js (crypto.webcrypto)
     function getWebCrypto() {
@@ -64,12 +86,23 @@
         return bytes;
     }
 
-    // Cache derived CryptoKey in memory for performance
-    const keyCache = new Map();
+    async function sha256Hex(text) {
+        const webCrypto = getWebCrypto();
+        const encoder = new TextEncoder();
+        const hashBuffer = await webCrypto.subtle.digest('SHA-256', encoder.encode(String(text || '')));
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Cache derived non-extractable CryptoKeys in memory (indexed by hashed cache ID, never raw passphrase)
+    const legacyV1KeyCache = new Map();
+    const hkdfRootKeyCache = new Map();
+
+    async function computeCacheId(kind, station, pass) {
+        return sha256Hex(`${kind}:${station}:${pass}`);
+    }
 
     /**
-     * สร้างกุญแจ AES-256-GCM (256-bit) จากรหัสผ่านหลักของสถานี (Station Master Key)
-     * ด้วยอัลกอริทึม PBKDF2-SHA256 (100,000 รอบ)
+     * สร้างกุญแจ AES-256-GCM (Legacy v1) สำหรับถอดรหัสข้อมูลเดิมรูปแบบ zk:v1:<iv>:<cipher>
      */
     async function deriveStationKey(masterPassphrase, stationCode) {
         const pass = String(masterPassphrase || getSavedMasterKey() || '').trim();
@@ -79,10 +112,10 @@
             throw err;
         }
         const station = (stationCode || DEFAULT_STATION_CODE).trim();
-        const cacheKey = `${station}::${pass}`;
+        const cacheId = await computeCacheId('v1', station, pass);
 
-        if (keyCache.has(cacheKey)) {
-            return keyCache.get(cacheKey);
+        if (legacyV1KeyCache.has(cacheId)) {
+            return legacyV1KeyCache.get(cacheId);
         }
 
         const webCrypto = getWebCrypto();
@@ -109,8 +142,84 @@
             ['encrypt', 'decrypt']
         );
 
-        keyCache.set(cacheKey, derivedKey);
+        legacyV1KeyCache.set(cacheId, derivedKey);
         return derivedKey;
+    }
+
+    /**
+     * สร้าง Non-Extractable HKDF Root Key ด้วย PBKDF2-SHA256 (100,000 รอบ)
+     * จากนั้นสร้างกุญแจ AES-256-GCM เฉพาะรายการด้วย Random Salt 128-bit ต่อข้อมูลทุกฟิลด์
+     */
+    async function deriveMasterHkdfKey(masterPassphrase, stationCode) {
+        const pass = String(masterPassphrase || getSavedMasterKey() || '').trim();
+        if (!pass) {
+            const err = new Error('ยังไม่ได้ตั้งค่ารหัสผ่านหลักของสถานี (Station Master Key) สำหรับเข้ารหัส/ถอดรหัส Zero-Knowledge');
+            err.code = 'MASTER_KEY_NOT_CONFIGURED';
+            throw err;
+        }
+        const station = (stationCode || DEFAULT_STATION_CODE).trim();
+        const cacheId = await computeCacheId('hkdf-v2', station, pass);
+
+        if (hkdfRootKeyCache.has(cacheId)) {
+            return hkdfRootKeyCache.get(cacheId);
+        }
+
+        const webCrypto = getWebCrypto();
+        const encoder = new TextEncoder();
+        const keyMaterial = await webCrypto.subtle.importKey(
+            'raw',
+            encoder.encode(pass),
+            { name: 'PBKDF2' },
+            false,
+            ['deriveBits']
+        );
+
+        const rootBits = await webCrypto.subtle.deriveBits(
+            {
+                name: 'PBKDF2',
+                salt: encoder.encode(`ZK-HKDF-ROOT-V2-${station}`),
+                iterations: PBKDF2_ITERATIONS,
+                hash: 'SHA-256'
+            },
+            keyMaterial,
+            256
+        );
+
+        const rawBytes = new Uint8Array(rootBits);
+        let hkdfKey;
+        try {
+            hkdfKey = await webCrypto.subtle.importKey(
+                'raw',
+                rawBytes,
+                { name: 'HKDF' },
+                false,
+                ['deriveKey']
+            );
+        } finally {
+            rawBytes.fill(0); // ล้าง raw key material ออกจาก buffer ทันที
+        }
+
+        hkdfRootKeyCache.set(cacheId, hkdfKey);
+        return hkdfKey;
+    }
+
+    async function deriveFieldAesKey(masterPassphrase, stationCode, recordSaltBytes) {
+        const station = (stationCode || DEFAULT_STATION_CODE).trim();
+        const webCrypto = getWebCrypto();
+        const encoder = new TextEncoder();
+        const hkdfKey = await deriveMasterHkdfKey(masterPassphrase, station);
+        return webCrypto.subtle.deriveKey(
+            {
+                name: 'HKDF',
+                hash: 'SHA-256',
+                salt: recordSaltBytes,
+                info: encoder.encode(`ZK-FIELD-AES-GCM-V2:${station}`)
+            },
+            hkdfKey,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['encrypt', 'decrypt']
+        );
     }
 
     /**
@@ -121,112 +230,126 @@
         const pass = String(masterPassphrase || getSavedMasterKey() || '').trim();
         if (!pass) return 'fp_unset';
         const station = (stationCode || DEFAULT_STATION_CODE).trim();
-        const webCrypto = getWebCrypto();
-        const encoder = new TextEncoder();
-        const data = encoder.encode(`ZK-FINGERPRINT-V1:${station}:${pass}`);
-        const hashBuffer = await webCrypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        const hashHex = await sha256Hex(`ZK-FINGERPRINT-V1:${station}:${pass}`);
         return 'fp_' + hashHex.slice(0, 12);
     }
 
     /**
-     * ดึง Station Master Key จาก session/memory (หรือ localStorage เฉพาะเมื่อตั้งใจจำไว้บนเครื่องสถานีที่ปลอดภัย)
-     * ไม่คืนค่ารหัสผ่าน Hardcoded จากซอร์สโค้ดอีกต่อไป
+     * ดึง Station Master Key จากหน่วยความจำ (RAM-only) เท่านั้น
+     * ไม่อ่านจาก localStorage / sessionStorage เพื่อป้องกันการรั่วไหลของคีย์ Plaintext
      */
     function getSavedMasterKey() {
-        if (_inMemoryMasterKey) return _inMemoryMasterKey;
-        try {
-            if (typeof sessionStorage !== 'undefined') {
-                const sKey = sessionStorage.getItem('cyber_zk_station_master_key');
-                if (sKey && sKey.trim()) return sKey.trim();
-            }
-            if (typeof localStorage !== 'undefined') {
-                const lKey = localStorage.getItem('cyber_zk_station_master_key');
-                if (lKey && lKey.trim()) return lKey.trim();
-            }
-        } catch (_) {}
-        return '';
+        return _inMemoryMasterKey || '';
     }
 
     function hasConfiguredMasterKey() {
-        return Boolean(getSavedMasterKey());
-    }
-
-    function isLegacyDefaultKey(passphrase) {
-        const p = String(passphrase !== undefined ? passphrase : getSavedMasterKey()).trim();
-        return Boolean(p && LEGACY_INSECURE_DEFAULTS.includes(p));
-    }
-
-    function setSavedMasterKey(newPassphrase, persistLocal = false) {
-        if (!newPassphrase || !String(newPassphrase).trim()) return;
-        const clean = String(newPassphrase).trim();
-        keyCache.clear();
-        _inMemoryMasterKey = clean;
-        try {
-            if (typeof sessionStorage !== 'undefined') {
-                sessionStorage.setItem('cyber_zk_station_master_key', clean);
-            }
-            if (typeof localStorage !== 'undefined') {
-                if (persistLocal) {
-                    localStorage.setItem('cyber_zk_station_master_key', clean);
-                } else {
-                    localStorage.removeItem('cyber_zk_station_master_key');
-                }
-            }
-        } catch (_) {}
-    }
-
-    function clearSavedMasterKey() {
-        keyCache.clear();
-        _inMemoryMasterKey = '';
-        try {
-            if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem('cyber_zk_station_master_key');
-            if (typeof localStorage !== 'undefined') localStorage.removeItem('cyber_zk_station_master_key');
-        } catch (_) {}
+        return Boolean(_inMemoryMasterKey);
     }
 
     /**
-     * เข้ารหัสข้อความด้วย AES-256-GCM (Web Crypto API)
-     * คืนค่ารูปแบบ: zk:v1:<iv_base64>:<ciphertext_and_tag_base64>
+     * ตรวจสอบว่าเป็นรหัสผ่านเริ่มต้นเก่าที่ไม่ปลอดภัยหรือไม่ ผ่าน One-Way SHA-256 Hash
+     */
+    async function isLegacyDefaultKey(passphrase) {
+        const p = String(passphrase !== undefined ? passphrase : getSavedMasterKey()).trim();
+        if (!p) return false;
+        try {
+            const digest = await sha256Hex(`ZK-BLOCKLIST-V1:${p}`);
+            return LEGACY_KEY_HASH_BLOCKLIST.has(digest);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function setSavedMasterKey(newPassphrase) {
+        if (!newPassphrase || !String(newPassphrase).trim()) return;
+        const clean = String(newPassphrase).trim();
+        legacyV1KeyCache.clear();
+        hkdfRootKeyCache.clear();
+        _inMemoryMasterKey = clean;
+        // บังคับล้าง Browser Storage เสมอ ไม่เก็บคีย์ Plaintext ลงดิสก์หรือ sessionStorage
+        purgeLegacyBrowserStorageKeys();
+    }
+
+    function clearSavedMasterKey() {
+        legacyV1KeyCache.clear();
+        hkdfRootKeyCache.clear();
+        _inMemoryMasterKey = '';
+        purgeLegacyBrowserStorageKeys();
+    }
+
+    /**
+     * เข้ารหัสข้อความด้วย AES-256-GCM + Per-Record Random Salt 128-bit (HKDF-SHA256)
+     * คืนค่ารูปแบบ: zk:v1:s:<salt_base64>:<iv_base64>:<ciphertext_and_tag_base64>
+     * (เข้ากันได้กับเงื่อนไขฐานข้อมูล LIKE 'zk:v1:%' และสุ่ม Salt ใหม่ทุกฟิลด์)
      */
     async function encryptField(plainText, masterPassphrase, stationCode) {
         if (plainText === null || plainText === undefined || plainText === '') {
             return '';
         }
         const str = typeof plainText === 'string' ? plainText : JSON.stringify(plainText);
-        if (str.startsWith(ZK_PREFIX)) {
+        if (str.startsWith(ZK_PREFIX) || str.startsWith(ZK_V2_PREFIX)) {
             return str; // เข้ารหัสไว้แล้ว
         }
 
         const webCrypto = getWebCrypto();
-        const key = await deriveStationKey(masterPassphrase, stationCode);
-        const iv = webCrypto.getRandomValues(new Uint8Array(12)); // 96-bit IV มาตรฐาน NIST สำหรับ AES-GCM
+        const recordSalt = webCrypto.getRandomValues(new Uint8Array(16)); // 128-bit Random Salt ต่อข้อมูล
+        const iv = webCrypto.getRandomValues(new Uint8Array(12));         // 96-bit IV มาตรฐาน NIST สำหรับ AES-GCM
+        const fieldKey = await deriveFieldAesKey(masterPassphrase, stationCode, recordSalt);
+
         const encoder = new TextEncoder();
         const encodedData = encoder.encode(str);
 
         const cipherBuffer = await webCrypto.subtle.encrypt(
             { name: 'AES-GCM', iv: iv, tagLength: 128 },
-            key,
+            fieldKey,
             encodedData
         );
 
+        const saltB64 = bytesToBase64(recordSalt);
         const ivB64 = bytesToBase64(iv);
         const cipherB64 = bytesToBase64(new Uint8Array(cipherBuffer));
-        return `${ZK_PREFIX}${ivB64}:${cipherB64}`;
+        return `${ZK_SALTED_PREFIX}${saltB64}:${ivB64}:${cipherB64}`;
     }
 
     /**
-     * ถอดรหัสข้อความจากรูปแบบ zk:v1:<iv_base64>:<ciphertext_base64> ด้วย AES-256-GCM
+     * ถอดรหัสข้อความรองรับทั้ง:
+     *  - รูปแบบใหม่ (Random Salt): zk:v1:s:<salt_b64>:<iv_b64>:<cipher_b64> และ zk:v2:<salt_b64>:<iv_b64>:<cipher_b64>
+     *  - รูปแบบเดิม (Legacy v1):  zk:v1:<iv_b64>:<cipher_b64>
      */
     async function decryptField(zkPayload, masterPassphrase, stationCode) {
         if (!zkPayload || typeof zkPayload !== 'string') {
             return '';
         }
-        if (!zkPayload.startsWith(ZK_PREFIX)) {
+        if (!zkPayload.startsWith(ZK_PREFIX) && !zkPayload.startsWith(ZK_V2_PREFIX)) {
             return zkPayload;
         }
 
+        const webCrypto = getWebCrypto();
+        const decoder = new TextDecoder();
+
+        // รูปแบบใหม่แบบสุ่ม Salt ต่อรายการ
+        if (zkPayload.startsWith(ZK_SALTED_PREFIX) || zkPayload.startsWith(ZK_V2_PREFIX)) {
+            const raw = zkPayload.startsWith(ZK_SALTED_PREFIX)
+                ? zkPayload.slice(ZK_SALTED_PREFIX.length)
+                : zkPayload.slice(ZK_V2_PREFIX.length);
+            const parts = raw.split(':');
+            if (parts.length !== 3) {
+                throw new Error('รูปแบบข้อมูล Ciphertext (Salted) ไม่ถูกต้อง');
+            }
+            const recordSalt = base64ToBytes(parts[0]);
+            const iv = base64ToBytes(parts[1]);
+            const cipherBytes = base64ToBytes(parts[2]);
+            const fieldKey = await deriveFieldAesKey(masterPassphrase, stationCode, recordSalt);
+
+            const decryptedBuffer = await webCrypto.subtle.decrypt(
+                { name: 'AES-GCM', iv: iv, tagLength: 128 },
+                fieldKey,
+                cipherBytes
+            );
+            return decoder.decode(decryptedBuffer);
+        }
+
+        // รูปแบบเดิม zk:v1:<iv_b64>:<cipher_b64> (Backward compatibility สำหรับข้อมูลเก่าบน Cloud)
         const raw = zkPayload.slice(ZK_PREFIX.length);
         const parts = raw.split(':');
         if (parts.length !== 2) {
@@ -235,7 +358,6 @@
 
         const iv = base64ToBytes(parts[0]);
         const cipherBytes = base64ToBytes(parts[1]);
-        const webCrypto = getWebCrypto();
         const key = await deriveStationKey(masterPassphrase, stationCode);
 
         const decryptedBuffer = await webCrypto.subtle.decrypt(
@@ -244,7 +366,6 @@
             cipherBytes
         );
 
-        const decoder = new TextDecoder();
         return decoder.decode(decryptedBuffer);
     }
 
@@ -283,7 +404,7 @@
             phone_enc: phone ? await encryptField(phone, masterPassphrase, station) : null,
             bank_account_enc: bankAccount ? await encryptField(bankAccount, masterPassphrase, station) : null,
             extra_pii_enc: await encryptField(JSON.stringify(extraObj), masterPassphrase, station),
-            encryption_algo: 'AES-256-GCM-WebCrypto',
+            encryption_algo: 'AES-256-GCM-HKDF-WebCrypto',
             key_fingerprint: fp,
             created_by: subjectInput.createdBy || 'POLICE-OFFICER'
         };
@@ -362,7 +483,7 @@
             detective_name: caseInput.detectiveName || null,
             summary_enc: summaryText ? await encryptField(summaryText, masterPassphrase, station) : null,
             metadata_enc: await encryptField(JSON.stringify(metaObj), masterPassphrase, station),
-            encryption_algo: 'AES-256-GCM-WebCrypto',
+            encryption_algo: 'AES-256-GCM-HKDF-WebCrypto',
             key_fingerprint: fp,
             created_by: caseInput.createdBy || 'POLICE-OFFICER'
         };
@@ -376,6 +497,8 @@
     return {
         DEFAULT_STATION_CODE,
         ZK_PREFIX,
+        ZK_SALTED_PREFIX,
+        ZK_V2_PREFIX,
         deriveStationKey,
         getKeyFingerprint,
         getSavedMasterKey,
